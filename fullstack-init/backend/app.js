@@ -41,6 +41,14 @@ LJR_app.use('/api/kb', require('./routes/LJR_kb'));
 LJR_app.use('/api/vision', require('./routes/LJR_vision'));
 // 李嘉蕊：语音识别（七牛 Qwen-Audio-3.0-ASR-Flash）
 LJR_app.use('/api/asr', require('./routes/LJR_asr'));
+// 李嘉蕊：菜单列表 / 详情 / 搜索
+LJR_app.use('/api/menu', require('./routes/LJR_menu'));
+// 李嘉蕊：优惠活动列表 / 详情 / 搜索
+LJR_app.use('/api/offers', require('./routes/LJR_offers'));
+// 李嘉蕊：注册 / 登录 / 个人中心
+LJR_app.use('/api/user', require('./routes/LJR_user'));
+// 李嘉蕊：后台管理（需登录 + 管理员权限）
+LJR_app.use('/api/admin', require('./routes/LJR_admin'));
 
 // 李嘉蕊：托管前端静态资源，浏览器直接访问 http://localhost:8526/
 LJR_app.use(express.static(path.join(__dirname, '..', 'frontend')));

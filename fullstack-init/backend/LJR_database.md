@@ -133,3 +133,48 @@ UPDATE LJR_gallery SET title = '麦咖啡拿铁', description = '现磨咖啡与
 ```
 
 > 苹果派/饮品等新品可直接追加 INSERT；图片文件位于 `frontend/images/LJR_gallery_1.jpg` ~ `LJR_gallery_8.jpg`。
+
+---
+
+## 7. 用户表 LJR_users（2026-11-30 · 三级项目新增）
+
+> 密码使用 Node 内置 crypto 的 scrypt 加盐哈希，存储格式为「盐:哈希」，数据库中不保存明文密码。
+
+```sql
+CREATE TABLE IF NOT EXISTS LJR_users (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  username VARCHAR(50) NOT NULL COMMENT '登录用户名',
+  password VARCHAR(200) NOT NULL COMMENT 'scrypt 加盐哈希（盐:哈希）',
+  nickname VARCHAR(50) NOT NULL COMMENT '昵称',
+  phone VARCHAR(20) DEFAULT '' COMMENT '手机号',
+  email VARCHAR(100) DEFAULT '' COMMENT '邮箱',
+  role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色 user/admin',
+  status TINYINT NOT NULL DEFAULT 1 COMMENT '状态 1 正常 0 禁用',
+  create_time DATETIME NOT NULL COMMENT '注册时间',
+  last_login DATETIME DEFAULT NULL COMMENT '最后登录时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='李嘉蕊 24002120526 用户表';
+```
+
+### 测试数据（12 条，密码均为 scrypt 哈希）
+
+> 测试账号：管理员 `admin` / `admin123`（role=admin）；普通用户 `lijiari` / `123456`；`xulin` 为禁用状态，用于验证登录拦截。
+
+```sql
+INSERT INTO LJR_users (username, password, nickname, phone, email, role, status, create_time, last_login) VALUES
+('admin', '33d9c848c39eed3e7c6b5f5bb9e6788d:449b36e07b0877637b7d9a11cd70ef6e3b95c0f64c557920336365fe3dbca402', '管理员', '13800000001', 'admin@ljr.com', 'admin', 1, '2026-11-18 10:00:00', '2026-11-29 20:10:00'),
+('lijiari', '8e292dbaf44ad7997a85e9aca987ce70:12d23d12ae41fd2bdf83fa5811973aa0370a2fcb413776aa238e73885d2444b2', '李嘉蕊', '13800000002', 'lijiari@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-30 09:20:00'),
+('zhangwei', 'ce657b8a77ba930b36846dea0f73a5ff:39fac7126aa7af9e11baa089b887e49bda2c12f3b2cf3140e0156040cb5ed82d', '张伟', '13800000003', 'zhangwei@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-28 12:30:00'),
+('wangfang', 'f1579806ffd4903b248f09e45e96d290:9880e051882f891054557422cf17cf13f5899e0f45417b227275351de7dab082', '王芳', '13800000004', 'wangfang@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-27 18:05:00'),
+('liuyang', 'f30d727ece581aad8969d1b95ba78f48:7644ac6e1a3ecf2fb8d80ae916a0c06b253dc104d0add67f054802680a59d259', '刘洋', '13800000005', 'liuyang@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-26 11:45:00'),
+('chenjing', 'f4db63b6b295972c6b831c739d09e27e:a38e7cb04f36c5b9110e96029ff8176f81bd955ac13b2af2da4c914f0aa485d6', '陈静', '13800000006', 'chenjing@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-25 19:15:00'),
+('yangfan', '41d9045b4fe75d84bd1424c7f36d2869:d0b13a3ea0f3a2f535d8d182d0d99cc7d07ca210758fa85437b1fa34c527eb0e', '杨帆', '13800000007', 'yangfan@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-24 08:40:00'),
+('zhaolei', '6c32e4a67b0b6a579f3806776aba530d:e3c7b5ccbedf3b89950a68b6b518de884fb714e7944ad774d4fcc524773daa94', '赵磊', '13800000008', 'zhaolei@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-23 21:00:00'),
+('sunyue', '5e02974e70ab00987762121b3f1c524f:d789c29efaa376af1937b50a4e55470db73c6bb5a3862c47799246629f8ddc8b', '孙悦', '13800000009', 'sunyue@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-22 13:20:00'),
+('zhouqi', 'a018cf53642f72f2d057650ebb289f86:a87525b921b3017cade7ec069cc32bcc6626aeba3ff9166adee117d2c9f80a2f', '周琪', '13800000010', 'zhouqi@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-21 16:55:00'),
+('wuhao', '016f7ae0d5abb1aedb6521b90982826b:d55ce0f4d73506ea839a09ee25d3bf2f0f19bf7bd6acb96049946bb8d75fef4b', '吴昊', '13800000011', 'wuhao@ljr.com', 'user', 1, '2026-11-18 10:00:00', '2026-11-20 10:10:00'),
+('xulin', 'da39f905134ecce3f0568ba03e6cd7e3:e6b478817b8f95c5dd04ccdefc90b378d78cc20697877cb7b3c5db1a4c3b753c', '徐琳', '13800000012', 'xulin@ljr.com', 'user', 0, '2026-11-18 10:00:00', '2026-11-19 09:00:00');
+```
+
+> 后台管理实体共 3 个：菜单 `LJR_gallery`、优惠 `LJR_news`、用户 `LJR_users`，均支持增删改查、搜索与分页。

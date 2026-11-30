@@ -234,3 +234,129 @@
 - `POST /api/asr/transcribe`：示例语音内容改为点餐语句「来一份巨无霸套餐和一杯可乐」。
 
 修改时间：2026-11-30
+
+---
+
+## 三级项目新增接口（2026-11-30）
+
+> 统一响应格式仍是 `{ code, msg, data }`；鉴权接口需带请求头 `Authorization: Bearer <token>`。
+> 未登录访问受保护接口返回 HTTP 401 `{ code: 401, msg: "未登录或登录已过期，请重新登录" }`；普通用户访问后台接口返回 HTTP 403。
+
+### GET /api/menu/list
+
+- 路径：`/api/menu/list`
+- 方法：`GET`
+- 请求参数（query）：
+
+| 参数 | 必填 | 说明 |
+|---|---|---|
+| `page` | 否 | 页码，默认 1 |
+| `pageSize` | 否 | 每页条数，默认 8，最大 50 |
+| `category` | 否 | 分类筛选，如 `汉堡` |
+| `keyword` | 否 | 标题/描述模糊搜索 |
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "查询成功",
+  "data": {
+    "list": [{ "id": 1, "title": "巨无霸", "description": "双层牛肉饼……", "img_url": "images/LJR_gallery_1.jpg", "category": "汉堡", "views": 3210, "create_time": "2026-11-28T02:00:00.000Z" }],
+    "total": 8, "page": 1, "pageSize": 8, "totalPages": 1,
+    "categories": [{ "category": "汉堡", "count": 2 }]
+  }
+}
+```
+
+### GET /api/menu/detail/:id
+
+- 路径：`/api/menu/detail/1`
+- 方法：`GET`
+- 请求参数：路径参数 `id`（菜单主键）
+- 说明：每次请求把 `views` 加 1，并返回同分类推荐 `related`（最多 3 条）
+- 响应示例：`{ "code": 0, "msg": "查询成功", "data": { "id": 1, "title": "巨无霸", "views": 3211, "related": [] } }`
+
+### GET /api/menu/search
+
+- 路径：`/api/menu/search?keyword=鸡`
+- 方法：`GET`
+- 请求参数：`keyword`（必填，匹配标题/描述/分类）
+- 响应示例：`{ "code": 0, "msg": "搜索成功", "data": { "keyword": "鸡", "total": 3, "list": [] } }`
+
+### GET /api/offers/list · /api/offers/detail/:id · /api/offers/search
+
+- 与菜单接口结构一致，数据源为 `LJR_news`（优惠活动），按 `publish_time` 倒序
+- `/api/offers/list` 支持 `page`、`pageSize`（默认 5）、`keyword`
+- `/api/offers/detail/:id` 返回 `title / summary / content / source / publish_time / cover_img`
+- `/api/offers/search?keyword=麦乐送` 匹配标题、摘要、正文，最多 20 条
+
+### POST /api/user/register
+
+- 请求体：
+
+```json
+{ "username": "testuser01", "password": "123456", "nickname": "测试用户", "phone": "13800000013" }
+```
+
+- 校验：用户名 4-20 位字母/数字/下划线；密码 6-32 位；昵称 2-20 字；手机号 11 位
+- 成功响应：`{ "code": 0, "msg": "注册成功，请登录", "data": { "id": 13, "username": "testuser01", "nickname": "测试用户" } }`
+- 说明：密码经 `crypto.scryptSync` 加盐哈希后入库，数据库不保存明文
+
+### POST /api/user/login
+
+- 请求体：`{ "username": "admin", "password": "admin123" }`
+- 成功响应：
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "token": "eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc5NjAyODg4ODA4NH0.4Ro0GQCs1Bep7MCNY72XKNsVEbVwghQVHDUrjRFHzhk",
+    "user": { "id": 1, "username": "admin", "nickname": "管理员", "role": "admin", "status": 1 }
+  }
+}
+```
+
+- 失败响应：`{ "code": 1, "msg": "用户名或密码错误" }`；禁用账号返回「该账号已被禁用，请联系管理员」
+- 令牌：HMAC-SHA256 签名，有效期 2 小时
+
+### GET /api/user/profile · PUT /api/user/profile
+
+- 需登录（`Authorization: Bearer <token>`）
+- `GET` 返回当前用户资料（不含密码）
+- `PUT` 请求体 `{ "nickname": "李嘉蕊", "phone": "13800000002", "email": "lijiari@ljr.com" }`，只允许修改昵称、手机、邮箱
+
+### 后台管理接口（均需管理员登录）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/admin/stat/overview` | 仪表盘统计：菜单/优惠/用户总数、总浏览量、分类分布、浏览量 Top5、近 6 个月优惠数 |
+| GET | `/api/admin/menu` | 菜单分页列表，支持 `page`、`pageSize`、`keyword` |
+| POST | `/api/admin/menu` | 新增菜单 `{ title, description, img_url, category, views }` |
+| PUT | `/api/admin/menu/:id` | 修改菜单 |
+| DELETE | `/api/admin/menu/:id` | 删除菜单 |
+| GET | `/api/admin/offers` | 优惠分页列表，支持 `keyword` |
+| POST / PUT / DELETE | `/api/admin/offers[/:id]` | 优惠增删改 `{ title, summary, content, source, publish_time }` |
+| GET | `/api/admin/users` | 用户分页列表，支持 `keyword` |
+| POST | `/api/admin/users` | 新增用户 `{ username, password, nickname, phone, email, role }` |
+| PUT | `/api/admin/users/:id` | 修改昵称、手机、邮箱、角色、状态 |
+| DELETE | `/api/admin/users/:id` | 删除用户（不能删除当前登录账号） |
+
+- 统计响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "统计成功",
+  "data": {
+    "menuCount": 8, "menuViews": 18161, "offersCount": 8, "userCount": 12, "activeUserCount": 11,
+    "categories": [{ "name": "小食", "count": 2, "views": "5680" }],
+    "topViewed": [{ "id": 3, "title": "金黄薯条", "category": "小食", "views": 3540 }],
+    "months": [{ "month": "2026-06", "count": 2 }]
+  }
+}
+```
+
+修改时间：2026-11-30
