@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>菜单详情 · 麦当劳点餐 App · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_main.css">
+</head>
+<body>
+<div class="LJR_progress" id="LJR_progress"></div>
+<div class="LJR_page">
+
+    <header class="LJR_top">
+        <div class="LJR_brand"><span class="LJR_dot"></span>麦当劳 · 点餐 <em>MCDONALD'S</em></div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="news.html">优惠活动</a>
+            <a class="LJR_active" href="gallery.html">菜单图鉴</a>
+            <a href="chat.html">AI 点餐</a>
+            <a href="service.html">在线客服</a>
+            <a href="kb.html">门店知识库</a>
+            <a href="vision.html">菜品识别</a>
+            <a href="asr.html">语音点餐</a>
+            <a href="database.html">数据库测试</a>
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+            <a href="profile.html">个人中心</a>
+            <a href="admin.html">后台管理</a>
+        </nav>
+    </header>
+
+    <div class="LJR_breadcrumb">
+        <a href="index.html">首页</a> / <a href="gallery.html">菜单图鉴</a> / <span id="LJR_crumb">详情</span>
+    </div>
+
+    <section class="LJR_panel">
+        <div class="LJR_api_bar">
+            <span>当前调用接口：</span>
+            <code id="LJR_api_url">/api/menu/detail/:id</code>
+            <a id="LJR_api_link" href="/api/menu/detail/1" target="_blank" rel="noopener">直接打开接口 →</a>
+            <span class="LJR_hint">URL 传参：<code>detail.html?id=</code></span>
+        </div>
+
+        <p class="LJR_empty" id="LJR_loading">正在加载餐品详情……</p>
+
+        <article class="LJR_detail" id="LJR_detail" hidden>
+            <div>
+                <img class="LJR_detail_img" id="LJR_detail_img" src="" alt="">
+            </div>
+            <div class="LJR_detail_info">
+                <span class="LJR_kicker" id="LJR_detail_cat">—</span>
+                <h2 id="LJR_detail_title">—</h2>
+                <p id="LJR_detail_desc">—</p>
+                <div class="LJR_detail_meta">
+                    <span>浏览量 <b id="LJR_detail_views">0</b></span>
+                    <span>上架日期 <b id="LJR_detail_time">—</b></span>
+                    <span>餐品编号 <b id="LJR_detail_id">—</b></span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                    <button class="LJR_btn" id="LJR_add_cart" type="button">
+                        <svg class="LJR_icon" aria-hidden="true"><use href="icons/LJR_icons.svg#LJR_ic_cart"></use></svg>加入订单（演示）
+                    </button>
+                    <a class="LJR_btn_ghost" href="gallery.html" style="text-decoration:none;line-height:1.5">返回菜单列表</a>
+                </div>
+                <div class="LJR_demo">
+                    提示：本页为三级页面，通过 <code>?id=</code> 读取详情；每次访问会让数据库中的浏览量 +1，可刷新接口验证。
+                </div>
+            </div>
+        </article>
+
+        <section class="LJR_related" id="LJR_related_box" hidden>
+            <h3>同分类推荐</h3>
+            <div class="LJR_related_grid" id="LJR_related"></div>
+        </section>
+    </section>
+
+    <footer class="LJR_foot">
+        <span>李嘉蕊 · 24002120526 · 高级网页设计</span>
+        <span>GET /api/menu/detail/:id</span>
+    </footer>
+
+</div>
+<div class="LJR_toast" id="LJR_toast"></div>
+<script src="js/LJR_detail.js"></script>
+</body>
+</html>

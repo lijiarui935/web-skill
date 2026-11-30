@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人中心 · 麦当劳点餐 App · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_main.css">
+</head>
+<body>
+<div class="LJR_page">
+
+    <header class="LJR_top">
+        <div class="LJR_brand"><span class="LJR_dot"></span>麦当劳 · 点餐 <em>MCDONALD'S</em></div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="news.html">优惠活动</a>
+            <a href="gallery.html">菜单图鉴</a>
+            <a href="chat.html">AI 点餐</a>
+            <a href="service.html">在线客服</a>
+            <a href="kb.html">门店知识库</a>
+            <a href="vision.html">菜品识别</a>
+            <a href="asr.html">语音点餐</a>
+            <a href="database.html">数据库测试</a>
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+            <a class="LJR_active" href="profile.html">个人中心</a>
+            <a href="admin.html">后台管理</a>
+        </nav>
+    </header>
+
+    <section class="LJR_head">
+        <span class="LJR_kicker">MEMBER · PROFILE</span>
+        <h1>个人中心</h1>
+        <p>登录后由 <code>GET /api/user/profile</code> 读取资料，可修改昵称、手机号与邮箱；登录态 token 保存在 localStorage。</p>
+    </section>
+
+    <p class="LJR_empty" id="LJR_loading">正在校验登录态并加载资料……</p>
+
+    <section class="LJR_profile" id="LJR_profile" hidden>
+        <aside class="LJR_profile_card">
+            <div class="LJR_avatar" id="LJR_avatar">李</div>
+            <h3 id="LJR_nickname_show">—</h3>
+            <span class="LJR_hint" id="LJR_username_show">@—</span>
+            <span class="LJR_badge LJR_badge_ok" id="LJR_role_show">会员</span>
+            <div class="LJR_profile_actions">
+                <a class="LJR_btn_ghost" href="admin.html" id="LJR_admin_entry" hidden style="text-decoration:none;text-align:center">
+                    <svg class="LJR_icon" aria-hidden="true"><use href="icons/LJR_icons.svg#LJR_ic_admin"></use></svg>进入后台管理
+                </a>
+                <a class="LJR_btn_ghost" href="gallery.html" style="text-decoration:none;text-align:center">去点餐</a>
+                <button class="LJR_btn_ghost LJR_btn_danger" type="button" id="LJR_logout">退出登录</button>
+            </div>
+        </aside>
+
+        <div>
+            <div class="LJR_panel" style="margin-top:0">
+                <h3 style="margin:0 0 4px;font-size:16px">账号信息</h3>
+                <div class="LJR_info_list">
+                    <div class="LJR_info_row"><span>用户 ID</span><b id="LJR_info_id">—</b></div>
+                    <div class="LJR_info_row"><span>用户名</span><b id="LJR_info_username">—</b></div>
+                    <div class="LJR_info_row"><span>角色</span><b id="LJR_info_role">—</b></div>
+                    <div class="LJR_info_row"><span>账号状态</span><b id="LJR_info_status">—</b></div>
+                    <div class="LJR_info_row"><span>注册时间</span><b id="LJR_info_create">—</b></div>
+                    <div class="LJR_info_row"><span>最后登录</span><b id="LJR_info_login">—</b></div>
+                </div>
+            </div>
+
+            <div class="LJR_panel">
+                <h3 style="margin:0 0 4px;font-size:16px">修改资料</h3>
+                <p class="LJR_hint" style="margin:0">调用 <code>PUT /api/user/profile</code>，昵称 2-20 字，手机号 11 位，邮箱需含 @</p>
+                <form class="LJR_form" id="LJR_profile_form" novalidate>
+                    <div class="LJR_field">
+                        <label for="LJR_edit_nickname">昵称</label>
+                        <input id="LJR_edit_nickname" type="text" placeholder="2-20 个字符">
+                    </div>
+                    <div class="LJR_field">
+                        <label for="LJR_edit_phone">手机号</label>
+                        <input id="LJR_edit_phone" type="tel" placeholder="11 位手机号，可留空">
+                    </div>
+                    <div class="LJR_field">
+                        <label for="LJR_edit_email">邮箱</label>
+                        <input id="LJR_edit_email" type="email" placeholder="example@ljr.com，可留空">
+                    </div>
+                    <p class="LJR_form_tip" id="LJR_form_tip"></p>
+                    <button class="LJR_btn" type="submit" id="LJR_save">保存修改</button>
+                </form>
+                <div class="LJR_result" id="LJR_result" hidden></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="LJR_foot">
+        <span>李嘉蕊 · 24002120526 · 高级网页设计</span>
+        <span>GET / PUT /api/user/profile · Bearer Token</span>
+    </footer>
+
+</div>
+<div class="LJR_toast" id="LJR_toast"></div>
+<script src="js/LJR_auth.js"></script>
+<script src="js/LJR_profile.js"></script>
+</body>
+</html>
