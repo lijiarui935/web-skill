@@ -7,7 +7,7 @@ const LJR_pool = require('../db/LJR_pool');
 async function LJR_listGallery(LJR_req, LJR_res) {
     try {
         const [LJR_rows] = await LJR_pool.query(
-            'SELECT id, title, description, img_url, category, create_time FROM LJR_gallery ORDER BY create_time DESC'
+            'SELECT id, title, description, img_url, category, views, create_time FROM LJR_gallery ORDER BY create_time DESC'
         );
         LJR_res.json({ code: 0, msg: '查询成功', data: LJR_rows });
     } catch (LJR_err) {

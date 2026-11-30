@@ -1,6 +1,6 @@
 /**
  * 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
- * 功能：首页 Canvas 粒子连线动画 + 健康检查接口探测
+ * 功能：首页 Canvas 金色粒子连线动画（麦当劳红底）+ 健康检查接口探测
  */
 (function () {
     'use strict';
@@ -53,7 +53,7 @@
                     var LJR_dy = LJR_a.y - LJR_b.y;
                     var LJR_dist = Math.sqrt(LJR_dx * LJR_dx + LJR_dy * LJR_dy);
                     if (LJR_dist < LJR_linkDist) {
-                        LJR_ctx.strokeStyle = 'rgba(94, 224, 208, ' + (0.16 * (1 - LJR_dist / LJR_linkDist)) + ')';
+                        LJR_ctx.strokeStyle = 'rgba(255, 214, 110, ' + (0.30 * (1 - LJR_dist / LJR_linkDist)) + ')';
                         LJR_ctx.lineWidth = 1;
                         LJR_ctx.beginPath();
                         LJR_ctx.moveTo(LJR_a.x, LJR_a.y);
@@ -66,7 +66,7 @@
             for (var LJR_k = 0; LJR_k < LJR_dots.length; LJR_k++) {
                 var LJR_d = LJR_dots[LJR_k];
                 LJR_ctx.beginPath();
-                LJR_ctx.fillStyle = LJR_k % 5 === 0 ? 'rgba(255, 184, 107, .9)' : 'rgba(160, 190, 255, .85)';
+                LJR_ctx.fillStyle = LJR_k % 5 === 0 ? 'rgba(255, 248, 220, .95)' : 'rgba(255, 205, 80, .92)';
                 LJR_ctx.arc(LJR_d.x, LJR_d.y, LJR_d.r, 0, Math.PI * 2);
                 LJR_ctx.fill();
             }

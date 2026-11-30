@@ -1,17 +1,18 @@
-/* 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
-   全站样式：深空科技风，纸感留白 + 冷色高光 */
+/* 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+   全站样式：麦当劳点餐 App，奶油纸感底色 + 麦当劳红 #DA291C + 金黄 #FFC72C */
 
 :root {
-    --LJR_bg: #060910;
-    --LJR_bg2: #0b1220;
-    --LJR_ink: #e8eefc;
-    --LJR_muted: #8b9ab5;
-    --LJR_line: rgba(140, 170, 220, .16);
-    --LJR_cyan: #5ee0d0;
-    --LJR_blue: #7c8cff;
-    --LJR_gold: #ffb86b;
-    --LJR_ok: #4ade80;
-    --LJR_bad: #ff7a7a;
+    --LJR_bg: #f8f1e5;
+    --LJR_bg2: #fffaf2;
+    --LJR_ink: #2a1f17;
+    --LJR_muted: #7d6a5a;
+    --LJR_line: rgba(160, 110, 60, .18);
+    --LJR_red: #da291c;
+    --LJR_red_dark: #8f140c;
+    --LJR_gold: #ffc72c;
+    --LJR_gold_deep: #a97000;
+    --LJR_ok: #197a3a;
+    --LJR_bad: #b3261e;
 }
 
 * {
@@ -27,12 +28,12 @@ html, body {
 body {
     min-height: 100vh;
     background:
-        radial-gradient(900px 600px at 12% -10%, rgba(124, 140, 255, .18), transparent 60%),
-        radial-gradient(700px 500px at 92% 6%, rgba(94, 224, 208, .12), transparent 60%),
-        linear-gradient(180deg, var(--LJR_bg2), var(--LJR_bg) 42%);
+        radial-gradient(820px 520px at 8% -8%, rgba(218, 41, 28, .10), transparent 62%),
+        radial-gradient(700px 460px at 96% 4%, rgba(255, 199, 44, .20), transparent 60%),
+        linear-gradient(180deg, var(--LJR_bg2), var(--LJR_bg) 46%);
     background-attachment: fixed;
     color: var(--LJR_ink);
-    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
     line-height: 1.7;
 }
 
@@ -56,17 +57,27 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: Georgia, "Songti SC", serif;
-    letter-spacing: .06em;
+    font-weight: 700;
+    letter-spacing: .04em;
     font-size: 17px;
+    color: var(--LJR_red_dark);
+    white-space: nowrap;
+}
+
+.LJR_brand em {
+    font-style: normal;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    color: var(--LJR_gold_deep);
+    font-weight: 600;
 }
 
 .LJR_dot {
-    width: 9px;
-    height: 9px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--LJR_cyan), var(--LJR_blue));
-    box-shadow: 0 0 14px rgba(94, 224, 208, .8);
+    background: radial-gradient(circle at 35% 30%, #ffe58a, var(--LJR_gold) 55%, #e0a100);
+    box-shadow: 0 0 0 3px rgba(255, 199, 44, .22);
 }
 
 .LJR_top nav {
@@ -85,11 +96,17 @@ body {
     transition: .2s;
 }
 
-.LJR_top nav a:hover,
+.LJR_top nav a:hover {
+    color: var(--LJR_red_dark);
+    border-color: rgba(218, 41, 28, .28);
+    background: rgba(255, 199, 44, .16);
+}
+
 .LJR_top nav a.LJR_active {
-    color: var(--LJR_ink);
-    border-color: var(--LJR_line);
-    background: rgba(255, 255, 255, .04);
+    color: #fff;
+    background: linear-gradient(135deg, var(--LJR_red), var(--LJR_red_dark));
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(218, 41, 28, .28);
 }
 
 /* 页头 */
@@ -101,42 +118,45 @@ body {
     display: inline-block;
     padding: 3px 12px;
     border-radius: 999px;
-    background: rgba(94, 224, 208, .1);
-    border: 1px solid rgba(94, 224, 208, .28);
-    color: var(--LJR_cyan);
+    background: rgba(255, 199, 44, .22);
+    border: 1px solid rgba(218, 41, 28, .22);
+    color: var(--LJR_red_dark);
     font-size: 12px;
     letter-spacing: .1em;
+    font-weight: 600;
 }
 
 .LJR_head h1 {
     margin: 14px 0 8px;
-    font-family: Georgia, "Songti SC", serif;
-    font-size: clamp(28px, 4.6vw, 46px);
-    font-weight: 400;
+    font-size: clamp(28px, 4.6vw, 44px);
+    font-weight: 800;
     letter-spacing: .02em;
+    color: var(--LJR_ink);
 }
 
 .LJR_head p {
     margin: 0;
     color: var(--LJR_muted);
     font-size: 14px;
-    max-width: 620px;
+    max-width: 640px;
 }
 
-/* 首页 Canvas 舞台 */
+/* 首页 Hero 舞台 */
 .LJR_hero {
     position: relative;
     margin-top: 22px;
-    border: 1px solid var(--LJR_line);
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
-    background: radial-gradient(600px 300px at 20% 10%, rgba(124, 140, 255, .18), transparent 70%), #070c16;
+    background:
+        radial-gradient(520px 280px at 82% 0%, rgba(255, 199, 44, .22), transparent 62%),
+        linear-gradient(135deg, #a3160d, var(--LJR_red) 52%, #7c0f08);
+    box-shadow: 0 22px 48px rgba(143, 20, 12, .28);
 }
 
 #LJR_canvas {
     display: block;
     width: 100%;
-    height: 340px;
+    height: 348px;
 }
 
 .LJR_hero_inner {
@@ -145,31 +165,47 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 30px 32px;
+    padding: 30px 34px;
     pointer-events: none;
 }
 
+.LJR_hero_inner .LJR_kicker {
+    align-self: flex-start;
+    background: rgba(255, 199, 44, .94);
+    border-color: transparent;
+    color: #5c2500;
+}
+
 .LJR_hero_inner h2 {
-    margin: 0 0 10px;
-    font-family: Georgia, "Songti SC", serif;
-    font-size: clamp(24px, 3.4vw, 36px);
-    font-weight: 400;
+    margin: 12px 0 6px;
+    font-size: clamp(26px, 3.6vw, 40px);
+    font-weight: 800;
+    color: #fff8e8;
+    letter-spacing: .02em;
+}
+
+.LJR_hero_sub {
+    margin: 0 0 4px;
+    color: rgba(255, 245, 225, .82);
+    font-size: 14px;
+    letter-spacing: .08em;
 }
 
 .LJR_meta {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .LJR_meta span {
     padding: 4px 12px;
     border-radius: 999px;
-    border: 1px solid var(--LJR_line);
-    background: rgba(10, 18, 32, .7);
-    color: #cdd9f0;
+    border: 1px solid rgba(255, 240, 220, .28);
+    background: rgba(72, 8, 4, .34);
+    color: #fff2dc;
     font-size: 12.5px;
+    backdrop-filter: blur(3px);
 }
 
 /* 导航卡片 */
@@ -186,29 +222,31 @@ body {
     padding: 20px;
     border-radius: 16px;
     border: 1px solid var(--LJR_line);
-    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+    background: linear-gradient(160deg, #fffdf8, #fff7ea);
     text-decoration: none;
     color: var(--LJR_ink);
+    box-shadow: 0 4px 14px rgba(120, 80, 40, .05);
     transition: transform .2s, border-color .2s, box-shadow .2s;
 }
 
 .LJR_card:hover {
     transform: translateY(-3px);
-    border-color: rgba(94, 224, 208, .45);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, .35);
+    border-color: rgba(218, 41, 28, .45);
+    box-shadow: 0 16px 34px rgba(143, 20, 12, .12);
 }
 
 .LJR_card_sn {
     font-family: Consolas, monospace;
     font-size: 12px;
-    color: var(--LJR_cyan);
+    color: var(--LJR_red);
     letter-spacing: .12em;
+    font-weight: 700;
 }
 
 .LJR_card h3 {
     margin: 8px 0 6px;
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .LJR_card p {
@@ -222,7 +260,7 @@ body {
     margin-top: 12px;
     font-family: Consolas, monospace;
     font-size: 12px;
-    color: var(--LJR_gold);
+    color: var(--LJR_gold_deep);
 }
 
 /* 面板 */
@@ -231,7 +269,8 @@ body {
     padding: 22px;
     border-radius: 16px;
     border: 1px solid var(--LJR_line);
-    background: rgba(255, 255, 255, .03);
+    background: rgba(255, 253, 247, .82);
+    box-shadow: 0 8px 26px rgba(120, 80, 40, .05);
 }
 
 .LJR_api_bar {
@@ -241,22 +280,23 @@ body {
     gap: 10px;
     padding: 10px 14px;
     border-radius: 12px;
-    border: 1px dashed rgba(94, 224, 208, .4);
-    background: rgba(94, 224, 208, .06);
+    border: 1px dashed rgba(218, 41, 28, .38);
+    background: rgba(255, 199, 44, .12);
     font-size: 13px;
-    color: #bfe9e2;
+    color: #6b3a12;
 }
 
 .LJR_api_bar code {
     font-family: Consolas, monospace;
-    color: var(--LJR_cyan);
+    color: var(--LJR_red_dark);
     word-break: break-all;
 }
 
 .LJR_api_bar a {
-    color: var(--LJR_gold);
+    color: var(--LJR_red);
     text-decoration: none;
     font-size: 12.5px;
+    font-weight: 600;
 }
 
 /* 表单 */
@@ -264,7 +304,7 @@ body {
     display: grid;
     gap: 14px;
     max-width: 460px;
-    margin-top: 6px;
+    margin-top: 16px;
 }
 
 .LJR_field label {
@@ -279,7 +319,7 @@ body {
     padding: 11px 14px;
     border-radius: 10px;
     border: 1px solid var(--LJR_line);
-    background: rgba(6, 12, 22, .8);
+    background: #fffdf9;
     color: var(--LJR_ink);
     font-size: 14px;
     outline: none;
@@ -287,20 +327,21 @@ body {
 }
 
 .LJR_field input:focus {
-    border-color: rgba(94, 224, 208, .6);
-    box-shadow: 0 0 0 3px rgba(94, 224, 208, .12);
+    border-color: rgba(218, 41, 28, .55);
+    box-shadow: 0 0 0 3px rgba(218, 41, 28, .10);
 }
 
 .LJR_btn {
     justify-self: start;
-    padding: 10px 24px;
+    padding: 10px 26px;
     border: none;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--LJR_cyan), var(--LJR_blue));
-    color: #041018;
-    font-weight: 600;
+    background: linear-gradient(135deg, var(--LJR_red), var(--LJR_red_dark));
+    color: #fff5e3;
+    font-weight: 700;
     font-size: 14px;
     cursor: pointer;
+    box-shadow: 0 8px 18px rgba(218, 41, 28, .24);
     transition: .2s;
 }
 
@@ -314,7 +355,7 @@ body {
     padding: 14px 16px;
     border-radius: 12px;
     border: 1px solid var(--LJR_line);
-    background: rgba(6, 12, 22, .6);
+    background: #fffdf8;
     font-size: 13.5px;
     line-height: 1.8;
     white-space: pre-wrap;
@@ -322,15 +363,15 @@ body {
 }
 
 .LJR_result.LJR_ok {
-    border-color: rgba(74, 222, 128, .5);
+    border-color: rgba(25, 122, 58, .42);
     color: var(--LJR_ok);
-    background: rgba(74, 222, 128, .07);
+    background: rgba(25, 122, 58, .07);
 }
 
 .LJR_result.LJR_bad {
-    border-color: rgba(255, 122, 122, .5);
+    border-color: rgba(179, 38, 30, .42);
     color: var(--LJR_bad);
-    background: rgba(255, 122, 122, .07);
+    background: rgba(179, 38, 30, .06);
 }
 
 .LJR_hint {
@@ -338,7 +379,7 @@ body {
     font-size: 12.5px;
 }
 
-/* 新闻列表 */
+/* 优惠列表 */
 .LJR_news {
     margin-top: 16px;
     display: grid;
@@ -346,22 +387,35 @@ body {
 }
 
 .LJR_news_item {
-    padding: 16px 18px;
+    position: relative;
+    padding: 16px 18px 16px 20px;
     border-radius: 14px;
     border: 1px solid var(--LJR_line);
-    background: linear-gradient(150deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
-    transition: border-color .2s, transform .2s;
+    background: linear-gradient(150deg, #fffdf8, #fff8ec);
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+
+.LJR_news_item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--LJR_red), var(--LJR_gold));
 }
 
 .LJR_news_item:hover {
-    border-color: rgba(124, 140, 255, .45);
+    border-color: rgba(218, 41, 28, .4);
     transform: translateX(3px);
+    box-shadow: 0 10px 24px rgba(143, 20, 12, .08);
 }
 
 .LJR_news_item h3 {
     margin: 0 0 6px;
     font-size: 16.5px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .LJR_news_item p {
@@ -375,15 +429,15 @@ body {
     gap: 12px;
     flex-wrap: wrap;
     font-size: 12px;
-    color: #6f7f9c;
+    color: #9b8672;
 }
 
 .LJR_news_meta b {
-    color: var(--LJR_cyan);
-    font-weight: 500;
+    color: var(--LJR_red_dark);
+    font-weight: 600;
 }
 
-/* 图文网格 */
+/* 菜单网格 */
 .LJR_grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -392,24 +446,45 @@ body {
 }
 
 .LJR_tile {
+    position: relative;
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--LJR_line);
-    background: rgba(255, 255, 255, .03);
-    transition: transform .2s, border-color .2s;
+    background: #fffdf8;
+    box-shadow: 0 4px 14px rgba(120, 80, 40, .05);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
 }
 
 .LJR_tile:hover {
     transform: translateY(-3px);
-    border-color: rgba(94, 224, 208, .4);
+    border-color: rgba(218, 41, 28, .4);
+    box-shadow: 0 16px 32px rgba(143, 20, 12, .12);
+}
+
+.LJR_tile_cover {
+    position: relative;
 }
 
 .LJR_tile img {
     display: block;
     width: 100%;
-    height: 170px;
+    height: 190px;
     object-fit: cover;
-    background: #101a2c;
+    background: #f2e3cf;
+}
+
+.LJR_tile_tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: rgba(218, 41, 28, .92);
+    border: 1px solid rgba(255, 236, 200, .5);
+    color: #fff6e0;
+    font-size: 11.5px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
 }
 
 .LJR_tile .LJR_tile_body {
@@ -419,6 +494,7 @@ body {
 .LJR_tile h3 {
     margin: 0 0 6px;
     font-size: 15.5px;
+    font-weight: 700;
 }
 
 .LJR_tile p {
@@ -427,14 +503,21 @@ body {
     font-size: 13px;
 }
 
-.LJR_tag {
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: rgba(124, 140, 255, .14);
-    color: #b7c2ff;
-    font-size: 11.5px;
+/* 李嘉蕊：卡片底部元信息（浏览量 + 日期） */
+.LJR_tile_meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--LJR_line);
+    color: #9b8672;
+    font-size: 12px;
+}
+
+.LJR_tile_meta b {
+    color: var(--LJR_red);
+    font-weight: 600;
 }
 
 /* 页脚与其他 */
@@ -442,7 +525,7 @@ body {
     margin-top: 34px;
     padding-top: 16px;
     border-top: 1px solid var(--LJR_line);
-    color: #5f6f8c;
+    color: #a08a74;
     font-size: 12.5px;
     display: flex;
     justify-content: space-between;
@@ -456,13 +539,296 @@ body {
 }
 
 a.LJR_link {
-    color: var(--LJR_gold);
+    color: var(--LJR_red);
     text-decoration: none;
 }
 
 @media (max-width: 560px) {
     .LJR_page { padding: 18px 14px 48px; }
-    #LJR_canvas { height: 260px; }
-    .LJR_hero_inner { padding: 20px; }
+    #LJR_canvas { height: 300px; }
+    .LJR_hero_inner { padding: 22px 20px; }
     .LJR_meta span { font-size: 11.5px; }
 }
+
+/* ===== 李嘉蕊 · AI 聊天 / 客服（2026-11-30 调整） ===== */
+.LJR_chat {
+    height: 420px;
+    margin-top: 14px;
+    padding: 16px;
+    overflow-y: auto;
+    border-radius: 14px;
+    border: 1px solid var(--LJR_line);
+    background: #fffcf5;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+}
+
+.LJR_chat_empty {
+    margin: auto;
+    text-align: center;
+    color: var(--LJR_muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.LJR_chat_empty b {
+    color: var(--LJR_red_dark);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.LJR_chat_empty span { font-size: 12.5px; }
+
+.LJR_msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+    gap: 5px;
+}
+
+.LJR_msg_user { align-self: flex-end; align-items: flex-end; }
+.LJR_msg_assistant { align-self: flex-start; }
+
+.LJR_msg_who {
+    font-size: 11.5px;
+    color: #a08a74;
+    letter-spacing: .04em;
+}
+
+.LJR_msg_body {
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.LJR_msg_user .LJR_msg_body {
+    background: linear-gradient(135deg, var(--LJR_red), var(--LJR_red_dark));
+    border: 1px solid rgba(143, 20, 12, .3);
+    color: #fff7e8;
+    border-bottom-right-radius: 4px;
+}
+
+.LJR_msg_assistant .LJR_msg_body {
+    background: #fffdf8;
+    border: 1px solid var(--LJR_line);
+    color: var(--LJR_ink);
+    border-bottom-left-radius: 4px;
+}
+
+.LJR_msg_body.LJR_typing { color: var(--LJR_red); }
+
+.LJR_msg_body.LJR_msg_error {
+    border-color: rgba(179, 38, 30, .45);
+    color: var(--LJR_bad);
+    background: rgba(179, 38, 30, .06);
+}
+
+.LJR_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.LJR_chip {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--LJR_line);
+    background: #fffdf8;
+    color: #77624f;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+}
+
+.LJR_chip:hover {
+    color: var(--LJR_red_dark);
+    border-color: rgba(218, 41, 28, .45);
+    background: rgba(255, 199, 44, .16);
+}
+
+.LJR_composer {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    margin-top: 12px;
+}
+
+.LJR_composer textarea {
+    flex: 1;
+    resize: none;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--LJR_line);
+    background: #fffdf9;
+    color: var(--LJR_ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.7;
+    outline: none;
+}
+
+.LJR_composer textarea:focus { border-color: rgba(218, 41, 28, .5); }
+
+.LJR_composer button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--LJR_red), var(--LJR_red_dark));
+    color: #fff6e4;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(218, 41, 28, .2);
+}
+
+.LJR_composer button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.LJR_chat_bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* 平台切换下拉框 */
+.LJR_select {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--LJR_line);
+    background: #fffdf8;
+    color: var(--LJR_ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+}
+
+.LJR_select:focus { border-color: rgba(218, 41, 28, .5); }
+
+.LJR_prompt_box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px dashed rgba(218, 41, 28, .3);
+    background: rgba(255, 199, 44, .12);
+    color: #5f3a19;
+    font-size: 12.5px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.LJR_tests {
+    margin: 10px 0 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* 知识库 / 图像 / 语音页面 */
+.LJR_upload {
+    padding: 26px 16px;
+    border: 1.5px dashed rgba(218, 41, 28, .42);
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+    background: rgba(255, 199, 44, .10);
+    transition: background .2s, border-color .2s;
+}
+
+.LJR_upload.LJR_drag {
+    background: rgba(255, 199, 44, .28);
+    border-color: rgba(218, 41, 28, .8);
+}
+
+.LJR_upload p { margin: 0 0 6px; color: #6b4224; font-size: 14px; font-weight: 600; }
+.LJR_upload input { display: none; }
+
+.LJR_kb_list { display: flex; flex-direction: column; gap: 10px; }
+
+.LJR_kb_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--LJR_line);
+    border-radius: 12px;
+    background: #fffdf8;
+}
+
+.LJR_kb_item b { font-size: 13.5px; color: var(--LJR_ink); font-weight: 700; }
+.LJR_kb_item .LJR_chip { margin: 0; flex: none; }
+
+.LJR_kb_answer {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--LJR_line);
+    background: #fffdf8;
+    min-height: 90px;
+}
+
+.LJR_kb_text { margin: 0 0 12px; white-space: pre-wrap; font-size: 14px; line-height: 1.9; color: var(--LJR_ink); }
+
+.LJR_kb_src_title { font-size: 12px; color: var(--LJR_red_dark); letter-spacing: .08em; margin-bottom: 6px; font-weight: 600; }
+
+.LJR_kb_src {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-left: 3px solid rgba(218, 41, 28, .55);
+    background: rgba(255, 199, 44, .10);
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: #7c5b3d;
+    line-height: 1.7;
+}
+
+.LJR_kb_error { color: var(--LJR_bad); font-size: 13px; margin: 0; }
+
+/* 图像识别页面 */
+.LJR_hide { display: none !important; }
+
+.LJR_vision_preview {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.LJR_vision_preview img {
+    max-width: 220px;
+    max-height: 160px;
+    border-radius: 10px;
+    border: 1px solid var(--LJR_line);
+    object-fit: cover;
+}
+
+.LJR_field { margin-top: 14px; }
+.LJR_field label { display: block; margin-bottom: 6px; font-size: 12.5px; color: var(--LJR_muted); }
+
+.LJR_field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--LJR_line);
+    background: #fffdf9;
+    color: var(--LJR_ink);
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+}
+
+.LJR_field textarea:focus { border-color: rgba(218, 41, 28, .5); }

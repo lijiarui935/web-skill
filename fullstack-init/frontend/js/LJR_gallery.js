@@ -1,6 +1,6 @@
 /**
  * 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
- * 功能：图文列表页，fetch /api/gallery，网格展示上图下文卡片，图片失败显示占位色块
+ * 功能：菜单图鉴页，fetch /api/gallery，网格展示上图下文卡片，图片失败显示占位色块
  */
 (function () {
     'use strict';
@@ -20,22 +20,31 @@
         LJR_canvas.height = 340;
         var LJR_ctx = LJR_canvas.getContext('2d');
         var LJR_grad = LJR_ctx.createLinearGradient(0, 0, 480, 340);
-        LJR_grad.addColorStop(0, '#13203a');
-        LJR_grad.addColorStop(1, '#24405c');
+        LJR_grad.addColorStop(0, '#8f140c');
+        LJR_grad.addColorStop(1, '#da291c');
         LJR_ctx.fillStyle = LJR_grad;
         LJR_ctx.fillRect(0, 0, 480, 340);
-        LJR_ctx.strokeStyle = 'rgba(94, 224, 208, .35)';
+        LJR_ctx.strokeStyle = 'rgba(255, 199, 44, .45)';
         LJR_ctx.lineWidth = 2;
         for (var LJR_i = 0; LJR_i < 6; LJR_i++) {
             LJR_ctx.beginPath();
             LJR_ctx.arc(240, 170, 40 + LJR_i * 26, 0, Math.PI * 2);
             LJR_ctx.stroke();
         }
-        LJR_ctx.fillStyle = 'rgba(232, 238, 252, .8)';
+        LJR_ctx.fillStyle = 'rgba(255, 246, 224, .9)';
         LJR_ctx.font = '20px "Microsoft YaHei", sans-serif';
         LJR_ctx.textAlign = 'center';
         LJR_ctx.fillText(LJR_title || '图片加载失败', 240, 178, 400);
         LJR_img.src = LJR_canvas.toDataURL('image/png');
+    }
+
+    // 李嘉蕊：日期只显示到天，和老师示例一致
+    function LJR_formatDay(LJR_value) {
+        if (!LJR_value) return '—';
+        var LJR_date = new Date(LJR_value);
+        if (isNaN(LJR_date.getTime())) return String(LJR_value).slice(0, 10);
+        var LJR_pad = function (LJR_n) { return LJR_n < 10 ? '0' + LJR_n : '' + LJR_n; };
+        return LJR_date.getFullYear() + '-' + LJR_pad(LJR_date.getMonth() + 1) + '-' + LJR_pad(LJR_date.getDate());
     }
 
     function LJR_render(LJR_items) {
@@ -50,6 +59,9 @@
             var LJR_tile = document.createElement('article');
             LJR_tile.className = 'LJR_tile';
 
+            var LJR_cover = document.createElement('div');
+            LJR_cover.className = 'LJR_tile_cover';
+
             var LJR_img = document.createElement('img');
             LJR_img.alt = LJR_item.title;
             LJR_img.loading = 'lazy';
@@ -58,12 +70,15 @@
                 LJR_fallback(LJR_img, LJR_item.title);
             }, { once: true });
 
+            var LJR_tag = document.createElement('span');
+            LJR_tag.className = 'LJR_tile_tag';
+            LJR_tag.textContent = LJR_item.category;
+
+            LJR_cover.appendChild(LJR_img);
+            LJR_cover.appendChild(LJR_tag);
+
             var LJR_body = document.createElement('div');
             LJR_body.className = 'LJR_tile_body';
-
-            var LJR_tag = document.createElement('span');
-            LJR_tag.className = 'LJR_tag';
-            LJR_tag.textContent = LJR_item.category;
 
             var LJR_h3 = document.createElement('h3');
             LJR_h3.textContent = LJR_item.title;
@@ -71,10 +86,16 @@
             var LJR_p = document.createElement('p');
             LJR_p.textContent = LJR_item.description;
 
-            LJR_body.appendChild(LJR_tag);
+            var LJR_meta = document.createElement('div');
+            LJR_meta.className = 'LJR_tile_meta';
+            LJR_meta.innerHTML = '<span>浏览量 <b></b></span><span></span>';
+            LJR_meta.querySelector('b').textContent = LJR_item.views == null ? 0 : LJR_item.views;
+            LJR_meta.lastElementChild.textContent = LJR_formatDay(LJR_item.create_time);
+
             LJR_body.appendChild(LJR_h3);
             LJR_body.appendChild(LJR_p);
-            LJR_tile.appendChild(LJR_img);
+            LJR_body.appendChild(LJR_meta);
+            LJR_tile.appendChild(LJR_cover);
             LJR_tile.appendChild(LJR_body);
             LJR_grid.appendChild(LJR_tile);
         });

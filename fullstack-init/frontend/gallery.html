@@ -3,27 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>图文列表 · 李嘉蕊 24002120526</title>
-<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<title>菜单图鉴 · 麦当劳点餐 App · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
 <link rel="stylesheet" href="css/LJR_main.css">
 </head>
 <body>
 <div class="LJR_page">
 
     <header class="LJR_top">
-        <div class="LJR_brand"><span class="LJR_dot"></span>星轨 · STELLAR TRACK</div>
+        <div class="LJR_brand"><span class="LJR_dot"></span>麦当劳 · 点餐 <em>MCDONALD'S</em></div>
         <nav>
             <a href="index.html">首页</a>
             <a href="database.html">数据库测试</a>
-            <a href="news.html">科技新闻</a>
-            <a class="LJR_active" href="gallery.html">图文列表</a>
+            <a href="news.html">优惠活动</a>
+            <a class="LJR_active" href="gallery.html">菜单图鉴</a>
+            <a href="chat.html">AI 点餐</a>
+            <a href="service.html">在线客服</a>
+            <a href="kb.html">门店知识库</a>
+            <a href="vision.html">菜品识别</a>
+            <a href="asr.html">语音点餐</a>
         </nav>
     </header>
 
     <section class="LJR_head">
-        <span class="LJR_kicker">STEP 6 · GALLERY</span>
-        <h1>图文列表</h1>
-        <p>数据来自 MySQL 表 <b>LJR_gallery</b>，网格布局展示"上图下文"卡片，图片为本地生成。</p>
+        <span class="LJR_kicker">STEP 6 · MENU</span>
+        <h1>菜单图鉴</h1>
+        <p>数据来自 MySQL 表 <b>LJR_gallery</b>，网格布局展示"上图下文"餐品卡片，含分类标签、浏览量与上架日期。</p>
     </section>
 
     <section class="LJR_panel">
@@ -33,7 +38,7 @@
             <a id="LJR_api_link" href="/api/gallery" target="_blank" rel="noopener">直接打开接口 →</a>
         </div>
 
-        <p class="LJR_loading" id="LJR_loading">正在加载图文……</p>
+        <p class="LJR_loading" id="LJR_loading">正在加载菜单……</p>
         <div class="LJR_grid" id="LJR_gallery_grid"></div>
     </section>
 

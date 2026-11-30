@@ -1,6 +1,6 @@
 /**
  * 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
- * 功能：科技新闻控制器，从 LJR_news 表按发布时间倒序读取
+ * 功能：优惠活动控制器，从 LJR_news 表按发布时间倒序读取
  */
 const LJR_pool = require('../db/LJR_pool');
 

@@ -1,6 +1,6 @@
 /**
  * 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
- * 功能：科技新闻页，fetch /api/news 并按发布时间展示
+ * 功能：优惠活动页，fetch /api/news 并按发布时间展示
  */
 (function () {
     'use strict';
@@ -26,7 +26,7 @@
     function LJR_render(LJR_items) {
         LJR_list.innerHTML = '';
         if (!LJR_items || !LJR_items.length) {
-            LJR_loading.textContent = '暂时没有新闻数据';
+            LJR_loading.textContent = '暂时没有优惠数据';
             return;
         }
         LJR_loading.style.display = 'none';

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语音点餐 · 七牛 Qwen-Audio-ASR · 麦当劳点餐 App · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_main.css">
+</head>
+<body>
+<div class="LJR_page">
+
+    <header class="LJR_top">
+        <div class="LJR_brand"><span class="LJR_dot"></span>麦当劳 · 点餐 <em>MCDONALD'S</em></div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="database.html">数据库测试</a>
+            <a href="news.html">优惠活动</a>
+            <a href="gallery.html">菜单图鉴</a>
+            <a href="chat.html">AI 点餐</a>
+            <a href="service.html">在线客服</a>
+            <a href="kb.html">门店知识库</a>
+            <a href="vision.html">菜品识别</a>
+            <a class="LJR_active" href="asr.html">语音点餐</a>
+        </nav>
+    </header>
+
+    <section class="LJR_head">
+        <span class="LJR_kicker">TASK 6 · SPEECH TO TEXT</span>
+        <h1>语音点餐</h1>
+        <p>对着手机说一句想吃的，比如「来一份巨无霸套餐和一杯可乐」，模型会把语音转成文字。</p>
+    </section>
+
+    <section class="LJR_panel">
+        <h2 style="margin:0 0 4px;font-size:17px">① 录入语音</h2>
+        <p class="LJR_hint" style="margin:0 0 12px">方式一：直接录音（需要授权麦克风，录完自动转成 wav 再上传）。方式二：上传已有音频文件。</p>
+
+        <div class="LJR_chat_bar" style="margin-bottom:12px">
+            <button type="button" id="LJR_rec_btn" class="LJR_chip">开始录音</button>
+            <span class="LJR_hint" id="LJR_rec_status">未录音</span>
+            <audio id="LJR_rec_audio" controls class="LJR_hide" style="max-width:240px"></audio>
+        </div>
+
+        <div class="LJR_upload" id="LJR_asr_dropzone">
+            <input type="file" id="LJR_asr_file" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg,.flac,.aac,.amr">
+            <p>点击选择音频，或拖到这里</p>
+            <span class="LJR_hint">支持 mp3 / wav / m4a / ogg / flac，≤20MB</span>
+        </div>
+
+        <div class="LJR_chat_bar">
+            <span class="LJR_hint" id="LJR_asr_picked">尚未选择文件</span>
+            <button type="button" id="LJR_asr_go" class="LJR_chip">开始识别</button>
+        </div>
+    </section>
+
+    <section class="LJR_panel">
+        <h2 style="margin:0 0 10px;font-size:17px">② 识别结果</h2>
+        <div class="LJR_kb_answer" id="LJR_asr_result">
+            <p class="LJR_hint">识别出的文字会显示在这里，可以直接当点餐备注。</p>
+        </div>
+        <div class="LJR_chat_bar">
+            <span class="LJR_hint" id="LJR_asr_model">模型：qwen-audio-3.0-asr-flash</span>
+            <button type="button" id="LJR_asr_copy" class="LJR_chip">复制文字</button>
+        </div>
+    </section>
+
+    <footer class="LJR_foot">
+        <span>李嘉蕊 · 24002120526 · 高级网页设计</span>
+        <span>POST /api/asr/transcribe</span>
+    </footer>
+
+</div>
+<script src="js/LJR_asr.js"></script>
+</body>
+</html>

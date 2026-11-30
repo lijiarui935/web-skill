@@ -43,3 +43,45 @@
 时间：2026-11-20
 大模型：DeepSeek-V4.1-Flash
 提示词：完成图文列表页面：1、在 MySQL 中新建表 LJR_gallery，字段 id、title、description、img_url、category、create_time，插入至少 8 条测试数据；2、后端提供 GET /api/gallery 接口，返回全部图文数据；3、新建 frontend/gallery.html，页面顶部显示接口地址，下方用网格布局展示"上图下文"卡片；4、图片加载失败时显示占位色块，不要出现破图图标；5、页面适配手机宽度；6、记录写入 backend/LJR_database.md、backend/LJR_interface.md 和 lijiarui_prompt.md，并在首页加入口。
+
+---
+
+时间：2026-11-20
+大模型：DeepSeek-V4.1-Flash
+提示词：老师示例的图文卡片有真实照片、图片左上角分类标签、底部浏览量和日期，我的缺这些，按老师的样子补齐（换真实图片、加 views 字段并展示）。
+
+---
+
+时间：2026-11-25
+大模型：DeepSeek-V4.1-Flash
+提示词：使用硅基流动API key创建基本AI应用:AI聊天（Api-key：已脱敏）。先用《全栈项目初始化》把项目跑起来（前端 + 后端 + 数据库），在这套项目上加一个页面和一个接口。
+
+---
+
+时间：2026-11-25
+大模型：DeepSeek-V4.1-Flash
+提示词：https://spontaneous-valkyrie-4e4229.netlify.app/llm-app-lesson 把里面的东西弄完，还需要改什么信息告诉我。
+
+---
+
+时间：2026-11-25
+大模型：DeepSeek-V4.1-Flash
+提示词：完成知识库文件上传功能，构建2个知识库文件，完成基于知识库的问答，支持doc和docx，ppt，完成知识库管理（RAG）：基于本地文件（如 PDF/TXT）上传、解析，构建专属自动客服或问答系统，包括知识库文件上传模块。在控制台输出发送给大模型的数据和接受自大模型的数据。
+
+---
+
+时间：2026-11-25
+大模型：DeepSeek-V4.1-Flash
+提示词：完成图像识别功能，上传图片，返回该图片的描述，使用已有的api-key和模型。
+
+---
+
+时间：2026-11-25
+大模型：DeepSeek-V4.1-Flash
+提示词：实现一个语音识别的功能，使用七牛的Qwen-Audio-3.0-ASR-Flash模型，输入语音，输出文字。
+
+---
+
+时间：2026-11-30
+大模型：DeepSeek-V4.1-Flash
+提示词：四级项目三要契合三级项目的主题，主题是麦当劳点餐 App，整套都改成麦当劳点餐 App：前端 9 个页面文案与导航、CSS 红黄视觉、JS 人设与提示词、后端知识库提示词与样例文件、数据库优惠活动与菜单数据、readme，并重新生成项目报告 docx 和源码 zip。

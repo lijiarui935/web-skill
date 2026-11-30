@@ -77,3 +77,59 @@ INSERT INTO LJR_gallery (title, description, img_url, category, create_time) VAL
 ('液冷数据中心', '服务器整机浸没在绝缘冷却液中，PUE 可降至 1.1 以下。', 'images/LJR_gallery_7.jpg', '云计算', '2026-11-04 10:00:00'),
 ('城市 NOA 路测', '智能汽车在城市道路完成无图导航辅助驾驶测试。', 'images/LJR_gallery_8.jpg', '智能汽车', '2026-11-03 10:00:00');
 ```
+
+---
+
+## 4. 图文表增加浏览量字段（2026-11-20）
+
+```sql
+ALTER TABLE LJR_gallery ADD COLUMN views INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '浏览量' AFTER category;
+
+UPDATE LJR_gallery SET views = 1860 WHERE id = 1;
+UPDATE LJR_gallery SET views = 2730 WHERE id = 2;
+UPDATE LJR_gallery SET views = 1524 WHERE id = 3;
+UPDATE LJR_gallery SET views = 3210 WHERE id = 4;
+UPDATE LJR_gallery SET views = 986  WHERE id = 5;
+UPDATE LJR_gallery SET views = 1742 WHERE id = 6;
+UPDATE LJR_gallery SET views = 2088 WHERE id = 7;
+UPDATE LJR_gallery SET views = 1355 WHERE id = 8;
+```
+
+---
+
+## 5. 调整第 6 条图文与配图一致（2026-11-20）
+
+```sql
+UPDATE LJR_gallery
+SET title = '戈壁光伏电站',
+    description = '数万块光伏组件在戈壁滩上追光发电，配套储能平抑出力波动。'
+WHERE id = 6;
+```
+
+---
+
+## 6. 麦当劳点餐 App 主题数据（2026-11-30）
+
+> 站点整体切换为「麦当劳点餐 App」主题，表结构与字段不变，仅将第 2、3 节的测试数据更新为麦当劳优惠活动与菜单图鉴。按顺序执行下面的 UPDATE 即可从旧数据迁移到麦当劳主题。
+
+```sql
+UPDATE LJR_news SET title = '「1+1 随心配」限时回归：11 元任选两件', summary = '经典红区 + 白区自由组合，11 元任选两件，工作日 10:30 后供应。', content = '「1+1 随心配」是麦当劳人气点单方式：红区选主食（双层吉士汉堡、麦乐鸡等），白区选饮品或小食，两件只要 11 元。活动期间工作日 10:30 后供应，堂食、外带与麦乐送同享。', source = '麦当劳中国', publish_time = '2026-11-28 09:00:00', cover_img = '' WHERE id = 1;
+UPDATE LJR_news SET title = '巨无霸套餐限时 29.9 元', summary = '巨无霸 + 大薯条 + 中可乐，限时 29.9 元，到店与麦乐送同享。', content = '巨无霸套餐（巨无霸 + 大薯条 + 中可乐）原价 35 元，活动期间限时 29.9 元。到店点餐、自助点餐机与麦乐送均可享受，每位会员每天限购 2 份。', source = '麦乐送', publish_time = '2026-11-26 10:30:00', cover_img = '' WHERE id = 2;
+UPDATE LJR_news SET title = '麦乐送满 39 元免配送费', summary = '门店 3 公里内配送，起送 20 元，满 39 元免 6 元配送费。', content = '麦乐送服务范围覆盖门店周边 3 公里，起送金额 20 元，配送费 6 元；单笔实付满 39 元免配送费。高峰期预计 30 分钟送达，可在 App 内实时查看骑手位置。', source = '麦乐送', publish_time = '2026-11-24 11:00:00', cover_img = '' WHERE id = 3;
+UPDATE LJR_news SET title = '周三会员日：麦辣鸡腿堡买一送一', summary = '每周三会员日，麦辣鸡腿堡买一送一，堂食外带均可。', content = '每周三为麦当劳会员日，到店出示会员码即可享受麦辣鸡腿堡买一送一。活动仅限堂食与外带，不与其他优惠同享，每位会员每周限享 1 次。', source = '麦当劳会员中心', publish_time = '2026-11-22 08:30:00', cover_img = '' WHERE id = 4;
+UPDATE LJR_news SET title = '早餐时段现磨咖啡第二杯半价', summary = '07:00–10:30 早餐时段，麦咖啡现磨咖啡第二杯半价。', content = '早餐时段（07:00–10:30）购买任意麦咖啡现磨咖啡，第二杯享受半价优惠。可选拿铁、美式与卡布奇诺，冷热均可，第二杯价格较低者半价。', source = '麦当劳中国', publish_time = '2026-11-20 07:30:00', cover_img = '' WHERE id = 5;
+UPDATE LJR_news SET title = '儿童套餐本周赠「汪汪队」玩具', summary = '购买儿童套餐随机赠送汪汪队立大功玩具一款，数量有限。', content = '本周购买儿童套餐（25 元）可随机获赠「汪汪队立大功」玩具一款，共 4 款可选，数量有限赠完即止。儿童套餐含主食、小食、饮品与玩具，适合 3–10 岁儿童。', source = '门店公告', publish_time = '2026-11-18 09:20:00', cover_img = '' WHERE id = 6;
+UPDATE LJR_news SET title = '金黄薯条第二份 5 折', summary = '下午茶时段 14:00–17:00，大薯条第二份 5 折。', content = '每天 14:00–17:00 下午茶时段，购买大份金黄薯条，第二份享受 5 折优惠。薯条现点现炸，外脆内软，建议趁热享用。', source = '麦当劳中国', publish_time = '2026-11-15 14:00:00', cover_img = '' WHERE id = 7;
+UPDATE LJR_news SET title = '新品尝鲜：杨枝甘露麦旋风 14 元', summary = '芒果、西柚与椰奶风味冰淇淋，新品尝鲜价 14 元。', content = '全新杨枝甘露麦旋风上线：香草冰淇淋加入芒果果肉、西柚粒与椰奶风味酱，口感清爽。新品尝鲜价 14 元，全国门店限量供应。', source = '麦当劳中国', publish_time = '2026-11-12 10:00:00', cover_img = '' WHERE id = 8;
+
+UPDATE LJR_gallery SET title = '巨无霸', description = '双层牛肉饼配生菜、芝士与秘制酱料，麦当劳经典招牌汉堡。', img_url = 'images/LJR_gallery_1.jpg', category = '汉堡', views = 3210, create_time = '2026-11-28 10:00:00' WHERE id = 1;
+UPDATE LJR_gallery SET title = '麦辣鸡腿堡', description = '香辣鸡腿肉配生菜与沙拉酱，微辣口感，现点现做。', img_url = 'images/LJR_gallery_2.jpg', category = '汉堡', views = 2860, create_time = '2026-11-27 10:00:00' WHERE id = 2;
+UPDATE LJR_gallery SET title = '金黄薯条', description = '外脆内软的经典薯条，可选大、中、小份，现炸更香。', img_url = 'images/LJR_gallery_3.jpg', category = '小食', views = 3540, create_time = '2026-11-26 10:00:00' WHERE id = 3;
+UPDATE LJR_gallery SET title = '麦乐鸡', description = '五块装鸡块，外酥里嫩，搭配酸甜酱或番茄酱。', img_url = 'images/LJR_gallery_4.jpg', category = '小食', views = 2140, create_time = '2026-11-25 10:00:00' WHERE id = 4;
+UPDATE LJR_gallery SET title = '原味麦旋风', description = '香草冰淇淋拌入奥利奥饼干碎，冰凉绵密。', img_url = 'images/LJR_gallery_5.jpg', category = '甜品', views = 1980, create_time = '2026-11-24 10:00:00' WHERE id = 5;
+UPDATE LJR_gallery SET title = '可口可乐', description = '冰镇中杯可乐，气泡充足，套餐好搭档。', img_url = 'images/LJR_gallery_6.jpg', category = '饮品', views = 1760, create_time = '2026-11-23 10:00:00' WHERE id = 6;
+UPDATE LJR_gallery SET title = '猪柳蛋麦满分', description = '早餐招牌，猪柳饼、鸡蛋与芝士夹在英式松饼中。', img_url = 'images/LJR_gallery_7.jpg', category = '早餐', views = 1420, create_time = '2026-11-22 10:00:00' WHERE id = 7;
+UPDATE LJR_gallery SET title = '麦咖啡拿铁', description = '现磨咖啡与丝滑牛奶融合，冷热可选。', img_url = 'images/LJR_gallery_8.jpg', category = '咖啡', views = 1250, create_time = '2026-11-21 10:00:00' WHERE id = 8;
+```
+
+> 苹果派/饮品等新品可直接追加 INSERT；图片文件位于 `frontend/images/LJR_gallery_1.jpg` ~ `LJR_gallery_8.jpg`。

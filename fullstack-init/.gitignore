@@ -2,3 +2,6 @@ node_modules/
 .env
 *.log
 .DS_Store
+# 李嘉蕊：知识库运行时数据（上传临时文件与向量库）
+backend/uploads/
+backend/kb/

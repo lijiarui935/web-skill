@@ -33,6 +33,14 @@ LJR_app.get('/api/health', function (LJR_req, LJR_res) {
 LJR_app.use('/api', require('./routes/LJR_db'));
 LJR_app.use('/api/news', require('./routes/LJR_news'));
 LJR_app.use('/api/gallery', require('./routes/LJR_gallery'));
+// 李嘉蕊：AI 聊天接口（转发硅基流动）
+LJR_app.use('/api', require('./routes/LJR_chat'));
+// 李嘉蕊：知识库（RAG）上传、解析、检索问答
+LJR_app.use('/api/kb', require('./routes/LJR_kb'));
+// 李嘉蕊：图像识别（视觉大模型）
+LJR_app.use('/api/vision', require('./routes/LJR_vision'));
+// 李嘉蕊：语音识别（七牛 Qwen-Audio-3.0-ASR-Flash）
+LJR_app.use('/api/asr', require('./routes/LJR_asr'));
 
 // 李嘉蕊：托管前端静态资源，浏览器直接访问 http://localhost:8526/
 LJR_app.use(express.static(path.join(__dirname, '..', 'frontend')));
