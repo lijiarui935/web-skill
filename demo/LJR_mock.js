@@ -18,14 +18,14 @@
     ];
 
     var LJR_gallery = [
-        { id: 1, title: '巨无霸', description: '双层牛肉饼配生菜、芝士与秘制酱料，麦当劳经典招牌汉堡。', img_url: 'images/LJR_gallery_1.jpg', category: '汉堡', views: 3210, create_time: '2026-11-28T02:00:00Z' },
-        { id: 2, title: '麦辣鸡腿堡', description: '香辣鸡腿肉配生菜与沙拉酱，微辣口感，现点现做。', img_url: 'images/LJR_gallery_2.jpg', category: '汉堡', views: 2860, create_time: '2026-11-27T02:00:00Z' },
-        { id: 3, title: '金黄薯条', description: '外脆内软的经典薯条，可选大、中、小份，现炸更香。', img_url: 'images/LJR_gallery_3.jpg', category: '小食', views: 3540, create_time: '2026-11-26T02:00:00Z' },
-        { id: 4, title: '麦乐鸡', description: '五块装鸡块，外酥里嫩，搭配酸甜酱或番茄酱。', img_url: 'images/LJR_gallery_4.jpg', category: '小食', views: 2140, create_time: '2026-11-25T02:00:00Z' },
-        { id: 5, title: '原味麦旋风', description: '香草冰淇淋拌入奥利奥饼干碎，冰凉绵密。', img_url: 'images/LJR_gallery_5.jpg', category: '甜品', views: 1980, create_time: '2026-11-24T02:00:00Z' },
-        { id: 6, title: '可口可乐', description: '冰镇中杯可乐，气泡充足，套餐好搭档。', img_url: 'images/LJR_gallery_6.jpg', category: '饮品', views: 1760, create_time: '2026-11-23T02:00:00Z' },
-        { id: 7, title: '猪柳蛋麦满分', description: '早餐招牌，猪柳饼、鸡蛋与芝士夹在英式松饼中。', img_url: 'images/LJR_gallery_7.jpg', category: '早餐', views: 1420, create_time: '2026-11-22T02:00:00Z' },
-        { id: 8, title: '麦咖啡拿铁', description: '现磨咖啡与丝滑牛奶融合，冷热可选。', img_url: 'images/LJR_gallery_8.jpg', category: '咖啡', views: 1250, create_time: '2026-11-21T02:00:00Z' }
+        { id: 1, title: '巨无霸', description: '双层牛肉饼配生菜、芝士与秘制酱料，麦当劳经典招牌汉堡。', price: 23, img_url: 'images/LJR_gallery_1.jpg', category: '汉堡', views: 3210, create_time: '2026-11-28T02:00:00Z' },
+        { id: 2, title: '麦辣鸡腿堡', description: '香辣鸡腿肉配生菜与沙拉酱，微辣口感，现点现做。', price: 20, img_url: 'images/LJR_gallery_2.jpg', category: '汉堡', views: 2860, create_time: '2026-11-27T02:00:00Z' },
+        { id: 3, title: '金黄薯条', description: '外脆内软的经典薯条，可选大、中、小份，现炸更香。', price: 12, img_url: 'images/LJR_gallery_3.jpg', category: '小食', views: 3540, create_time: '2026-11-26T02:00:00Z' },
+        { id: 4, title: '麦乐鸡', description: '五块装鸡块，外酥里嫩，搭配酸甜酱或番茄酱。', price: 13.5, img_url: 'images/LJR_gallery_4.jpg', category: '小食', views: 2140, create_time: '2026-11-25T02:00:00Z' },
+        { id: 5, title: '原味麦旋风', description: '香草冰淇淋拌入奥利奥饼干碎，冰凉绵密。', price: 12, img_url: 'images/LJR_gallery_5.jpg', category: '甜品', views: 1980, create_time: '2026-11-24T02:00:00Z' },
+        { id: 6, title: '可口可乐', description: '冰镇中杯可乐，气泡充足，套餐好搭档。', price: 9, img_url: 'images/LJR_gallery_6.jpg', category: '饮品', views: 1760, create_time: '2026-11-23T02:00:00Z' },
+        { id: 7, title: '猪柳蛋麦满分', description: '早餐招牌，猪柳饼、鸡蛋与芝士夹在英式松饼中。', price: 15, img_url: 'images/LJR_gallery_7.jpg', category: '早餐', views: 1420, create_time: '2026-11-22T02:00:00Z' },
+        { id: 8, title: '麦咖啡拿铁', description: '现磨咖啡与丝滑牛奶融合，冷热可选。', price: 16, img_url: 'images/LJR_gallery_8.jpg', category: '咖啡', views: 1250, create_time: '2026-11-21T02:00:00Z' }
     ];
 
     var LJR_users = [
@@ -104,6 +104,30 @@
         if (!LJR_match) return null;
         var LJR_uid = Number(LJR_match[1]);
         return LJR_users.filter(function (LJR_u) { return LJR_u.id === LJR_uid; })[0] || null;
+    }
+
+    var LJR_ORDER_KEY = 'LJR_mock_orders';
+    function LJR_nowText() {
+        var LJR_d = new Date();
+        var LJR_p = function (LJR_n) { return LJR_n < 10 ? '0' + LJR_n : '' + LJR_n; };
+        return LJR_d.getFullYear() + '-' + LJR_p(LJR_d.getMonth() + 1) + '-' + LJR_p(LJR_d.getDate()) +
+            ' ' + LJR_p(LJR_d.getHours()) + ':' + LJR_p(LJR_d.getMinutes()) + ':' + LJR_p(LJR_d.getSeconds());
+    }
+    // 静态演示没有数据库，订单存 localStorage，刷新页面后仍然保留
+    function LJR_readOrders() {
+        try {
+            var LJR_arr = JSON.parse(localStorage.getItem(LJR_ORDER_KEY) || 'null');
+            if (Array.isArray(LJR_arr)) return LJR_arr;
+        } catch (LJR_e) {}
+        var LJR_seed = [
+            { id: 2, user_id: 2, items: [{ id: 2, title: '麦辣鸡腿堡', spec: '套餐', count: 1, price: 26 }, { id: 3, title: '金黄薯条', spec: '单点', count: 1, price: 12 }], amount: 38, status: 'done', remark: '', create_time: '2026-11-29 12:18:00' },
+            { id: 1, user_id: 2, items: [{ id: 1, title: '巨无霸', spec: '套餐', count: 1, price: 29 }, { id: 6, title: '可口可乐', spec: '单点', count: 2, price: 9 }], amount: 47, status: 'paid', remark: '不要番茄酱', create_time: '2026-11-30 09:42:00' }
+        ];
+        try { localStorage.setItem(LJR_ORDER_KEY, JSON.stringify(LJR_seed)); } catch (LJR_e) {}
+        return LJR_seed;
+    }
+    function LJR_writeOrders(LJR_arr) {
+        try { localStorage.setItem(LJR_ORDER_KEY, JSON.stringify(LJR_arr)); } catch (LJR_e) {}
     }
 
     // 静态演示版 AI：根据关键词返回预设文案
@@ -262,6 +286,67 @@
                 return LJR_ok(LJR_publicUser(LJR_me), '资料已保存');
             }
             return LJR_ok(LJR_publicUser(LJR_me));
+        }
+
+        /* ---------- 移动端点餐订单 ---------- */
+        if (LJR_path === '/api/order/create' && LJR_method === 'POST') {
+            var LJR_ou = LJR_currentUser(LJR_init);
+            if (!LJR_ou) return LJR_json({ code: 401, msg: '未登录或登录已过期，请重新登录', data: null }, 401);
+            var LJR_ob = LJR_bodyJson(LJR_init);
+            var LJR_rawItems = Array.isArray(LJR_ob.items) ? LJR_ob.items : [];
+            if (!LJR_rawItems.length) return LJR_fail('请先选择商品');
+            if (LJR_rawItems.length > 30) return LJR_fail('单笔订单最多 30 种商品');
+            var LJR_items = [];
+            var LJR_amount = 0;
+            for (var LJR_ii = 0; LJR_ii < LJR_rawItems.length; LJR_ii++) {
+                var LJR_it = LJR_rawItems[LJR_ii] || {};
+                var LJR_goods = LJR_gallery.filter(function (LJR_g) { return LJR_g.id === Number(LJR_it.id); })[0];
+                if (!LJR_goods) return LJR_fail('商品不存在或已下架');
+                var LJR_cnt = Math.max(1, Math.min(20, parseInt(LJR_it.count, 10) || 1));
+                var LJR_spec = LJR_it.spec === '套餐' ? '套餐' : '单点';
+                var LJR_unit = Math.round((Number(LJR_goods.price || 0) + (LJR_spec === '套餐' ? 6 : 0)) * 100) / 100;
+                LJR_amount += LJR_unit * LJR_cnt;
+                LJR_items.push({ id: LJR_goods.id, title: LJR_goods.title, img_url: LJR_goods.img_url, spec: LJR_spec, count: LJR_cnt, price: LJR_unit });
+            }
+            var LJR_orders0 = LJR_readOrders();
+            var LJR_newOrder = {
+                id: LJR_orders0.reduce(function (LJR_m, LJR_o) { return Math.max(LJR_m, LJR_o.id); }, 0) + 1,
+                user_id: LJR_ou.id,
+                items: LJR_items,
+                amount: Math.round(LJR_amount * 100) / 100,
+                status: 'paid',
+                remark: String(LJR_ob.remark || '').slice(0, 200),
+                create_time: LJR_nowText()
+            };
+            LJR_orders0.unshift(LJR_newOrder);
+            LJR_writeOrders(LJR_orders0);
+            return LJR_ok(LJR_newOrder, '下单成功');
+        }
+        if (LJR_path === '/api/order/list') {
+            var LJR_lu = LJR_currentUser(LJR_init);
+            if (!LJR_lu) return LJR_json({ code: 401, msg: '未登录或登录已过期，请重新登录', data: null }, 401);
+            var LJR_mine = LJR_readOrders().filter(function (LJR_o) { return LJR_o.user_id === LJR_lu.id; });
+            var LJR_counts = { paid: 0, done: 0, cancelled: 0 };
+            LJR_mine.forEach(function (LJR_o) { if (LJR_counts[LJR_o.status] !== undefined) LJR_counts[LJR_o.status] += 1; });
+            var LJR_filtered = LJR_queryObj.status ? LJR_mine.filter(function (LJR_o) { return LJR_o.status === LJR_queryObj.status; }) : LJR_mine;
+            LJR_filtered = LJR_filtered.slice().sort(function (LJR_a, LJR_b) { return LJR_a.create_time < LJR_b.create_time ? 1 : -1; });
+            if (parseInt(LJR_queryObj.pageSize, 10) > 30) LJR_queryObj.pageSize = 30;
+            var LJR_opg = LJR_paged(LJR_filtered, LJR_queryObj, 8);
+            LJR_opg.counts = LJR_counts;
+            return LJR_ok(LJR_opg, '查询成功');
+        }
+        if (LJR_path === '/api/order/status' && LJR_method === 'POST') {
+            var LJR_su = LJR_currentUser(LJR_init);
+            if (!LJR_su) return LJR_json({ code: 401, msg: '未登录或登录已过期，请重新登录', data: null }, 401);
+            var LJR_sb = LJR_bodyJson(LJR_init);
+            if (LJR_sb.status !== 'done' && LJR_sb.status !== 'cancelled') return LJR_fail('订单状态不合法');
+            var LJR_orders1 = LJR_readOrders();
+            var LJR_target = LJR_orders1.filter(function (LJR_o) { return LJR_o.id === Number(LJR_sb.id) && LJR_o.user_id === LJR_su.id; })[0];
+            if (!LJR_target) return LJR_fail('订单不存在');
+            if (LJR_target.status !== 'paid') return LJR_fail('当前订单状态不可修改');
+            LJR_target.status = LJR_sb.status;
+            LJR_writeOrders(LJR_orders1);
+            return LJR_ok(LJR_target, LJR_sb.status === 'done' ? '已确认取餐' : '订单已取消');
         }
 
         /* ---------- 后台管理 ---------- */
@@ -440,11 +525,12 @@
     };
 
     function LJR_badge() {
+        if (location.pathname.indexOf('/m/') >= 0) return;
         if (document.getElementById('LJR_demo_badge')) return;
         var LJR_box = document.createElement('div');
         LJR_box.id = 'LJR_demo_badge';
         LJR_box.textContent = '静态演示 · 接口数据为本地模拟';
-        LJR_box.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9999;' +
+        LJR_box.style.cssText = 'position:fixed;right:10px;bottom:14px;z-index:9999;' +
             'background:rgba(15,14,12,.82);color:#ffc72c;font:12px/1.6 "Microsoft YaHei",sans-serif;' +
             'padding:6px 12px;border-radius:999px;pointer-events:none;';
         document.addEventListener('DOMContentLoaded', function () {

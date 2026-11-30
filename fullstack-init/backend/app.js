@@ -49,6 +49,8 @@ LJR_app.use('/api/offers', require('./routes/LJR_offers'));
 LJR_app.use('/api/user', require('./routes/LJR_user'));
 // 李嘉蕊：后台管理（需登录 + 管理员权限）
 LJR_app.use('/api/admin', require('./routes/LJR_admin'));
+// 李嘉蕊：移动端点餐订单（需登录）
+LJR_app.use('/api/order', require('./routes/LJR_order'));
 
 // 李嘉蕊：托管前端静态资源，浏览器直接访问 http://localhost:8526/
 LJR_app.use(express.static(path.join(__dirname, '..', 'frontend')));

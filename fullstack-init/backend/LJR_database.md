@@ -178,3 +178,44 @@ INSERT INTO LJR_users (username, password, nickname, phone, email, role, status,
 ```
 
 > 后台管理实体共 3 个：菜单 `LJR_gallery`、优惠 `LJR_news`、用户 `LJR_users`，均支持增删改查、搜索与分页。
+
+---
+
+## 8. 菜单价格与订单表（2026-11-30 · 移动端点餐新增）
+
+> 移动端下单需要真实价格：菜单表新增 `price` 字段，订单金额由服务端按数据库价格重新计算，前端传的价格不参与计算。
+
+### 8.1 菜单表新增价格字段
+
+```sql
+ALTER TABLE LJR_gallery
+  ADD COLUMN price DECIMAL(8,2) NOT NULL DEFAULT 0.00 COMMENT '单价（元）' AFTER description;
+
+UPDATE LJR_gallery SET price = 23.00 WHERE id = 1;
+UPDATE LJR_gallery SET price = 20.00 WHERE id = 2;
+UPDATE LJR_gallery SET price = 12.00 WHERE id = 3;
+UPDATE LJR_gallery SET price = 13.50 WHERE id = 4;
+UPDATE LJR_gallery SET price = 12.00 WHERE id = 5;
+UPDATE LJR_gallery SET price = 9.00  WHERE id = 6;
+UPDATE LJR_gallery SET price = 15.00 WHERE id = 7;
+UPDATE LJR_gallery SET price = 16.00 WHERE id = 8;
+```
+
+### 8.2 订单表 LJR_orders
+
+```sql
+CREATE TABLE IF NOT EXISTS LJR_orders (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  user_id INT UNSIGNED NOT NULL COMMENT '下单用户 id',
+  items TEXT NOT NULL COMMENT '商品明细 JSON：[{id,title,spec,count,price}]',
+  amount DECIMAL(10,2) NOT NULL COMMENT '订单金额（服务端重算）',
+  status VARCHAR(20) NOT NULL DEFAULT 'paid' COMMENT '状态 paid 待取餐 / done 已完成 / cancelled 已取消',
+  remark VARCHAR(200) DEFAULT '' COMMENT '备注',
+  create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '下单时间',
+  PRIMARY KEY (id),
+  KEY idx_user (user_id),
+  KEY idx_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='李嘉蕊 24002120526 移动端点餐订单表';
+```
+
+> 状态流转：下单默认 `paid`（待取餐），用户可「确认取餐」变为 `done`，或「取消订单」变为 `cancelled`；已完成/已取消订单不可再变更。

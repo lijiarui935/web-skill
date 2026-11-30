@@ -328,6 +328,36 @@
 - `GET` 返回当前用户资料（不含密码）
 - `PUT` 请求体 `{ "nickname": "李嘉蕊", "phone": "13800000002", "email": "lijiari@ljr.com" }`，只允许修改昵称、手机、邮箱
 
+### 移动端点餐订单接口（均需登录）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/api/order/create` | 创建订单，请求体 `{ items: [{ id, spec, count }], remark }`，金额按数据库价格重算（套餐 +6 元），默认状态 `paid` |
+| GET | `/api/order/list` | 订单分页列表，支持 `page`、`pageSize`（≤30）、`status`，返回 `list/total/page/pageSize/counts` |
+| POST | `/api/order/status` | 修改订单状态，请求体 `{ id, status }`，仅允许本人把 `paid` 改为 `done` 或 `cancelled` |
+
+- 创建成功响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "下单成功",
+  "data": {
+    "id": 1,
+    "user_id": 2,
+    "items": [{ "id": 1, "title": "巨无霸", "spec": "套餐", "count": 2, "price": 29 }],
+    "amount": 58,
+    "status": "paid",
+    "remark": "",
+    "create_time": "2026-11-30 10:20:00"
+  }
+}
+```
+
+- 列表响应中的 `counts`：`{ "paid": 1, "done": 2, "cancelled": 0 }`，用于订单页状态 Tab 的角标
+- 未带令牌或令牌过期统一返回 HTTP 401：`{ "code": 401, "msg": "未登录或登录已过期，请重新登录" }`
+- 数量限制：单个商品 1–20 份，单笔订单最多 30 种商品
+
 ### 后台管理接口（均需管理员登录）
 
 | 方法 | 路径 | 说明 |

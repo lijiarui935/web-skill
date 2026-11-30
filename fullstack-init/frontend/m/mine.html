@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#da291c">
+<title>麦当劳点餐 · 我的</title>
+<link rel="icon" href="../images/LJR_gallery_1.jpg">
+<link rel="stylesheet" href="m.css">
+</head>
+<body data-tab="mine">
+<div class="m-app">
+  <main class="m-page">
+    <section class="m-mine-head" id="LJR_head"></section>
+
+    <section class="m-mine-stats" id="LJR_stats">
+      <a href="orders.html"><b id="LJR_statPaid">0</b><span>待取餐</span></a>
+      <a href="orders.html"><b id="LJR_statDone">0</b><span>已完成</span></a>
+      <a href="offers.html"><b>3</b><span>优惠券</span></a>
+    </section>
+
+    <div class="m-cells">
+      <div class="m-cell" onclick="location.href='orders.html'">
+        <span class="m-cell-ico"><svg class="m-icon sm"><use href="icons.svg#i-order"></use></svg></span>
+        我的订单
+        <svg class="m-icon sm m-cell-arrow"><use href="icons.svg#i-chevron-right"></use></svg>
+      </div>
+      <div class="m-cell" onclick="location.href='offers.html'">
+        <span class="m-cell-ico"><svg class="m-icon sm"><use href="icons.svg#i-coupon"></use></svg></span>
+        优惠专区
+        <span class="m-cell-val">每周三会员日</span>
+        <svg class="m-icon sm m-cell-arrow"><use href="icons.svg#i-chevron-right"></use></svg>
+      </div>
+      <div class="m-cell" id="LJR_editCell">
+        <span class="m-cell-ico"><svg class="m-icon sm"><use href="icons.svg#i-user"></use></svg></span>
+        个人资料
+        <svg class="m-icon sm m-cell-arrow"><use href="icons.svg#i-chevron-right"></use></svg>
+      </div>
+      <div class="m-cell" onclick="location.href='index.html'">
+        <span class="m-cell-ico"><svg class="m-icon sm"><use href="icons.svg#i-location"></use></svg></span>
+        门店信息
+        <span class="m-cell-val">07:00–23:00</span>
+        <svg class="m-icon sm m-cell-arrow"><use href="icons.svg#i-chevron-right"></use></svg>
+      </div>
+      <div class="m-cell" id="LJR_adminCell" style="display:none" onclick="location.href='../admin.html'">
+        <span class="m-cell-ico"><svg class="m-icon sm"><use href="icons.svg#i-shield"></use></svg></span>
+        后台管理
+        <span class="m-cell-val">管理员</span>
+        <svg class="m-icon sm m-cell-arrow"><use href="icons.svg#i-chevron-right"></use></svg>
+      </div>
+      <div class="m-cell" id="LJR_aboutCell">
+        <span class="m-cell-ico"><svg class="m-icon sm"><use href="icons.svg#i-info"></use></svg></span>
+        关于本项目
+        <span class="m-cell-val">李嘉蕊 24002120526</span>
+        <svg class="m-icon sm m-cell-arrow"><use href="icons.svg#i-chevron-right"></use></svg>
+      </div>
+    </div>
+
+    <div style="padding:0 14px 28px">
+      <button class="m-btn block" id="LJR_authBtn">登录 / 注册</button>
+      <button class="m-btn ghost block" id="LJR_logout" style="display:none;margin-top:10px">退出登录</button>
+      <p style="text-align:center;font-size:11px;color:#a99e8f;margin:16px 0 0">麦当劳点餐 App · 课程演示项目</p>
+    </div>
+  </main>
+
+  <nav class="m-tabbar">
+    <a href="index.html" data-tab="home"><svg class="m-icon"><use href="icons.svg#i-home"></use></svg><span>首页</span></a>
+    <a href="menu.html" data-tab="menu"><svg class="m-icon"><use href="icons.svg#i-menu"></use></svg><span>菜单</span></a>
+    <a href="cart.html" data-tab="cart"><svg class="m-icon"><use href="icons.svg#i-cart"></use></svg><span>购物车</span><i class="m-badge"></i></a>
+    <a href="orders.html" data-tab="orders"><svg class="m-icon"><use href="icons.svg#i-order"></use></svg><span>订单</span></a>
+    <a href="mine.html" data-tab="mine"><svg class="m-icon"><use href="icons.svg#i-user"></use></svg><span>我的</span></a>
+  </nav>
+</div>
+
+<div class="m-mask" id="LJR_mask"></div>
+<div class="m-sheet" id="LJR_sheet">
+  <div class="m-sheet-head">
+    <b>修改个人资料</b>
+    <button class="m-iconbtn" id="LJR_sheetClose" aria-label="关闭"><svg class="m-icon"><use href="icons.svg#i-close"></use></svg></button>
+  </div>
+  <div class="m-sheet-body" style="padding:0 16px 8px">
+    <div class="m-field"><label>昵称</label><div class="m-input"><input id="LJR_fNick" maxlength="20"></div></div>
+    <div class="m-field"><label>手机号</label><div class="m-input"><input id="LJR_fPhone" maxlength="11" inputmode="numeric"></div></div>
+    <div class="m-field"><label>邮箱</label><div class="m-input"><input id="LJR_fEmail" maxlength="60" inputmode="email"></div></div>
+    <button class="m-btn block" id="LJR_saveProfile" style="margin:6px 0 12px">保存修改</button>
+  </div>
+</div>
+
+<script src="m.js"></script>
+<script>
+(function () {
+  var M = window.LJR_M;
+  var user = M.getUser();
+  var token = M.getToken();
+
+  function renderHead() {
+    var head = document.getElementById('LJR_head');
+    if (!token || !user) {
+      head.innerHTML =
+        '<div class="m-mine-id"><div class="m-avatar">?</div><div><b>欢迎来到麦当劳点餐</b><span>登录后可同步订单与优惠券</span></div></div>' +
+        '<div style="margin-top:18px;display:flex;gap:10px">' +
+          '<button class="m-btn yellow" onclick="location.href=\'login.html?redirect=mine.html\'">登录</button>' +
+          '<button class="m-btn ghost" style="background:rgba(255,255,255,.18);color:#fff" onclick="location.href=\'register.html\'">注册</button>' +
+        '</div>';
+      document.getElementById('LJR_authBtn').style.display = 'none';
+      document.getElementById('LJR_logout').style.display = 'none';
+      return;
+    }
+    var nick = user.nickname || user.username || '会员';
+    head.innerHTML =
+      '<div class="m-mine-id"><div class="m-avatar">' + M.esc(nick.slice(0, 1)) + '</div>' +
+      '<div><b>' + M.esc(nick) + '</b><span>' + M.esc(user.phone || '未绑定手机号') + ' · ' + M.esc(user.role === 'admin' ? '管理员' : '普通会员') + '</span></div></div>';
+    document.getElementById('LJR_authBtn').style.display = 'none';
+    document.getElementById('LJR_logout').style.display = 'block';
+    if (user.role === 'admin') document.getElementById('LJR_adminCell').style.display = 'flex';
+
+    M.api('/api/order/list?page=1&pageSize=1').then(function (data) {
+      document.getElementById('LJR_statPaid').textContent = data.counts.paid || 0;
+      document.getElementById('LJR_statDone').textContent = data.counts.done || 0;
+    }).catch(function () {});
+  }
+
+  document.getElementById('LJR_authBtn').onclick = function () { location.href = 'login.html?redirect=mine.html'; };
+
+  document.getElementById('LJR_logout').onclick = function () {
+    M.clearAuth();
+    M.toast('已退出登录');
+    setTimeout(function () { location.reload(); }, 500);
+  };
+
+  document.getElementById('LJR_aboutCell').onclick = function () {
+    M.toast('高级网页设计 I 三级项目 · 移动端版 · 李嘉蕊 24002120526');
+  };
+
+  /* 个人资料编辑 */
+  var mask = document.getElementById('LJR_mask');
+  var sheet = document.getElementById('LJR_sheet');
+  function closeSheet() { mask.classList.remove('on'); sheet.classList.remove('on'); }
+  document.getElementById('LJR_sheetClose').onclick = closeSheet;
+  mask.onclick = closeSheet;
+
+  document.getElementById('LJR_editCell').onclick = function () {
+    if (!M.getToken()) { location.href = 'login.html?redirect=mine.html'; return; }
+    document.getElementById('LJR_fNick').value = user.nickname || '';
+    document.getElementById('LJR_fPhone').value = user.phone || '';
+    document.getElementById('LJR_fEmail').value = user.email || '';
+    mask.classList.add('on'); sheet.classList.add('on');
+  };
+
+  document.getElementById('LJR_saveProfile').onclick = function () {
+    var btn = this;
+    var body = {
+      nickname: document.getElementById('LJR_fNick').value.trim(),
+      phone: document.getElementById('LJR_fPhone').value.trim(),
+      email: document.getElementById('LJR_fEmail').value.trim()
+    };
+    if (body.nickname.length < 2) { M.toast('昵称至少 2 个字符'); return; }
+    if (!/^1\d{10}$/.test(body.phone)) { M.toast('手机号格式不正确'); return; }
+    btn.disabled = true; btn.textContent = '保存中…';
+    M.api('/api/user/profile', { method: 'PUT', body: body }).then(function (data) {
+      M.saveAuth(M.getToken(), data);
+      user = data;
+      renderHead();
+      closeSheet();
+      M.toast('资料已保存');
+    }).catch(function (e) { M.toast(e.message); }).then(function () {
+      btn.disabled = false; btn.textContent = '保存修改';
+    });
+  };
+
+  renderHead();
+})();
+</script>
+</body>
+</html>

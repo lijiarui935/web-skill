@@ -34,7 +34,7 @@ async function LJR_listMenu(LJR_req, LJR_res) {
         const LJR_total = LJR_countRows[0].total;
 
         const [LJR_rows] = await LJR_pool.query(
-            'SELECT id, title, description, img_url, category, views, create_time FROM LJR_gallery' +
+            'SELECT id, title, description, price, img_url, category, views, create_time FROM LJR_gallery' +
             LJR_where + ' ORDER BY create_time DESC LIMIT ? OFFSET ?',
             LJR_params.concat([LJR_pageSize, (LJR_page - 1) * LJR_pageSize])
         );
@@ -70,7 +70,7 @@ async function LJR_menuDetail(LJR_req, LJR_res) {
     try {
         await LJR_pool.query('UPDATE LJR_gallery SET views = views + 1 WHERE id = ?', [LJR_id]);
         const [LJR_rows] = await LJR_pool.query(
-            'SELECT id, title, description, img_url, category, views, create_time FROM LJR_gallery WHERE id = ?',
+            'SELECT id, title, description, price, img_url, category, views, create_time FROM LJR_gallery WHERE id = ?',
             [LJR_id]
         );
         if (!LJR_rows.length) {
@@ -98,7 +98,7 @@ async function LJR_searchMenu(LJR_req, LJR_res) {
     try {
         const LJR_like = '%' + LJR_keyword + '%';
         const [LJR_rows] = await LJR_pool.query(
-            'SELECT id, title, description, img_url, category, views FROM LJR_gallery ' +
+            'SELECT id, title, description, price, img_url, category, views FROM LJR_gallery ' +
             'WHERE title LIKE ? OR description LIKE ? OR category LIKE ? ORDER BY views DESC LIMIT 20',
             [LJR_like, LJR_like, LJR_like]
         );
