@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <script src="LJR_mock.js"></script>
+<script src="LJR_mock.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>麦当劳点餐 App · 李嘉蕊 24002120526</title>
@@ -23,13 +23,17 @@
             <a href="kb.html">门店知识库</a>
             <a href="vision.html">菜品识别</a>
             <a href="asr.html">语音点餐</a>
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+            <a href="profile.html">个人中心</a>
+            <a href="admin.html">后台管理</a>
         </nav>
     </header>
 
     <section class="LJR_hero" id="LJR_hero">
         <canvas id="LJR_canvas"></canvas>
         <div class="LJR_hero_inner">
-            <span class="LJR_kicker">FULL-STACK · 麦当劳点餐 App</span>
+            <span class="LJR_kicker">FULL-STACK · 麦当劳点餐 App · 三级项目</span>
             <h2>麦当劳点餐 App</h2>
             <p class="LJR_hero_sub">现点现做 · 麦乐送 · 优惠随时领</p>
             <div class="LJR_meta">
@@ -37,6 +41,7 @@
                 <span>学号：24002120526</span>
                 <span>项目名称：麦当劳点餐 App</span>
                 <span>项目类别：模仿（课堂案例复刻）</span>
+                <span>前台 13 页 · 接口 20+</span>
                 <span>端口：8526</span>
             </div>
         </div>
@@ -62,10 +67,10 @@
             <span class="LJR_card_api">GET /api/news</span>
         </a>
         <a class="LJR_card" href="gallery.html">
-            <span class="LJR_card_sn">04 / MENU</span>
-            <h3>菜单图鉴</h3>
-            <p>数据来自 MySQL 的 LJR_gallery 表，网格展示招牌汉堡、小食与饮品。</p>
-            <span class="LJR_card_api">GET /api/gallery</span>
+            <span class="LJR_card_sn">04 / MENU LIST</span>
+            <h3>菜单列表与详情</h3>
+            <p>二级列表页支持分类 Tab、关键词搜索与分页；点击餐品进入详情页，URL 传参 id 并累计浏览量。</p>
+            <span class="LJR_card_api">GET /api/menu/list · /api/menu/detail/:id</span>
         </a>
         <a class="LJR_card" href="chat.html">
             <span class="LJR_card_sn">05 / AI ORDER</span>
@@ -96,6 +101,30 @@
             <h3>语音点餐</h3>
             <p>浏览器录音或上传音频，七牛 Qwen-Audio-ASR 把「来一份巨无霸套餐」转成文字。</p>
             <span class="LJR_card_api">POST /api/asr/transcribe</span>
+        </a>
+        <a class="LJR_card" href="login.html">
+            <span class="LJR_card_sn">10 / LOGIN</span>
+            <h3>会员登录</h3>
+            <p>用户名密码登录，密码 scrypt 加盐校验，登录成功签发 2 小时 HMAC 令牌。</p>
+            <span class="LJR_card_api">POST /api/user/login</span>
+        </a>
+        <a class="LJR_card" href="register.html">
+            <span class="LJR_card_sn">11 / REGISTER</span>
+            <h3>会员注册</h3>
+            <p>用户名、昵称、密码、手机号前端实时校验，注册信息写入 LJR_users 表。</p>
+            <span class="LJR_card_api">POST /api/user/register</span>
+        </a>
+        <a class="LJR_card" href="profile.html">
+            <span class="LJR_card_sn">12 / PROFILE</span>
+            <h3>个人中心</h3>
+            <p>校验登录态后读取资料，可修改昵称、手机号与邮箱，令牌保存在 localStorage。</p>
+            <span class="LJR_card_api">GET / PUT /api/user/profile</span>
+        </a>
+        <a class="LJR_card" href="admin.html">
+            <span class="LJR_card_sn">13 / ADMIN</span>
+            <h3>后台管理</h3>
+            <p>菜单、优惠、用户三个实体的增删改查、搜索与分页，仪表盘用 Canvas 绘制统计图。</p>
+            <span class="LJR_card_api">/api/admin/* · 管理员鉴权</span>
         </a>
     </main>
 

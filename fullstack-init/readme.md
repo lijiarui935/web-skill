@@ -262,3 +262,34 @@ wav 同内容 => code=0 text 与上面一致
 - `backend/routes/LJR_asr.js`：multer 内存存储，MIME/扩展名双校验
 - `backend/controllers/LJR_asrController.js`：Node 原生 FormData + Blob 转发到七牛，不依赖额外 SDK
 - `frontend/asr.html` + `js/LJR_asr.js`：录音、wav 转码、上传、结果展示与复制
+
+---
+
+## 三级项目补齐（2026-11-30）
+
+### 新增页面
+| 页面 | 文件 | 说明 |
+|---|---|---|
+| 菜单列表（二级） | `frontend/gallery.html` | 分类 Tab + 关键词搜索 + 分页，卡片跳转详情 |
+| 菜单详情（三级） | `frontend/detail.html?id=` | URL 传参 id，同分类推荐，浏览量 +1，滚动进度条 |
+| 登录 | `frontend/login.html` | 表单校验，登录成功签发 2 小时令牌 |
+| 注册 | `frontend/register.html` | 用户名/昵称/密码/手机号校验，写入 LJR_users |
+| 个人中心 | `frontend/profile.html` | 读取资料、修改昵称/手机/邮箱、退出登录 |
+| 后台管理 | `frontend/admin.html` | 菜单/优惠/用户三实体 CRUD、搜索、分页、Canvas 统计图 |
+
+### 新增接口
+- `GET /api/menu/list`、`GET /api/menu/detail/:id`、`GET /api/menu/search`
+- `GET /api/offers/list`、`GET /api/offers/detail/:id`、`GET /api/offers/search`
+- `POST /api/user/register`、`POST /api/user/login`、`GET|PUT /api/user/profile`
+- `GET /api/admin/stat/overview`
+- `/api/admin/menu`、`/api/admin/offers`、`/api/admin/users` 的增删改查（需管理员令牌）
+
+### 安全与鉴权
+- 密码：`crypto.scryptSync` 加盐哈希，格式「盐:哈希」，数据库中无明文
+- 令牌：`HMAC-SHA256` 签名，有效期 2 小时；未登录 401，非管理员 403
+- 前端：`js/LJR_auth.js` 统一读写 localStorage，401 自动回登录页
+
+### 测试账号
+- 管理员：`admin` / `admin123`
+- 普通用户：`lijiari` / `123456`
+- 禁用账号：`xulin` / `123456`（用于验证登录拦截）
