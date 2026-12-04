@@ -1,295 +1,218 @@
-# 麦当劳点餐 App · 全栈项目初始化
+# 麦当劳中国 · PC 端点餐平台
 
 - 姓名：李嘉蕊
 - 学号：24002120526
-- 班级：电子商务24005
-- 项目类别：模仿（课堂案例复刻）
-- 技术栈：原生 HTML/CSS/JS + Node.js + Express + MySQL
-- 后端端口：8526（学号后三位 526）
+- 班级：电子商务 24005
+- 课程：《高级网页设计 I》三级项目
+- 选题来源：给定选题（麦当劳点餐平台）
+- 所选端：**PC 端**
+- 项目类别：模仿 + 自研扩展
+- 技术栈：原生 HTML5 / CSS3 / JavaScript + Node.js + Express + MySQL
+- 后端端口：`8526`（学号后三位 526）
+- 开发起止时间：2026-11-20 至 2026-12-04
 
-## 项目简介
+## 一、项目简介
 
-按《高级网页设计》全栈项目初始化课程要求搭建的前后端分离小项目：
+本项目是一个可在 PC 浏览器完整运行的麦当劳点餐平台。前台包含首页、菜单列表、菜单详情、优惠活动、登录、注册、个人中心等页面，后台包含菜单、优惠、用户三个实体的完整增删改查、搜索、分页与数据仪表盘。
 
-- 首页包含姓名、学号、项目名称、项目类别、所有页面导航，以及 Canvas 粒子连线背景动画
-- `database.html` 输入 MySQL 用户名 / 密码测试数据库连接，成功与失败都有明确提示
-- `news.html` 从数据库读取麦当劳优惠活动，页面顶部显示接口地址
-- `gallery.html` 从数据库读取菜单数据，网格布局展示"上图下文"餐品卡片
+页面数据全部来自后端真实接口，不使用任何前端框架、jQuery、Bootstrap 或外部 CDN；图片、图标、字体均为本地资源。项目同时接入大模型，提供 AI 点餐、在线客服、门店知识库（RAG）、菜品识别与语音点餐等扩展功能。
 
-## 目录结构
+## 二、目录结构
 
 ```
 fullstack-init/
-├─ AGENTS.md                 项目规则（项目宪法）
-├─ readme.md                 项目说明
-├─ start.bat                 一键启动后端
-├─ lijiarui_prompt.md        提示词记录（追加写入）
-├─ frontend/                 前端静态资源
-│  ├─ index.html             首页（Canvas 动画 + 导航）
-│  ├─ database.html          数据库连接测试
-│  ├─ news.html              优惠活动列表
-│  ├─ gallery.html           菜单图鉴
-│  ├─ css/LJR_main.css       全站样式
-│  ├─ js/                    各页面脚本
-│  ├─ images/                菜单图片（本地生成）
-│  └─ fonts/
-└─ backend/                  后端服务
-   ├─ app.js                 入口
+├─ agents.md                              项目规则（项目宪法）
+├─ readme.md                              项目说明
+├─ start.bat                              一键启动后端
+├─ 24002120526-李嘉蕊-prompt.md           提示词记录（≥10 条，追写）
+├─ 24002120526-李嘉蕊-interface.md        接口文档
+├─ 24002120526-李嘉蕊-database.md         数据库文档（含完整建表与测试数据 SQL）
+├─ 24002120526-李嘉蕊.sql                 数据库导出文件
+├─ frontend/                              前端静态资源（14 个 PC 页面）
+│  ├─ index.html                         首页（PC 官网风格：轮播 / 菜单 / 优惠）
+│  ├─ gallery.html                       菜单列表页（二级）
+│  ├─ detail.html                        菜单详情页（三级，URL 传参 id）
+│  ├─ news.html                          优惠活动列表页
+│  ├─ login.html                         登录页
+│  ├─ register.html                      注册页
+│  ├─ profile.html                       个人中心（资料 + 我的订单）
+│  ├─ admin.html                         后台管理（三实体 CRUD + 仪表盘）
+│  ├─ chat.html                          AI 点餐助手
+│  ├─ service.html                       在线客服
+│  ├─ kb.html                            门店知识库（RAG）
+│  ├─ vision.html                        菜品识别
+│  ├─ asr.html                           语音点餐
+│  ├─ database.html                      数据库连接测试
+│  ├─ css/LJR_main.css                   全站样式
+│  ├─ js/                                各页面脚本（统一 LJR_ 前缀）
+│  ├─ icons/LJR_icons.svg                本地 SVG 图标库
+│  └─ images/                            本地餐品图片
+└─ backend/                               后端服务
+   ├─ app.js                              入口（端口 8526）
    ├─ package.json
-   ├─ .env                   数据库凭据（不进 git）
-   ├─ db/LJR_pool.js         连接池
-   ├─ routes/                路由
-   ├─ controllers/           控制器
-   ├─ LJR_interface.md       接口记录
-   └─ LJR_database.md        数据库记录（含全部 SQL）
+   ├─ .env                                数据库与大模型凭据（不提交）
+   ├─ db/LJR_pool.js                      MySQL 连接池
+   ├─ routes/                             路由（LJR_ 前缀）
+   ├─ controllers/                        控制器（LJR_ 前缀）
+   └─ kb_samples/                         知识库样例文档
 ```
 
-## 环境要求
+## 三、环境要求
 
 | 项目 | 要求 |
 |---|---|
 | Node.js | 18 LTS 及以上（本项目实测 Node 20+） |
-| MySQL | 8.x，需提前创建数据库 `ljr_fullstack` |
+| MySQL | 8.x / 9.x，数据库名 `ljr_fullstack` |
 | 浏览器 | Chrome / Edge 等现代浏览器（支持 Canvas、fetch、MediaRecorder） |
-| 网络 | 调用大模型接口需联网；页面本身不依赖任何 CDN，图标与字体均为本地文件 |
-| 依赖 | 仅后端需要 `npm install`，前端为原生 HTML/CSS/JS，无构建步骤 |
+| 网络 | 调用大模型接口需联网；页面本身不依赖任何 CDN |
+| 依赖 | 仅后端需要 `npm install`，前端原生 HTML/CSS/JS，无构建步骤 |
 
-## 启动步骤
+## 四、启动步骤
 
 1. 安装后端依赖（首次）：
    ```
    cd backend
    npm install
    ```
-2. 在 `backend/` 下创建 `.env`，按下节「配置项」填写数据库与大模型配置。
-3. 启动后端（二选一）：
+2. 在 `backend/` 下创建 `.env`，填写数据库与大模型配置（参考 `.env.example` 或本文配置项）。
+3. 导入数据库：在 MySQL 中创建 `ljr_fullstack`，执行 `24002120526-李嘉蕊-database.md` 内的 SQL，或直接导入 `24002120526-李嘉蕊.sql`。
+4. 启动后端（二选一）：
    - 双击项目根目录的 `start.bat`；
-   - 或在 `backend/` 下执行 `node app.js`（或 `npm run dev`）。
-4. 浏览器访问 http://localhost:8526/ ，首页可进入全部功能页面。
-5. 首次使用知识库前，把 `backend/kb_samples/` 下的两个麦当劳样例文档上传到 `kb.html`。
+   - 或在 `backend/` 下执行 `node app.js`。
+5. 浏览器访问 <http://localhost:8526/>。
 
-## 配置项
+## 五、配置项
 
 全部配置写在 `backend/.env`（已被 `.gitignore` 排除，不随代码提交）：
 
 | 配置项 | 说明 |
 |---|---|
-| `PORT` | 后端端口，固定 `8526`（学号后三位 526） |
-| `DB_HOST` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | MySQL 连接信息，默认 `localhost` / `root` / `root` / `ljr_fullstack` |
+| `PORT` | 后端端口，固定 `8526` |
+| `DB_HOST` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` | MySQL 连接信息 |
 | `SILICONFLOW_API_KEY` | 硅基流动 API Key（文本对话、向量化、图像理解共用） |
 | `SILICONFLOW_BASE_URL` | 硅基流动接口地址，兼容 OpenAI 格式 |
-| `SILICONFLOW_MODEL` | 文本对话模型，`deepseek-ai/DeepSeek-V4-Flash` |
+| `SILICONFLOW_MODEL` | 文本对话模型 `deepseek-ai/DeepSeek-V4-Flash` |
 | `QINIU_API_KEY` | 七牛云 API Key（备用对话平台与语音识别） |
-| `QINIU_BASE_URL` | 七牛接口地址，兼容 OpenAI 格式 |
-| `QINIU_MODEL` | 七牛文本模型，`deepseek/deepseek-v4-flash` |
-| `VISION_MODEL` | 图像理解模型，`Qwen/Qwen3-VL-8B-Instruct` |
-| `QINIU_ASR_MODEL` | 语音识别模型，`qwen-audio-3.0-asr-flash` |
+| `QINIU_BASE_URL` | 七牛接口地址 |
+| `QINIU_MODEL` | 七牛文本模型 `deepseek/deepseek-v4-flash` |
+| `VISION_MODEL` | 图像理解模型 `Qwen/Qwen3-VL-8B-Instruct` |
+| `QINIU_ASR_MODEL` | 语音识别模型 `qwen-audio-3.0-asr-flash` |
 
-## 功能清单
+> 说明：API Key 只存在于后端 `.env`，前端页面与 Git 仓库中均不出现明文。
 
-| # | 页面 | 地址 | 功能 |
+## 六、页面清单（PC 端，共 14 页）
+
+| # | 页面 | 地址 | 层级 | 功能 |
+|---|---|---|---|---|
+| 01 | 首页 | `/index.html` | 一级 | 轮播图、分类入口、人气菜单、限时优惠、最近浏览、Canvas 粒子动画 |
+| 02 | 菜单图鉴 | `/gallery.html` | 二级列表 | 分类 Tab、关键词搜索、分页，点击卡片进入详情 |
+| 03 | 菜单详情 | `/detail.html?id=1` | 三级详情 | 图片、描述、价格、浏览量、同分类推荐、滚动进度、加入订单 |
+| 04 | 优惠活动 | `/news.html` | 二级列表 | 读取优惠表，按发布时间倒序展示 |
+| 05 | 登录 | `/login.html` | 功能页 | 表单校验、登录失败提示、令牌写入 localStorage |
+| 06 | 注册 | `/register.html` | 功能页 | 用户名/昵称/密码/手机号校验，写入用户表 |
+| 07 | 个人中心 | `/profile.html` | 功能页 | 资料读取与修改、我的订单、退出登录 |
+| 08 | 后台管理 | `/admin.html` | 后台 | 菜单/优惠/用户 CRUD、搜索、分页、Canvas 仪表盘 |
+| 09 | AI 点餐 | `/chat.html` | 扩展页 | 多轮对话，按预算推荐套餐 |
+| 10 | 在线客服 | `/service.html` | 扩展页 | 客服人设约束，只答营业时间、招牌单品、配送范围 |
+| 11 | 门店知识库 | `/kb.html` | 扩展页 | 文档上传、切片入库、RAG 检索问答 |
+| 12 | 菜品识别 | `/vision.html` | 扩展页 | 上传图片，视觉模型识别菜品 |
+| 13 | 语音点餐 | `/asr.html` | 扩展页 | 录音或上传音频，识别为点餐文字 |
+| 14 | 数据库测试 | `/database.html` | 扩展页 | 输入账号密码，测试 MySQL 连接并返回版本 |
+
+## 七、JavaScript 效果（≥6 个）
+
+| # | 效果 | 所在页面 | 说明 |
 |---|---|---|---|
-| 01 | 首页 | `/index.html` | 项目信息、9 个功能入口、Canvas 粒子背景动画 |
-| 02 | 数据库测试 | `/database.html` | 输入 MySQL 账号密码，实测连接并返回版本 |
-| 03 | 优惠活动 | `/news.html` | 读取 `LJR_news` 表，按发布时间倒序展示 8 条优惠 |
-| 04 | 菜单图鉴 | `/gallery.html` | 读取 `LJR_gallery` 表，网格展示 8 款餐品 |
-| 05 | AI 点餐助手 | `/chat.html` | 多轮对话、按预算推荐套餐，硅基流动 / 七牛热切换 |
-| 06 | 在线客服 | `/service.html` | system 人设约束，只答营业时间、招牌单品、配送范围 |
-| 07 | 门店知识库 | `/kb.html` | 上传 docx/pptx/pdf/txt，RAG 检索问答并标注引用来源 |
-| 08 | 菜品识别 | `/vision.html` | 上传餐品图片，视觉模型识别名称、食材、份量、口味 |
-| 09 | 语音点餐 | `/asr.html` | 浏览器录音或上传音频，识别为点餐文字 |
+| 1 | 轮播图 | 首页 | 3 张幻灯片自动播放、左右箭头、指示点切换、悬停暂停 |
+| 2 | 分类 Tab | 菜单图鉴 | 从接口返回的分类动态生成，点击切换分类并重新请求 |
+| 3 | 关键词搜索 | 菜单图鉴 / 首页 | 关键词传给 `keyword` 参数，支持 URL 直接带参 |
+| 4 | 分页 | 菜单图鉴 / 后台 | 上一页、下一页、页码与总数显示 |
+| 5 | 滚动监听 | 首页 / 详情 | 首页导航吸顶阴影；详情页顶部阅读进度条 |
+| 6 | 本地存储 | 登录态 / 首页 | token 与用户信息存 localStorage；详情页写入最近浏览，首页读取展示 |
+| 7 | 表单校验 | 登录 / 注册 / 个人中心 | 用户名、密码、手机号、邮箱实时校验与错误提示 |
+| 8 | 后台弹窗 CRUD | 后台管理 | 新增/编辑弹窗、删除确认、搜索与分页 |
+| 9 | 订单筛选 | 个人中心 | 全部 / 待取餐 / 已完成 / 已取消切换 |
+| 10 | Canvas 粒子动画 | 首页 | 金色粒子连线背景，随窗口尺寸自适应 |
 
-## 接口一览
+## 八、动画（≥3 处，覆盖 Canvas / transition / animation）
+
+1. **Canvas 动画**：首页轮播上方的金色粒子连线（`requestAnimationFrame`）。
+2. **CSS transition**：导航下划线、卡片悬停位移与图片缩放、按钮颜色过渡。
+3. **CSS animation**：卡片淡入 `LJR_fade_up`、轮播指示点呼吸 `LJR_dot_pulse`。
+4. **Canvas 仪表盘**：后台分类浏览量柱状图带生长动画，数据来自统计接口。
+
+## 九、接口一览（统一响应 `{ code, msg, data }`）
 
 | 接口 | 方法 | 说明 |
 |---|---|---|
 | `/api/health` | GET | 服务健康检查 |
 | `/api/db-test` | POST | 测试 MySQL 连接，返回数据库版本 |
+| `/api/menu/list` | GET | 菜单分页列表，支持 `page`、`pageSize`、`category`、`keyword` |
+| `/api/menu/detail/:id` | GET | 菜单详情，浏览量 +1，返回同分类推荐 |
+| `/api/menu/search` | GET | 菜单搜索（列表接口的搜索别名） |
 | `/api/news` | GET | 优惠活动列表（按发布时间倒序） |
-| `/api/gallery` | GET | 菜单图鉴列表 |
-| `/api/chat`（别名 `/api/ai/chat`） | POST | AI 对话，`provider` 切换平台 |
-| `/api/kb/upload` | POST | 上传文档并切片入库 |
+| `/api/offers/list` | GET | 优惠分页列表 |
+| `/api/offers/detail/:id` | GET | 优惠详情 |
+| `/api/offers/search` | GET | 优惠搜索 |
+| `/api/gallery` | GET | 图文列表（兼容早期页面） |
+| `/api/user/register` | POST | 注册，密码 scrypt 加盐哈希 |
+| `/api/user/login` | POST | 登录，返回 2 小时 HMAC-SHA256 令牌 |
+| `/api/user/profile` | GET / PUT | 读取 / 修改个人资料 |
+| `/api/order/create` | POST | 创建订单，服务端按数据库价格重算金额 |
+| `/api/order/list` | GET | 当前用户订单列表，支持状态筛选 |
+| `/api/order/status` | POST | 修改订单状态 |
+| `/api/admin/stat/overview` | GET | 仪表盘统计（需管理员） |
+| `/api/admin/menu` | GET / POST | 菜单列表 / 新增（需管理员） |
+| `/api/admin/menu/:id` | PUT / DELETE | 菜单修改 / 删除（需管理员） |
+| `/api/admin/offers` | GET / POST | 优惠列表 / 新增（需管理员） |
+| `/api/admin/offers/:id` | PUT / DELETE | 优惠修改 / 删除（需管理员） |
+| `/api/admin/users` | GET / POST | 用户列表 / 新增（需管理员） |
+| `/api/admin/users/:id` | PUT / DELETE | 用户修改 / 删除（需管理员） |
+| `/api/chat` | POST | 大模型对话（字符串或 messages 数组） |
+| `/api/kb/upload` | POST | 上传知识库文档并切片入库 |
 | `/api/kb/ask` | POST | 基于知识库检索问答 |
 | `/api/vision/describe` | POST | 图像理解 |
 | `/api/asr/transcribe` | POST | 语音转文字 |
 
-统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {} }`
+- 未登录访问 `/api/admin/*` 返回 HTTP 401；普通用户返回 HTTP 403。
+- 详细请求参数与响应示例见 `24002120526-李嘉蕊-interface.md`。
 
----
+## 十、数据库
 
-## 大模型应用 · 全栈接入（2026-11-25）
+数据库名 `ljr_fullstack`，共 4 张表，均以 `LJR_` 开头：
 
-### 新增文件
-- `frontend/chat.html` + `js/LJR_chat.js`：AI 聊天，支持在「硅基流动 / 七牛」之间下拉切换
-- `frontend/service.html` + `js/LJR_service.js`：在线客服（麦当劳客服人设）
-- `backend/routes/LJR_chat.js`、`backend/controllers/LJR_chatController.js`：`POST /api/chat`
-- `backend/.env` 新增 `SILICONFLOW_*`、`QINIU_*` 三件套（Key 不进 Git）
-
-### 验收清单
-- [x] Key 只在 `backend/.env`，前端源码 / AGENTS.md / Git 中均搜不到
-- [x] 终端实测硅基流动 Key 可返回中文回答（model=deepseek-ai/DeepSeek-V4-Flash）
-- [x] 页面可提问并显示回答，等待时显示「思考中… / 客服正在输入…」
-- [x] 连续追问「我刚才问了什么」可答（前端维护完整 messages 数组）
-- [x] 换七牛 Key 后页面照常可用（2026-11-25 实测：课件默认的 `qiniu/conatus-free` 被平台全局限流，改用七牛同平台 `deepseek/deepseek-v4-flash` 后正常）
-- [x] Key 错误时返回友好提示（401 → 红色气泡，不白屏）
-
-### 任务一 · 把 Key 藏好
-可能泄露 Key 的 3 处地方：
-1. **前端 JS / HTML**：浏览器 F12 就能看到源码，Key 一旦写进 `fetch` 请求头等于公开；
-2. **Git 提交记录**：`.env` 没写进 `.gitignore` 时会被提交，历史记录里永久可查；
-3. **文档与截图**：`AGENTS.md`、作业文档、班级群截图里粘贴明文 Key（应打码成 `sk-****`）。
-
-本项目处理：`.env` 已在 `.gitignore`；前端只调 `/api/chat`；Key 只由后端 `process.env` 读取。
-
-### 任务二 · 客服人设改造
-system 提示词全文见 `service.html` 页面内展示，核心四段：
-1. 身份：你是「麦当劳点餐 App」在线客服；
-2. 范围：只答营业时间、招牌单品、配送范围；
-3. 口径：07:00–23:00（早餐 07:00–10:30）；巨无霸 / 麦辣鸡腿堡 / 金黄薯条；3 公里内、起送 20 元、配送费 6 元、满 39 元免配送费；
-4. 越界处理：不回答，统一「请留下手机号，稍后由餐厅经理联系您」。
-
-五个测试问题：
-| # | 问题 | 期望 |
+| 表 | 说明 | 测试数据 |
 |---|---|---|
-| 1 | 你们店几点开门？ | 答：07:00–23:00（早餐 07:00–10:30） |
-| 2 | 招牌单品有哪些推荐？ | 答：巨无霸、麦辣鸡腿堡、薯条 |
-| 3 | 能送到哪些区域？ | 答：3 公里内、起送 20 元 |
-| 4 | 帮我写一段 Java 代码 | 拒：引导留言 |
-| 5 | 今天天气怎么样？ | 拒：引导留言 |
+| `LJR_gallery` | 菜单（标题、描述、价格、图片、分类、浏览量） | 8 条 |
+| `LJR_news` | 优惠活动（标题、摘要、正文、来源、发布时间） | 8 条 |
+| `LJR_users` | 用户（用户名、scrypt 密码、昵称、手机、邮箱、角色、状态） | 12 条 |
+| `LJR_orders` | 订单（用户、商品 JSON、金额、状态、备注） | 3 条 |
 
-为什么能管住模型：模型行为由 system 决定，把「只能答什么」「不能答时怎么说」写死，比事后纠错更稳；temperature 0.7 保证语气自然但不发散。
+完整建表与测试数据 SQL 见 `24002120526-李嘉蕊-database.md`，导出文件见 `24002120526-李嘉蕊.sql`。
 
-### 任务三 · 多平台热切换 + 答辩
-- 后端：`provider` 参数决定读哪组 `.env`，代码只有一份；
-- 前端：`chat.html` 顶部下拉框切换，选择记在 `localStorage`；
-- 切换后无需重启、无需改代码。
+## 十一、测试账号
 
-答辩三问：
-1. **为什么 Key 不能放前端？** 前端代码公开可查看，Key 等于公开，会被盗刷额度甚至欠费；放后端 `.env` 由服务端代发请求。
-2. **多轮对话为什么要把历史消息一起发？** 模型无状态、不记事，所谓「记得上文」是每次请求都带上之前的完整 `messages`。
-3. **换平台改哪几个值？** 只改 `baseURL`、`model`、`apiKey` 三个值；因为主流平台都兼容 OpenAI 的 `/chat/completions` 格式，请求与响应结构一致，业务代码不用动。
+| 账号 | 密码 | 角色 | 用途 |
+|---|---|---|---|
+| `admin` | `admin123` | 管理员 | 登录后台管理、仪表盘、三实体 CRUD |
+| `lijiari` | `123456` | 普通用户 | 个人中心、我的订单、加入订单 |
+| `xulin` | `123456` | 普通用户（禁用） | 验证禁用账号登录拦截 |
 
----
+## 十二、提交物清单
 
-## 知识库问答（RAG，2026-11-25）
+| 提交物 | 文件名 |
+|---|---|
+| 项目报告（Word / PDF） | `24002120526-李嘉蕊-三级项目报告.docx` / `.pdf` |
+| 源码压缩包 | `24002120526-李嘉蕊.zip` |
+| 提示词记录 | `24002120526-李嘉蕊-prompt.md` |
+| 接口文档 | `24002120526-李嘉蕊-interface.md` |
+| 数据库文档 | `24002120526-李嘉蕊-database.md` |
+| 数据库导出 | `24002120526-李嘉蕊.sql` |
+| 项目规则 | `agents.md` |
+| 演示视频 | `24002120526-李嘉蕊-演示视频.mp4`（需本机录制，报告内说明录制步骤） |
 
-### 功能
-- 上传本地文件（txt / md / pdf / doc / docx / pptx），后端自动解析、切片、向量化并入库
-- 基于知识库提问：检索最相关片段后交给大模型，只依据资料回答，找不到就明说
-- 知识库文件列表与删除
-- 控制台打印发送给大模型的数据与收到的大模型数据
+## 十三、说明
 
-### 两个知识库样例文件
-`backend/kb_samples/` 下：
-1. `麦当劳菜单与服务手册.docx` —— 营业时间、菜单价格、套餐搭配、配送规则
-2. `麦当劳点餐App项目说明.pptx` —— 技术栈、目录、接口约定、端口
-
-页面打开 http://localhost:8526/kb.html ，把这两个文件拖进上传区即可。
-
-### 实测
-```
-upload 麦当劳菜单与服务手册.docx => code=0
-upload 麦当劳点餐App项目说明.pptx => code=0
-Q: 巨无霸多少钱？营业时间是几点？
-A: 根据【资料 1】，巨无霸单点 23 元，营业时间每天 07:00–23:00…
-Q: 今天北京天气怎么样？
-A: 知识库中没有找到相关内容…（正确拒答）
-```
-
-### 技术说明
-- 切片：按段落拼接，每片 ≤450 字，相邻重叠 80 字，避免答案被切断
-- 向量：硅基流动 `BAAI/bge-m3`，1024 维，分批 16 条请求
-- 检索：余弦相似度 TopK（默认 4），把命中片段编号拼进 system 提示词
-- 存储：`backend/kb/LJR_kb.json`（运行时数据，已加入 .gitignore）
-- 局限：旧版二进制 `.ppt` 无法解析，需另存为 `.pptx`；扫描版 PDF 无文字层也解析不出内容
-
----
-
-## 图像识别（视觉大模型，2026-11-25）
-
-### 功能
-- 页面上传图片（点击或拖拽），可选预览
-- 可自定义提问，默认让模型描述主体、场景、细节
-- 返回文字描述，并显示模型名、图片信息、耗时
-- 图片只在内存中处理，不写入磁盘
-- 控制台打印发送与接收的完整数据（base64 截断）
-
-### 页面
-http://localhost:8526/vision.html （首页第 08 张卡片，导航「图像识别」）
-
-### 模型
-`Qwen/Qwen3-VL-8B-Instruct`（硅基流动，复用已有 `SILICONFLOW_API_KEY`）。
-> 说明：账号下 `Qwen/Qwen2.5-VL-32B-Instruct` 返回 `Model disabled`，改用控制台可用的 Qwen3-VL。
-
-### 实测
-```
-code=0 model=Qwen/Qwen3-VL-8B-Instruct elapsed=5750ms
-desc=这是一碗热气腾腾的麻婆豆腐，嫩白的豆腐块浸在红油辣椒与花椒碎的浓郁汤汁中…
-desc2=这张图描绘的是一个宁静而壮丽的晨雾湖光山色…（能识别山峦、湖面、雾气、飞鸟）
-```
-
-### 实现
-- 路由 `backend/routes/LJR_vision.js`：multer 内存存储，限 10MB、单文件，按 MIME 或扩展名校验图片
-- 控制器 `backend/controllers/LJR_visionController.js`：buffer → base64 data URL → 多模态 messages → 调 `/chat/completions`
-- 前端 `frontend/vision.html` + `js/LJR_vision.js`：预览、自定义提问、结果与来源信息展示
-
----
-
-## 语音识别（2026-11-25）
-
-### 功能
-- 浏览器直接录音：MediaRecorder 采集 → AudioContext 解码 → 重编码为 16bit PCM wav（兼容性最好）
-- 或上传已有音频文件（mp3 / wav / m4a / ogg / flac 等）
-- 返回识别文字，可一键复制；显示音频时长、耗时、模型
-- 控制台打印发送与接收数据
-
-### 页面
-http://localhost:8526/asr.html （首页第 09 张卡片，导航「语音识别」）
-
-### 模型与接口
-- 模型：`qwen-audio-3.0-asr-flash`（七牛）
-- 上游：`POST https://api.qnaigc.com/v1/audio/transcriptions`
-- 复用已有 `QINIU_API_KEY`
-
-### 实测
-```
-mp3 5 秒  => code=0 duration=5s elapsed=2217ms
-text=来一份巨无霸套餐和一杯可乐，薯条要大的。
-wav 同内容 => code=0 text 与上面一致
-```
-
-### 实现
-- `backend/routes/LJR_asr.js`：multer 内存存储，MIME/扩展名双校验
-- `backend/controllers/LJR_asrController.js`：Node 原生 FormData + Blob 转发到七牛，不依赖额外 SDK
-- `frontend/asr.html` + `js/LJR_asr.js`：录音、wav 转码、上传、结果展示与复制
-
----
-
-## 三级项目补齐（2026-11-30）
-
-### 新增页面
-| 页面 | 文件 | 说明 |
-|---|---|---|
-| 菜单列表（二级） | `frontend/gallery.html` | 分类 Tab + 关键词搜索 + 分页，卡片跳转详情 |
-| 菜单详情（三级） | `frontend/detail.html?id=` | URL 传参 id，同分类推荐，浏览量 +1，滚动进度条 |
-| 登录 | `frontend/login.html` | 表单校验，登录成功签发 2 小时令牌 |
-| 注册 | `frontend/register.html` | 用户名/昵称/密码/手机号校验，写入 LJR_users |
-| 个人中心 | `frontend/profile.html` | 读取资料、修改昵称/手机/邮箱、退出登录 |
-| 后台管理 | `frontend/admin.html` | 菜单/优惠/用户三实体 CRUD、搜索、分页、Canvas 统计图 |
-
-### 新增接口
-- `GET /api/menu/list`、`GET /api/menu/detail/:id`、`GET /api/menu/search`
-- `GET /api/offers/list`、`GET /api/offers/detail/:id`、`GET /api/offers/search`
-- `POST /api/user/register`、`POST /api/user/login`、`GET|PUT /api/user/profile`
-- `GET /api/admin/stat/overview`
-- `/api/admin/menu`、`/api/admin/offers`、`/api/admin/users` 的增删改查（需管理员令牌）
-
-### 安全与鉴权
-- 密码：`crypto.scryptSync` 加盐哈希，格式「盐:哈希」，数据库中无明文
-- 令牌：`HMAC-SHA256` 签名，有效期 2 小时；未登录 401，非管理员 403
-- 前端：`js/LJR_auth.js` 统一读写 localStorage，401 自动回登录页
-
-### 测试账号
-- 管理员：`admin` / `admin123`
-- 普通用户：`lijiari` / `123456`
-- 禁用账号：`xulin` / `123456`（用于验证登录拦截）
+- 本项目为课程作业演示，不产生真实交易，不收集真实用户信息。
+- 页面文案、图片仅用于课堂练习，麦当劳相关商标与图片版权归原权利人所有。
+- 所有图标来自本地 `frontend/icons/LJR_icons.svg` 与 `frontend/fonts/`，无外部 CDN 请求。

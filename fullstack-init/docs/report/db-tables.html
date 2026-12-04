@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>数据库表与测试数据</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:26px 30px;background:#f7f4ed;color:#1d1b18;font-family:"Microsoft YaHei",sans-serif}
+h1{margin:0 0 3px;font-size:25px}.sub{margin:0 0 18px;color:#7a6a58;font-size:12.5px}
+h2{margin:20px 0 8px;font-size:16px;color:#8a2b1e}h2 span{color:#9a8875;font-size:12px;font-weight:400;margin-left:8px}
+table{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid #e6dcc9;font-size:12px}
+th{background:#28231d;color:#ffd76a;text-align:left;padding:8px 10px;font-weight:700}
+td{padding:7px 10px;border-top:1px solid #eee5d4;color:#3f352b}
+tr:nth-child(even) td{background:#fbf7ee}
+code{font-family:Consolas,monospace;font-size:11px}
+</style></head><body>
+<h1>数据库表与测试数据</h1>
+<p class="sub">MySQL · ljr_fullstack · 由 mysql2 实时查询导出 · 李嘉蕊 24002120526</p>
+<h2>LJR_gallery（菜单）<span>8 条 · 含 price 单价</span></h2>
+<table><tr><th>id</th><th>title</th><th>category</th><th>price</th><th>views</th><th>create_time</th></tr>
+<tr><td>1</td><td>巨无霸</td><td>汉堡</td><td>23.00</td><td>3218</td><td>2026-11-28 10:00</td></tr>
+<tr><td>2</td><td>麦辣鸡腿堡</td><td>汉堡</td><td>20.00</td><td>2860</td><td>2026-11-27 10:00</td></tr>
+<tr><td>3</td><td>金黄薯条</td><td>小食</td><td>12.00</td><td>3540</td><td>2026-11-26 10:00</td></tr>
+<tr><td>4</td><td>麦乐鸡</td><td>小食</td><td>13.50</td><td>2140</td><td>2026-11-25 10:00</td></tr>
+<tr><td>5</td><td>原味麦旋风</td><td>甜品</td><td>12.00</td><td>1980</td><td>2026-11-24 10:00</td></tr>
+<tr><td>6</td><td>可口可乐</td><td>饮品</td><td>9.00</td><td>1760</td><td>2026-11-23 10:00</td></tr>
+<tr><td>7</td><td>猪柳蛋麦满分</td><td>早餐</td><td>15.00</td><td>1420</td><td>2026-11-22 10:00</td></tr>
+<tr><td>8</td><td>麦咖啡拿铁</td><td>咖啡</td><td>16.00</td><td>1250</td><td>2026-11-21 10:00</td></tr></table>
+<h2>LJR_news（优惠活动）<span>8 条</span></h2>
+<table><tr><th>id</th><th>title</th><th>source</th><th>publish_time</th></tr>
+<tr><td>1</td><td>「1+1 随心配」限时回归：11 元任选两件</td><td>麦当劳中国</td><td>2026-11-28 09:00</td></tr>
+<tr><td>2</td><td>巨无霸套餐限时 29.9 元</td><td>麦乐送</td><td>2026-11-26 10:30</td></tr>
+<tr><td>3</td><td>麦乐送满 39 元免配送费</td><td>麦乐送</td><td>2026-11-24 11:00</td></tr>
+<tr><td>4</td><td>周三会员日：麦辣鸡腿堡买一送一</td><td>麦当劳会员中心</td><td>2026-11-22 08:30</td></tr>
+<tr><td>5</td><td>早餐时段现磨咖啡第二杯半价</td><td>麦当劳中国</td><td>2026-11-20 07:30</td></tr>
+<tr><td>6</td><td>儿童套餐本周赠「汪汪队」玩具</td><td>门店公告</td><td>2026-11-18 09:20</td></tr>
+<tr><td>7</td><td>金黄薯条第二份 5 折</td><td>麦当劳中国</td><td>2026-11-15 14:00</td></tr>
+<tr><td>8</td><td>新品尝鲜：杨枝甘露麦旋风 14 元</td><td>麦当劳中国</td><td>2026-11-12 10:00</td></tr></table>
+<h2>LJR_users（用户）<span>12 条 · password 为 scrypt 加盐哈希，已隐藏</span></h2>
+<table><tr><th>id</th><th>username</th><th>nickname</th><th>phone</th><th>role</th><th>status</th><th>create_time</th></tr>
+<tr><td>1</td><td>admin</td><td>管理员</td><td>13800000001</td><td>admin</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>2</td><td>lijiari</td><td>李嘉蕊</td><td>13800000002</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>3</td><td>zhangwei</td><td>张伟</td><td>13800000003</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>4</td><td>wangfang</td><td>王芳</td><td>13800000004</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>5</td><td>liuyang</td><td>刘洋</td><td>13800000005</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>6</td><td>chenjing</td><td>陈静</td><td>13800000006</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>7</td><td>yangfan</td><td>杨帆</td><td>13800000007</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>8</td><td>zhaolei</td><td>赵磊</td><td>13800000008</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>9</td><td>sunyue</td><td>孙悦</td><td>13800000009</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>10</td><td>zhouqi</td><td>周琪</td><td>13800000010</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>11</td><td>wuhao</td><td>吴昊</td><td>13800000011</td><td>user</td><td>1</td><td>2026-11-18 10:00</td></tr>
+<tr><td>12</td><td>xulin</td><td>徐琳</td><td>13800000012</td><td>user</td><td>0</td><td>2026-11-18 10:00</td></tr></table>
+<h2>LJR_orders（订单）<span>3 条 · 金额由服务端重算</span></h2>
+<table><tr><th>id</th><th>user_id</th><th>items</th><th>amount</th><th>status</th><th>create_time</th></tr>
+<tr><td>1</td><td>2</td><td>巨无霸×1、金黄薯条×1</td><td>35.00</td><td>done</td><td>2026-11-29 12:10</td></tr>
+<tr><td>2</td><td>2</td><td>麦辣鸡腿堡×2、可口可乐×2</td><td>58.00</td><td>paid</td><td>2026-11-30 12:30</td></tr>
+<tr><td>3</td><td>3</td><td>巨无霸×1</td><td>23.00</td><td>done</td><td>2026-11-28 18:20</td></tr></table>
+</body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>接口测试记录 · 李嘉蕊 24002120526</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 32px; background: #f7f4ed; color: #1d1b18; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 26px; }
+    .sub { margin: 0 0 20px; color: #7a6a58; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 14px 16px; background: #fffdf8; border: 1px solid #e7ddcb; border-radius: 12px; box-shadow: 0 6px 14px rgba(90, 60, 20, .06); }
+    .row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .method { padding: 2px 8px; border-radius: 5px; background: #1d1b18; color: #ffd76a; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+    .path { font-family: Consolas, monospace; font-size: 12.5px; color: #5b4a38; word-break: break-all; }
+    .status { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .ok { background: #e6f5e9; color: #1d7a35; }
+    .bad { background: #fde8e5; color: #b3261e; }
+    .time { margin-left: 8px; color: #9a8875; font-size: 11px; }
+    pre { margin: 0; max-height: 120px; overflow: auto; padding: 9px 10px; background: #24201b; color: #e8ddc8; border-radius: 8px; font-family: Consolas, monospace; font-size: 11.2px; line-height: 1.55; white-space: pre-wrap; word-break: break-all; }
+    .req { margin: 0 0 7px; font-size: 11.5px; color: #7a6a58; }
+</style>
+</head>
+<body>
+<h1>PC 端麦当劳点餐平台 · 前端接口测试记录</h1>
+<p class="sub">李嘉蕊 · 24002120526 · 测试地址 http://localhost:8526 · 统一响应 { code, msg, data }</p>
+<div class="grid" id="grid"></div>
+<script>
+    var tests = [
+        { method: "GET", url: "/api/health" },
+        { method: "GET", url: "/api/menu/list?page=1&pageSize=2" },
+        { method: "GET", url: "/api/menu/detail/1" },
+        { method: "GET", url: "/api/menu/search?keyword=" + encodeURIComponent("巨无霸") },
+        { method: "POST", url: "/api/user/login", body: { username: "lijiari", password: "123456" } },
+        { method: "GET", url: "/api/admin/menu" }
+    ];
+    var grid = document.getElementById('grid');
+
+    function card(t) {
+        var el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = '<div class="row"><span class="method">' + t.method + '</span><span class="path">' + t.url.replace(/&/g, '&amp;') + '</span></div>' +
+            (t.body ? '<p class="req">请求体：' + JSON.stringify(t.body) + '</p>' : '') +
+            '<pre>请求中……</pre>';
+        grid.appendChild(el);
+        return el;
+    }
+
+    async function run() {
+        for (var i = 0; i < tests.length; i++) {
+            var t = tests[i];
+            var el = card(t);
+            var started = performance.now();
+            try {
+                var res = await fetch(t.url, {
+                    method: t.method,
+                    headers: t.body ? { 'Content-Type': 'application/json' } : {},
+                    body: t.body ? JSON.stringify(t.body) : undefined
+                });
+                var ms = Math.round(performance.now() - started);
+                var text = await res.text();
+                var json;
+                try { json = JSON.parse(text); } catch (e) { json = text; }
+                var status = res.status;
+                var cls = status >= 200 && status < 300 ? 'ok' : 'bad';
+                var row = el.querySelector('.row');
+                var badge = document.createElement('span');
+                badge.className = 'status ' + cls;
+                badge.textContent = 'HTTP ' + status;
+                var time = document.createElement('span');
+                time.className = 'time';
+                time.textContent = ms + ' ms';
+                row.appendChild(badge);
+                row.appendChild(time);
+                var pretty = JSON.stringify(json, null, 2).replace(/("token"\s*:\s*")[^"]+(")/g, '$1***$2');
+                el.querySelector('pre').textContent = pretty;
+            } catch (err) {
+                el.querySelector('pre').textContent = '请求失败：' + err.message;
+            }
+        }
+    }
+    run();
+</script>
+</body>
+</html>

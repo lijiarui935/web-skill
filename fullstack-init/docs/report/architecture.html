@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>系统架构 · 李嘉蕊 24002120526</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 30px 34px; background: #f7f4ed; color: #1d1b18; font-family: "Microsoft YaHei", sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 27px; }
+    .sub { margin: 0 0 24px; color: #7a6a58; font-size: 13px; }
+    .layer { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: stretch; }
+    .tag { display: flex; flex-direction: column; justify-content: center; padding: 16px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 16px; line-height: 1.35; }
+    .tag small { font-size: 10.5px; font-weight: 500; opacity: .8; letter-spacing: .08em; margin-top: 4px; }
+    .body { display: flex; flex-wrap: wrap; gap: 9px; align-content: center; padding: 16px 18px; background: #fffdf8; border: 1px solid #e7ddcb; border-radius: 12px; box-shadow: 0 5px 12px rgba(90,60,20,.05); }
+    .chip { padding: 7px 13px; border-radius: 999px; background: #f3ecdd; color: #5a4632; font-size: 12.5px; font-weight: 600; }
+    .chip.gold { background: #ffe8a8; color: #6b4400; }
+    .chip.red { background: #f8dcd6; color: #9b2c1f; }
+    .arrow { height: 30px; display: flex; align-items: center; justify-content: center; color: #b09a7c; font-size: 19px; }
+    .l1 .tag { background: #b3492f; }
+    .l2 .tag { background: #d07a2c; }
+    .l3 .tag { background: #4f7d57; }
+    .l4 .tag { background: #5d5a8a; }
+    .note { margin-top: 22px; padding: 14px 18px; border-left: 4px solid #d9a52e; background: #fff8e6; color: #6b5433; font-size: 12.5px; line-height: 1.8; border-radius: 0 8px 8px 0; }
+    code { font-family: Consolas, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>麦当劳中国 · PC 端点餐平台 · 系统架构</h1>
+<p class="sub">李嘉蕊 · 24002120526 · 原生 HTML/CSS/JS + Node.js/Express + MySQL · 端口 8526</p>
+
+<div class="layer l1">
+    <div class="tag">表现层<small>PC BROWSER</small></div>
+    <div class="body">
+        <span class="chip">14 个 PC 页面</span>
+        <span class="chip">首页 / 列表 / 详情</span>
+        <span class="chip">登录 / 注册 / 个人中心</span>
+        <span class="chip">后台管理</span>
+        <span class="chip">AI 点餐 / 客服 / 知识库</span>
+        <span class="chip">菜品识别 / 语音点餐</span>
+        <span class="chip gold">fetch + localStorage + Canvas</span>
+    </div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="layer l2">
+    <div class="tag">接口层<small>EXPRESS 8526</small></div>
+    <div class="body">
+        <span class="chip">/api/menu</span>
+        <span class="chip">/api/news</span>
+        <span class="chip">/api/user</span>
+        <span class="chip">/api/order</span>
+        <span class="chip red">/api/admin（401 / 403）</span>
+        <span class="chip">/api/chat</span>
+        <span class="chip">/api/kb</span>
+        <span class="chip">/api/vision</span>
+        <span class="chip">/api/asr</span>
+        <span class="chip gold">统一响应 { code, msg, data }</span>
+    </div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="layer l3">
+    <div class="tag">服务层<small>SERVICE</small></div>
+    <div class="body">
+        <span class="chip">MySQL 连接池</span>
+        <span class="chip">scrypt 加盐哈希</span>
+        <span class="chip">HMAC-SHA256 令牌</span>
+        <span class="chip">静态资源托管</span>
+        <span class="chip gold">硅基流动 DeepSeek-V4-Flash</span>
+        <span class="chip">Qwen3-VL 图像理解</span>
+        <span class="chip">七牛语音识别</span>
+    </div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="layer l4">
+    <div class="tag">数据层<small>MYSQL</small></div>
+    <div class="body">
+        <span class="chip">库 ljr_fullstack</span>
+        <span class="chip gold">LJR_gallery 菜单</span>
+        <span class="chip">LJR_news 优惠</span>
+        <span class="chip">LJR_users 用户</span>
+        <span class="chip">LJR_orders 订单</span>
+    </div>
+</div>
+
+<div class="note">
+    数据流：浏览器 <code>fetch('/api/menu/list')</code> → Express 校验参数与令牌 → MySQL 查询 → 统一 JSON 返回 → 前端渲染卡片；
+    大模型请求：前端只发送消息，后端读取 <code>.env</code> 中的 Key，拼接 system 提示词后转发，响应再统一封装，Key 不出现在前端与 Git 仓库。
+</div>
+</body>
+</html>

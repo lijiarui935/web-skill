@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>项目目录结构 · 李嘉蕊 24002120526</title>
+<style>
+    body { margin: 0; padding: 28px 34px; background: #f6f3ec; font-family: "Microsoft YaHei", sans-serif; color: #1d1b18; overflow: hidden; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    p { margin: 0 0 16px; color: #7a6a58; font-size: 13px; }
+    pre { margin: 0; padding: 22px 26px; background: #201d19; color: #eadfc9; border-radius: 12px; font-family: Consolas, "Microsoft YaHei", monospace; font-size: 13.2px; line-height: 1.7; box-shadow: 0 10px 24px rgba(60,40,10,.15); }
+</style>
+</head>
+<body>
+<h1>PC 端麦当劳点餐平台 · 项目目录结构</h1>
+<p>李嘉蕊 · 24002120526 · 源码组织与文件命名（统一 LJR_ 前缀）</p>
+<pre>fullstack-init/
+├─ frontend/                       PC 前台（14 个页面）
+│  ├─ index.html                   首页（轮播 / 人气菜单 / 限时优惠）
+│  ├─ gallery.html                 菜单列表（二级，分类 Tab + 搜索 + 分页）
+│  ├─ detail.html                  菜单详情（三级，URL 传参 id）
+│  ├─ news.html                    优惠活动列表
+│  ├─ login.html / register.html   登录 / 注册
+│  ├─ profile.html                 个人中心 + 我的订单
+│  ├─ admin.html                   后台管理 + 数据仪表盘
+│  ├─ chat.html / service.html     AI 点餐 / 在线客服
+│  ├─ kb.html / vision.html / asr.html   知识库 / 菜品识别 / 语音点餐
+│  ├─ database.html                数据库连接测试
+│  ├─ css/LJR_main.css             全站样式（LJR_ 前缀）
+│  ├─ js/                          16 个 LJR_*.js 页面脚本
+│  ├─ icons/LJR_icons.svg          本地 SVG 图标库
+│  └─ images/                      8 张本地餐品图片
+├─ backend/                        后端服务（端口 8526）
+│  ├─ app.js                       入口、路由挂载与静态托管
+│  ├─ routes/                      12 个路由文件（menu/news/user/order/admin/chat…）
+│  ├─ controllers/                 12 个控制器（CRUD、鉴权、订单、LLM 转发）
+│  ├─ db/LJR_pool.js               MySQL 连接池
+│  ├─ utils/LJR_auth.js            scrypt 哈希 + HMAC-SHA256 令牌
+│  ├─ kb/ + rag/                   知识库切片与检索
+│  └─ .env                         数据库与大模型凭据（已 gitignore）
+├─ docs/report/                    报告截图与证据（final/、api-test.html、db-tables.html）
+├─ agents.md                       项目规则（项目宪法）
+├─ readme.md                       项目说明与启动步骤
+├─ 24002120526-李嘉蕊-prompt.md     提示词记录（≥10 条，持续追加）
+├─ 24002120526-李嘉蕊-interface.md  接口文档（路径/参数/响应示例）
+├─ 24002120526-李嘉蕊-database.md   数据库文档（建表与测试数据 SQL）
+├─ 24002120526-李嘉蕊.sql           数据库导出文件
+└─ start.bat                       一键启动后端</pre>
+</body>
+</html>
