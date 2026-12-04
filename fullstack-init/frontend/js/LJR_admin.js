@@ -75,17 +75,19 @@
                 { label: '图片', render: function (LJR_r) { return '<img class="LJR_thumb" src="' + LJR_esc(LJR_r.img_url) + '" alt="' + LJR_esc(LJR_r.title) + '">'; } },
                 { label: '名称', render: function (LJR_r) { return '<b>' + LJR_esc(LJR_r.title) + '</b>'; } },
                 { label: '分类', render: function (LJR_r) { return '<span class="LJR_badge LJR_badge_ok">' + LJR_esc(LJR_r.category) + '</span>'; } },
+                { label: '价格', render: function (LJR_r) { return '¥' + Number(LJR_r.price || 0).toFixed(2); } },
                 { label: '浏览量', render: function (LJR_r) { return LJR_r.views; } },
                 { label: '上架时间', render: function (LJR_r) { return LJR_time(LJR_r.create_time).slice(0, 10); } }
             ],
             fields: [
                 { key: 'title', label: '餐品名称', required: true },
                 { key: 'category', label: '分类', required: true },
+                { key: 'price', label: '价格（元）', type: 'number', step: '0.01' },
                 { key: 'img_url', label: '图片地址', span2: true },
                 { key: 'views', label: '浏览量', type: 'number' },
                 { key: 'description', label: '描述', type: 'textarea', span2: true }
             ],
-            defaults: { title: '', category: '汉堡', img_url: 'images/LJR_gallery_1.jpg', views: 0, description: '' }
+            defaults: { title: '', category: '汉堡', price: 0, img_url: 'images/LJR_gallery_1.jpg', views: 0, description: '' }
         },
         offers: {
             name: '优惠',

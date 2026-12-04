@@ -80,6 +80,67 @@
             LJR_loading.textContent = '请求失败：' + LJR_err.message;
         });
 
+    // 李嘉蕊：我的订单——按状态筛选，GET /api/order/list（需登录）
+    var LJR_orderBox = document.getElementById('LJR_order_list');
+    var LJR_orderTabs = document.getElementById('LJR_order_tabs');
+
+    function LJR_orderStatus(LJR_status) {
+        if (LJR_status === 'paid') return { text: '待取餐', cls: 'LJR_badge_ok' };
+        if (LJR_status === 'done') return { text: '已完成', cls: 'LJR_badge_admin' };
+        return { text: '已取消', cls: 'LJR_badge_off' };
+    }
+
+    function LJR_loadOrders(LJR_status) {
+        if (!LJR_orderBox) return;
+        LJR_orderBox.innerHTML = '<p class="LJR_hint">正在加载订单……</p>';
+        window.LJR_AUTH.fetch('/api/order/list?page=1&pageSize=5' + (LJR_status ? '&status=' + encodeURIComponent(LJR_status) : ''))
+            .then(function (LJR_json) {
+                console.log('[profile] 订单接口返回：', LJR_json);
+                if (LJR_json.code !== 0) {
+                    LJR_orderBox.innerHTML = '<p class="LJR_hint">订单加载失败：' + LJR_json.msg + '</p>';
+                    return;
+                }
+                var LJR_list = LJR_json.data.list || [];
+                if (!LJR_list.length) {
+                    LJR_orderBox.innerHTML = '<p class="LJR_hint">暂无订单，去菜单图鉴点一份吧。</p>';
+                    return;
+                }
+                LJR_orderBox.innerHTML = '';
+                LJR_list.forEach(function (LJR_order) {
+                    var LJR_st = LJR_orderStatus(LJR_order.status);
+                    var LJR_goods = (LJR_order.items || []).map(function (LJR_it) {
+                        return (LJR_it.title || '餐品') + ' ×' + (LJR_it.count || 1);
+                    }).join('、');
+                    var LJR_item = document.createElement('article');
+                    LJR_item.className = 'LJR_order_item';
+                    LJR_item.innerHTML =
+                        '<div class="LJR_order_top"><h4>订单 #' + LJR_order.id + '</h4>' +
+                        '<time>' + LJR_time(LJR_order.create_time) + '</time></div>' +
+                        '<p class="LJR_order_goods">' + LJR_goods + '</p>' +
+                        '<div class="LJR_order_bottom"><span class="LJR_badge ' + LJR_st.cls + '">' + LJR_st.text + '</span>' +
+                        '<span>实付 <b class="LJR_order_amount">¥' + Number(LJR_order.amount).toFixed(2) + '</b></span></div>';
+                    LJR_orderBox.appendChild(LJR_item);
+                });
+            })
+            .catch(function (LJR_err) {
+                console.error('[profile] 订单请求失败：', LJR_err);
+                LJR_orderBox.innerHTML = '<p class="LJR_hint">订单请求失败：' + LJR_err.message + '</p>';
+            });
+    }
+
+    if (LJR_orderTabs) {
+        LJR_orderTabs.addEventListener('click', function (LJR_e) {
+            var LJR_btn = LJR_e.target.closest('.LJR_tab');
+            if (!LJR_btn) return;
+            var LJR_all = LJR_orderTabs.querySelectorAll('.LJR_tab');
+            for (var LJR_i = 0; LJR_i < LJR_all.length; LJR_i++) {
+                LJR_all[LJR_i].classList.toggle('LJR_on', LJR_all[LJR_i] === LJR_btn);
+            }
+            LJR_loadOrders(LJR_btn.getAttribute('data-status') || '');
+        });
+    }
+    LJR_loadOrders('');
+
     LJR_form.addEventListener('submit', function (LJR_e) {
         LJR_e.preventDefault();
         var LJR_nickname = document.getElementById('LJR_edit_nickname').value.trim();

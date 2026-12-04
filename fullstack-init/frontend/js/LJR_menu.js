@@ -18,6 +18,14 @@
     // 李嘉蕊：页面状态，pageSize 固定 6，方便演示翻页
     var LJR_state = { page: 1, pageSize: 6, category: '', keyword: '', categories: [] };
 
+    // 李嘉蕊：支持首页分类入口 / 搜索框通过 URL 参数跳转，如 gallery.html?category=汉堡
+    var LJR_query = new URLSearchParams(window.location.search);
+    if (LJR_query.get('category')) LJR_state.category = LJR_query.get('category');
+    if (LJR_query.get('keyword')) {
+        LJR_state.keyword = LJR_query.get('keyword');
+        if (LJR_input) LJR_input.value = LJR_state.keyword;
+    }
+
     if (LJR_apiUrl) LJR_apiUrl.textContent = window.location.origin + '/api/menu/list';
     if (LJR_apiLink) LJR_apiLink.href = '/api/menu/list?page=1&pageSize=6';
 

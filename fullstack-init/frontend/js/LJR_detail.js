@@ -56,7 +56,7 @@
                 return;
             }
             var LJR_item = LJR_json.data;
-            document.title = LJR_item.title + ' · 麦当劳点餐 App · 李嘉蕊 24002120526';
+            document.title = LJR_item.title + ' · 麦当劳点餐平台（PC 端） · 李嘉蕊 24002120526';
             document.getElementById('LJR_crumb').textContent = LJR_item.title;
             document.getElementById('LJR_detail_cat').textContent = 'MENU · ' + LJR_item.category;
             document.getElementById('LJR_detail_title').textContent = LJR_item.title;
@@ -71,6 +71,23 @@
             LJR_loading.hidden = true;
             LJR_detail.hidden = false;
             LJR_detail.classList.add('LJR_fade_in');
+
+            // 李嘉蕊：本地存储——记录最近浏览的餐品，首页读取展示
+            try {
+                var LJR_recent = JSON.parse(window.localStorage.getItem('LJR_recent') || '[]');
+                if (!Array.isArray(LJR_recent)) LJR_recent = [];
+                LJR_recent = LJR_recent.filter(function (LJR_r) { return Number(LJR_r.id) !== Number(LJR_item.id); });
+                LJR_recent.unshift({
+                    id: LJR_item.id,
+                    title: LJR_item.title,
+                    img_url: LJR_item.img_url,
+                    price: LJR_item.price,
+                    category: LJR_item.category
+                });
+                window.localStorage.setItem('LJR_recent', JSON.stringify(LJR_recent.slice(0, 4)));
+            } catch (LJR_storageErr) {
+                console.warn('[detail] 本地存储不可用：', LJR_storageErr);
+            }
 
             if (LJR_item.related && LJR_item.related.length) {
                 LJR_related.innerHTML = '';
@@ -96,7 +113,39 @@
             LJR_loading.textContent = '请求失败：' + LJR_err.message + '（请确认后端与 MySQL 已启动）';
         });
 
+    // 李嘉蕊：加入订单——未登录先提示登录，已登录调用 POST /api/order/create 写入 LJR_orders
     document.getElementById('LJR_add_cart').addEventListener('click', function () {
-        LJR_tip('已加入订单（课程演示，不产生真实交易）');
+        var LJR_token = window.LJR_AUTH ? window.LJR_AUTH.getToken() : '';
+        if (!LJR_token) {
+            LJR_tip('请先登录后再加入订单，正在跳转登录页……');
+            window.setTimeout(function () {
+                window.location.href = 'login.html?from=' + encodeURIComponent('detail.html?id=' + LJR_id);
+            }, 900);
+            return;
+        }
+        fetch('/api/order/create', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + LJR_token
+            },
+            body: JSON.stringify({
+                items: [{ id: Number(LJR_id), count: 1, spec: '单点' }],
+                remark: 'PC 端详情页加入订单'
+            })
+        })
+            .then(function (LJR_res) { return LJR_res.json(); })
+            .then(function (LJR_json) {
+                console.log('[detail] 下单接口返回：', LJR_json);
+                if (LJR_json.code !== 0) {
+                    LJR_tip('加入订单失败：' + LJR_json.msg, true);
+                    return;
+                }
+                LJR_tip('已加入订单 #' + LJR_json.data.id + '，金额 ¥' + Number(LJR_json.data.amount).toFixed(2));
+            })
+            .catch(function (LJR_err) {
+                console.error('[detail] 下单失败：', LJR_err);
+                LJR_tip('加入订单失败：' + LJR_err.message, true);
+            });
     });
 })();
