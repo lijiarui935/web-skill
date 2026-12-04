@@ -30,7 +30,7 @@ async function LJR_adminListMenu(LJR_req, LJR_res) {
     try {
         const [LJR_countRows] = await LJR_pool.query('SELECT COUNT(*) AS total FROM LJR_gallery' + LJR_where, LJR_params);
         const [LJR_rows] = await LJR_pool.query(
-            'SELECT id, title, description, img_url, category, views, create_time FROM LJR_gallery' + LJR_where +
+            'SELECT id, title, description, price, img_url, category, views, create_time FROM LJR_gallery' + LJR_where +
             ' ORDER BY id DESC LIMIT ? OFFSET ?',
             LJR_params.concat([pageSize, offset])
         );
@@ -50,10 +50,11 @@ async function LJR_adminCreateMenu(LJR_req, LJR_res) {
     if (!LJR_category) return LJR_res.json({ code: 1, msg: '请填写菜单分类', data: null });
     try {
         const [LJR_result] = await LJR_pool.query(
-            'INSERT INTO LJR_gallery (title, description, img_url, category, views, create_time) VALUES (?, ?, ?, ?, ?, NOW())',
+            'INSERT INTO LJR_gallery (title, description, price, img_url, category, views, create_time) VALUES (?, ?, ?, ?, ?, ?, NOW())',
             [
                 LJR_title,
                 String(LJR_req.body.description || '').trim(),
+                Math.max(0, Number(LJR_req.body.price) || 0),
                 String(LJR_req.body.img_url || 'images/LJR_gallery_1.jpg').trim(),
                 LJR_category,
                 Math.max(0, LJR_int(LJR_req.body.views, 0))
@@ -72,10 +73,11 @@ async function LJR_adminUpdateMenu(LJR_req, LJR_res) {
     if (!LJR_title) return LJR_res.json({ code: 1, msg: '菜单名称不能为空', data: null });
     try {
         await LJR_pool.query(
-            'UPDATE LJR_gallery SET title = ?, description = ?, img_url = ?, category = ?, views = ? WHERE id = ?',
+            'UPDATE LJR_gallery SET title = ?, description = ?, price = ?, img_url = ?, category = ?, views = ? WHERE id = ?',
             [
                 LJR_title,
                 String(LJR_req.body.description || '').trim(),
+                Math.max(0, Number(LJR_req.body.price) || 0),
                 String(LJR_req.body.img_url || 'images/LJR_gallery_1.jpg').trim(),
                 String(LJR_req.body.category || '其他').trim(),
                 Math.max(0, LJR_int(LJR_req.body.views, 0)),
