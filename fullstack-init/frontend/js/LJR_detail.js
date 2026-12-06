@@ -56,7 +56,7 @@
                 return;
             }
             var LJR_item = LJR_json.data;
-            document.title = LJR_item.title + ' · 麦当劳点餐平台（PC 端） · 李嘉蕊 24002120526';
+            document.title = LJR_item.title + ' · 麦当劳点餐 App · 李嘉蕊 24002120526';
             document.getElementById('LJR_crumb').textContent = LJR_item.title;
             document.getElementById('LJR_detail_cat').textContent = 'MENU · ' + LJR_item.category;
             document.getElementById('LJR_detail_title').textContent = LJR_item.title;

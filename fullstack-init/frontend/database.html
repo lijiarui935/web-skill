@@ -7,27 +7,58 @@
 <!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
 <link rel="stylesheet" href="css/LJR_main.css">
 </head>
-<body>
+<body class="LJR_home_body LJR_subpage">
 <div class="LJR_page">
 
-    <header class="LJR_top">
-        <div class="LJR_brand"><span class="LJR_dot"></span>麦当劳 · 点餐 <em>MCDONALD'S</em></div>
-        <nav>
+    <div class="LJR_utility">
+        <div class="LJR_utility_inner">
+            <span>麦当劳中国 · PC 端点餐平台</span>
+            <div>
+                <a href="login.html">登录</a>
+                <a href="register.html">注册</a>
+                <a href="profile.html">个人中心</a>
+                <a href="admin.html">后台管理</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="LJR_home_head" id="LJR_home_head">
+        <a class="LJR_home_logo" href="index.html" aria-label="麦当劳首页">
+            <svg class="LJR_arches" viewBox="0 0 120 96" aria-hidden="true"><path d="M8 88V48C8 26 22 10 38 10c10 0 17 6 22 15 5-9 12-15 22-15 16 0 30 16 30 38v40H94V49c0-11-6-19-14-19s-14 8-14 19v39H50V49c0-11-6-19-14-19S22 38 22 49v39H8z"/></svg>
+            <span>麦当劳<small>McDonald's China</small></span>
+        </a>
+        <nav class="LJR_home_nav" aria-label="主导航">
             <a href="index.html">首页</a>
-            <a class="LJR_active" href="database.html">数据库测试</a>
-            <a href="news.html">优惠活动</a>
             <a href="gallery.html">菜单图鉴</a>
+            <a href="news.html">优惠活动</a>
             <a href="chat.html">AI 点餐</a>
-            <a href="service.html">在线客服</a>
-            <a href="kb.html">门店知识库</a>
-            <a href="vision.html">菜品识别</a>
-            <a href="asr.html">语音点餐</a>
-            <a href="login.html">登录</a>
-            <a href="register.html">注册</a>
-            <a href="profile.html">个人中心</a>
-            <a href="admin.html">后台管理</a>
+            <a href="service.html">门店服务</a>
         </nav>
+        <form class="LJR_home_search" id="LJR_home_search" action="gallery.html" method="get">
+            <input id="LJR_home_kw" name="keyword" type="search" placeholder="搜索巨无霸、薯条、咖啡…" autocomplete="off">
+            <button type="submit" aria-label="搜索">
+                <svg class="LJR_icon" aria-hidden="true"><use href="icons/LJR_icons.svg#LJR_ic_menu"></use></svg>
+                搜索
+            </button>
+        </form>
     </header>
+
+    <nav class="LJR_home_promise" aria-label="品牌栏目">
+        <a href="index.html"><span class="LJR_promise_ic">M</span><b>麦当劳</b></a>
+        <a href="gallery.html"><span class="LJR_promise_ic">🍔</span><b>热爱美味</b></a>
+        <a href="news.html"><span class="LJR_promise_ic">🛵</span><b>随时随地</b></a>
+        <a href="index.html#LJR_about"><span class="LJR_promise_ic">🌱</span><b>美好未来</b></a>
+    </nav>
+
+    <nav class="LJR_home_cats" aria-label="餐品分类">
+        <a href="gallery.html?category=汉堡"><span class="LJR_cat_ic">🍔</span>汉堡</a>
+        <a href="gallery.html?category=小食"><span class="LJR_cat_ic">🍟</span>小食</a>
+        <a href="gallery.html?category=甜品"><span class="LJR_cat_ic">🍦</span>甜品</a>
+        <a href="gallery.html?category=饮品"><span class="LJR_cat_ic">🥤</span>饮品</a>
+        <a href="gallery.html?category=早餐"><span class="LJR_cat_ic">🥪</span>早餐</a>
+        <a href="gallery.html?category=咖啡"><span class="LJR_cat_ic">☕</span>咖啡</a>
+    </nav>
+
 
     <section class="LJR_head">
         <span class="LJR_kicker">STEP 4 · DATABASE</span>
@@ -62,12 +93,43 @@
         </p>
     </section>
 
-    <footer class="LJR_foot">
-        <span>李嘉蕊 · 24002120526 · 高级网页设计</span>
-        <span>POST /api/db-test</span>
-    </footer>
+    </div>
 
-</div>
 <script src="js/LJR_database.js"></script>
+<footer class="LJR_home_foot">
+        <div class="LJR_home_foot_inner">
+            <div class="LJR_foot_brand">
+                <svg class="LJR_arches" viewBox="0 0 120 96" aria-hidden="true"><path d="M8 88V48C8 26 22 10 38 10c10 0 17 6 22 15 5-9 12-15 22-15 16 0 30 16 30 38v40H94V49c0-11-6-19-14-19s-14 8-14 19v39H50V49c0-11-6-19-14-19S22 38 22 49v39H8z"/></svg>
+                <div>
+                    <b>麦当劳中国 · PC 端点餐平台</b>
+                    <p>李嘉蕊 · 24002120526 · 高级网页设计 I 三级项目</p>
+                </div>
+            </div>
+            <div class="LJR_foot_cols">
+                <div>
+                    <h4>点餐服务</h4>
+                    <a href="gallery.html">菜单图鉴</a>
+                    <a href="news.html">优惠活动</a>
+                    <a href="chat.html">AI 点餐</a>
+                    <a href="asr.html">语音点餐</a>
+                </div>
+                <div>
+                    <h4>会员中心</h4>
+                    <a href="login.html">登录</a>
+                    <a href="register.html">注册</a>
+                    <a href="profile.html">个人中心</a>
+                    <a href="admin.html">后台管理</a>
+                </div>
+                <div>
+                    <h4>智能能力</h4>
+                    <a href="service.html">在线客服</a>
+                    <a href="kb.html">门店知识库</a>
+                    <a href="vision.html">菜品识别</a>
+                    <a href="database.html">数据库测试</a>
+                </div>
+            </div>
+        </div>
+        <div class="LJR_home_copyright">© 2026 李嘉蕊 24002120526 · 课程作业演示，不产生真实交易</div>
+    </footer>
 </body>
 </html>

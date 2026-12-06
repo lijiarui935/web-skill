@@ -2547,3 +2547,46 @@ a.LJR_tile {
         flex-wrap: wrap;
     }
 }
+
+/* ==================== 子页面与首页视觉统一（2026-12-04） ==================== */
+.LJR_subpage {
+    background: #fff;
+}
+
+.LJR_subpage .LJR_page {
+    max-width: 1200px;
+    padding: 30px 20px 0;
+}
+
+.LJR_subpage .LJR_head {
+    padding: 26px 0 6px;
+}
+
+.LJR_subpage .LJR_head h1 {
+    font-size: clamp(30px, 3.4vw, 46px);
+    letter-spacing: -.01em;
+}
+
+.LJR_subpage .LJR_head p {
+    max-width: 760px;
+}
+
+.LJR_subpage .LJR_panel {
+    background: #fff;
+    border-color: #ececec;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+}
+
+.LJR_subpage .LJR_auth {
+    background: #fff;
+    border-color: #ececec;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .08);
+}
+
+.LJR_subpage .LJR_order_item {
+    background: #fff;
+}
+
+.LJR_subpage .LJR_home_foot {
+    margin-top: 42px;
+}

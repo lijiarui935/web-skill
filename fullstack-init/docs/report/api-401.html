@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>401 鉴权测试 · 李嘉蕊 24002120526</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 30px 36px; background: #f6f3ec; font-family: "Microsoft YaHei", sans-serif; color: #1d1b18; overflow: hidden; }
+    h1 { margin: 0 0 6px; font-size: 25px; }
+    .sub { margin: 0 0 22px; color: #7a6a58; font-size: 13px; }
+    .card { background: #fff; border: 1px solid #e4dac8; border-radius: 12px; padding: 20px 24px; box-shadow: 0 8px 20px rgba(60,40,10,.08); }
+    .line { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .method { background: #1f6f43; color: #fff; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 5px; }
+    .url { font-family: Consolas, monospace; font-size: 15px; color: #2d2a25; }
+    .hint { margin-bottom: 16px; padding: 10px 14px; background: #fdf6e6; border-left: 4px solid #d9a441; font-size: 13px; color: #6d5a3c; }
+    .status { display: inline-block; background: #fdecea; color: #b3261e; font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 5px; margin-bottom: 12px; }
+    pre { margin: 0; padding: 18px 20px; background: #201d19; color: #eadfc9; border-radius: 9px; font-family: Consolas, monospace; font-size: 16px; line-height: 1.8; }
+    pre .k { color: #e3b341; } pre .n { color: #8fb573; }
+    .note { margin-top: 16px; font-size: 13px; color: #6a5b48; }
+</style>
+</head>
+<body>
+<h1>未登录访问后台管理接口</h1>
+<p class="sub">李嘉蕊 · 24002120526 · 鉴权中间件测试（清除本地 Token 后直接请求）</p>
+<div class="card">
+    <div class="line"><span class="method">GET</span><span class="url">http://127.0.0.1:8526/api/admin/menu</span></div>
+    <div class="hint">请求头未携带 Authorization: Bearer &lt;token&gt;，模拟未登录或 Token 已过期的访问。</div>
+    <div class="status">HTTP/1.1 401 Unauthorized</div>
+    <pre>{
+  <span class="k">"code"</span>: <span class="n">401</span>,
+  <span class="k">"msg"</span>: "未登录或登录已过期，请重新登录",
+  <span class="k">"data"</span>: <span class="n">null</span>
+}</pre>
+    <div class="note">服务端鉴权中间件拦截管理接口并返回 401；前端 LJR_auth.js 统一拦截该状态码，清除本地 Token 并跳转 login.html。</div>
+</div>
+</body>
+</html>
