@@ -2590,3 +2590,655 @@ a.LJR_tile {
 .LJR_subpage .LJR_home_foot {
     margin-top: 42px;
 }
+
+/* ==================== 官方风格头部（2026-12-06） ==================== */
+.LJR_off_head {
+    grid-template-columns: 230px 1fr 170px;
+    align-items: center;
+    min-height: 92px;
+    padding: 0 20px;
+    border-bottom: 1px solid #ececec;
+    box-shadow: none;
+}
+
+.LJR_off_logo {
+    display: flex;
+    align-items: center;
+    height: 92px;
+}
+
+.LJR_off_logo .LJR_arches {
+    width: 60px;
+    height: 50px;
+    fill: #ffbc0d;
+}
+
+.LJR_off_nav {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.LJR_off_nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 14px 8px 12px;
+    border-bottom: 3px solid transparent;
+    color: #222;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.LJR_off_nav a.LJR_on {
+    border-bottom-color: transparent;
+    color: #111;
+}
+
+.LJR_off_ic {
+    display: block;
+    width: 26px;
+    height: 26px;
+}
+
+.LJR_off_m {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 2px;
+    background: #da291c;
+    color: #ffbc0d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.LJR_off_tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    font-size: 12px;
+    color: #777;
+}
+
+.LJR_off_tools a {
+    color: #666;
+    text-decoration: none;
+}
+
+.LJR_off_tools a:hover {
+    color: #da291c;
+}
+
+.LJR_subpage .LJR_page {
+    padding-top: 0;
+}
+
+/* ==================== 首页官方信息流 ==================== */
+.LJR_home_hero {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 14px;
+}
+
+.LJR_carousel,
+.LJR_side_card {
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.LJR_side_card {
+    padding: 18px;
+}
+
+.LJR_side_photo {
+    background: #ffbc0d;
+}
+
+.LJR_side_photo img {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.LJR_side_photo p {
+    max-width: 50%;
+}
+
+.LJR_promo_row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.LJR_promo_tile {
+    position: relative;
+    display: block;
+    height: 236px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #ffbc0d;
+    color: #111;
+    text-decoration: none;
+}
+
+.LJR_promo_tile > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.LJR_promo_tile:hover > img {
+    transform: scale(1.04);
+}
+
+.LJR_tile_copy {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 14px 18px;
+    background: #ffbc0d;
+}
+
+.LJR_tile_copy b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.LJR_tile_copy span {
+    font-size: 12px;
+    color: #4a3b00;
+}
+
+.LJR_tile_copy em {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-style: normal;
+    color: #7a6a2a;
+}
+
+.LJR_tile_red {
+    background: #c8102e;
+    color: #fff;
+}
+
+.LJR_tile_red .LJR_tile_copy {
+    background: #c8102e;
+    color: #fff;
+}
+
+.LJR_tile_red .LJR_tile_copy span,
+.LJR_tile_red .LJR_tile_copy em {
+    color: #ffd7dc;
+}
+
+/* ==================== 右侧快捷悬浮栏 ==================== */
+.LJR_quick_rail {
+    position: fixed;
+    top: 120px;
+    right: 10px;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 58px;
+    padding: 8px 0;
+    border-radius: 30px;
+    background: #fff;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .14);
+}
+
+.LJR_quick_rail a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 6px 2px;
+    color: #555;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.LJR_quick_rail a + a {
+    border-top: 1px solid #f1f1f1;
+}
+
+.LJR_quick_rail i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #da291c;
+    color: #fff;
+    font-size: 14px;
+    font-style: normal;
+}
+
+@media (max-width: 1380px) {
+    .LJR_quick_rail {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .LJR_off_head {
+        grid-template-columns: 70px 1fr;
+        min-height: 72px;
+        padding: 0 12px;
+    }
+
+    .LJR_off_logo {
+        height: 72px;
+    }
+
+    .LJR_off_tools {
+        display: none;
+    }
+
+    .LJR_off_nav a {
+        padding: 10px 4px;
+        font-size: 11px;
+    }
+
+    .LJR_promo_row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== 菜单页官方样式（2026-12-06） ==================== */
+.LJR_menu_banner {
+    position: relative;
+    z-index: 1;
+    height: 250px;
+    margin: 96px 0 0;
+    background: #ffbc0d;
+}
+
+/* 官网横幅的白芝麻装饰，仅分布在左右两侧 */
+.LJR_menu_banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='130'%3E%3Cellipse cx='22' cy='24' rx='5' ry='2.4' fill='%23fff' transform='rotate(-28 22 24)'/%3E%3Cellipse cx='86' cy='16' rx='5' ry='2.4' fill='%23fff' transform='rotate(18 86 16)'/%3E%3Cellipse cx='52' cy='62' rx='5' ry='2.4' fill='%23fff' transform='rotate(42 52 62)'/%3E%3Cellipse cx='118' cy='72' rx='5' ry='2.4' fill='%23fff' transform='rotate(-12 118 72)'/%3E%3Cellipse cx='28' cy='102' rx='5' ry='2.4' fill='%23fff' transform='rotate(8 28 102)'/%3E%3C/svg%3E");
+    -webkit-mask-image: linear-gradient(90deg, #000 0 36%, transparent 42% 58%, #000 64% 100%);
+    mask-image: linear-gradient(90deg, #000 0 36%, transparent 42% 58%, #000 64% 100%);
+}
+
+.LJR_menu_banner img {
+    position: absolute;
+    right: 12%;
+    bottom: -93px;
+    z-index: 2;
+    width: auto;
+    height: 534px;
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .16));
+}
+
+.LJR_menu_wrap {
+    padding-bottom: 54px;
+}
+
+.LJR_menu_wrap .LJR_tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid #e6e6e6;
+    background: #fff;
+}
+
+.LJR_menu_wrap .LJR_tab {
+    padding: 14px 30px;
+    border: 1px solid #ececec;
+    border-bottom: 0;
+    border-radius: 2px 2px 0 0;
+    background: #fff;
+    color: #444;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.LJR_menu_wrap .LJR_tab.LJR_on {
+    background: #fff;
+    color: #da291c;
+    font-weight: 800;
+}
+
+.LJR_menu_panel {
+    margin: 0;
+    padding: 34px 48px 48px;
+    background: #f4f4f4;
+}
+
+.LJR_menu_panel h1 {
+    margin: 0 0 16px;
+    color: #da291c;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.LJR_menu_panel h1::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-top: 18px;
+    background: #dcdcdc;
+}
+
+.LJR_menu_tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 0 26px;
+}
+
+.LJR_menu_panel .LJR_search {
+    display: flex;
+    gap: 8px;
+}
+
+.LJR_menu_panel .LJR_search input {
+    width: 280px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 2px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.LJR_menu_panel .LJR_search button {
+    width: 76px;
+    height: 38px;
+    border: 0;
+    border-radius: 2px;
+    background: #da291c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.LJR_menu_panel .LJR_grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34px 18px;
+}
+
+.LJR_menu_panel .LJR_tile {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
+}
+
+.LJR_menu_panel .LJR_tile:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.LJR_menu_panel .LJR_tile_cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #fff 62%, rgba(255, 255, 255, 0) 80%);
+}
+
+.LJR_menu_panel .LJR_tile_cover img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    filter: none;
+}
+
+.LJR_menu_panel .LJR_tile_tag {
+    display: none;
+}
+
+.LJR_menu_panel .LJR_tile_body {
+    padding: 6px 0 0;
+    background: transparent;
+}
+
+.LJR_menu_panel .LJR_tile_body h3 {
+    margin: 0;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.LJR_menu_panel .LJR_tile_body p,
+.LJR_menu_panel .LJR_tile_meta {
+    display: none;
+}
+
+.LJR_menu_panel .LJR_pager {
+    margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+    .LJR_menu_banner {
+        height: 200px;
+    }
+
+    .LJR_menu_banner img {
+        right: 4%;
+        height: 250px;
+    }
+
+    .LJR_menu_panel {
+        padding: 24px 18px;
+    }
+
+    .LJR_menu_panel .LJR_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==================== 首页 2+1+1 信息流（对齐官网） ==================== */
+.LJR_promo_grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+.LJR_promo_wide {
+    position: relative;
+    grid-column: span 2;
+    height: 310px;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.LJR_promo_wide .LJR_carousel {
+    height: 100%;
+    border-radius: 2px;
+}
+
+.LJR_promo_wide .LJR_slide_text {
+    max-width: 64%;
+    padding: 24px 26px 34px;
+}
+
+.LJR_promo_wide .LJR_slide_text h2 {
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1.15;
+}
+
+.LJR_promo_wide .LJR_slide_text p {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+/* 官网轮播不常驻箭头，悬停时才出现 */
+.LJR_promo_wide .LJR_arrow {
+    top: auto;
+    bottom: 14px;
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.LJR_promo_wide:hover .LJR_arrow {
+    opacity: 1;
+}
+
+.LJR_promo_wide .LJR_dots {
+    bottom: 16px;
+    left: 26px;
+}
+
+.LJR_promo_small {
+    position: relative;
+    display: block;
+    height: 310px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #ffbc0d;
+    color: #111;
+    text-decoration: none;
+}
+
+.LJR_promo_small > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.LJR_ps_gold {
+    padding: 16px;
+}
+
+.LJR_ps_gold b {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.LJR_ps_gold small {
+    display: block;
+    max-width: 64%;
+    margin-top: 6px;
+    color: #4a3b00;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.LJR_ps_gold img {
+    position: absolute;
+    right: -12px;
+    bottom: -6px;
+    width: 58%;
+    height: auto;
+    mix-blend-mode: multiply;
+}
+
+.LJR_ps_gold em {
+    position: absolute;
+    bottom: 10px;
+    left: 16px;
+    color: #7a6a2a;
+    font-size: 11px;
+    font-style: normal;
+}
+
+.LJR_ps_tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: #da291c;
+    color: #fff;
+    font-size: 11px;
+}
+
+.LJR_ps_copy {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 10px 12px;
+    background: #ffbc0d;
+}
+
+.LJR_ps_copy b {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.LJR_ps_copy em {
+    display: block;
+    margin-top: 4px;
+    color: #7a6a2a;
+    font-size: 10px;
+    font-style: normal;
+}
+
+.LJR_promo_small.LJR_tile_red .LJR_tile_copy {
+    padding: 10px 12px;
+}
+
+.LJR_promo_small.LJR_tile_red .LJR_tile_copy b {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.LJR_promo_small.LJR_tile_red .LJR_tile_copy span,
+.LJR_promo_small.LJR_tile_red .LJR_tile_copy em {
+    font-size: 10px;
+}
+
+@media (max-width: 900px) {
+    .LJR_promo_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .LJR_promo_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .LJR_promo_wide {
+        grid-column: span 1;
+    }
+}

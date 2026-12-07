@@ -9,3 +9,8 @@ dist/
 
 # 本地备份（不进仓库）
 _backup/
+
+# 本地环境变量与上传文件
+.env
+fullstack-init/backend/.env
+fullstack-init/backend/uploads/

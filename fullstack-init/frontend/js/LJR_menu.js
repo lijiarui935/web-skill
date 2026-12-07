@@ -14,13 +14,17 @@
     var LJR_searchBtn = document.getElementById('LJR_search_btn');
     var LJR_apiUrl = document.getElementById('LJR_api_url');
     var LJR_apiLink = document.getElementById('LJR_api_link');
+    var LJR_menuTitle = document.getElementById('LJR_menu_title');
+    var LJR_LABEL = { '汉堡': '汉堡和卷', '小食': '小食', '甜品': '甜品', '饮品': '饮品', '早餐': '早餐', '咖啡': '麦咖啡' };
 
-    // 李嘉蕊：页面状态，pageSize 固定 6，方便演示翻页
-    var LJR_state = { page: 1, pageSize: 6, category: '', keyword: '', categories: [] };
+    // 李嘉蕊：页面状态，pageSize 固定 12，首屏排成 4 列 3 行，与官网菜单页一致
+    var LJR_state = { page: 1, pageSize: 12, category: '', keyword: '', categories: [] };
 
     // 李嘉蕊：支持首页分类入口 / 搜索框通过 URL 参数跳转，如 gallery.html?category=汉堡
     var LJR_query = new URLSearchParams(window.location.search);
     if (LJR_query.get('category')) LJR_state.category = LJR_query.get('category');
+    // 李嘉蕊：无障碍进入时默认停在「汉堡和卷」，与官网菜单页首屏一致
+    else if (!LJR_query.get('keyword')) LJR_state.category = '汉堡';
     if (LJR_query.get('keyword')) {
         LJR_state.keyword = LJR_query.get('keyword');
         if (LJR_input) LJR_input.value = LJR_state.keyword;
@@ -42,13 +46,19 @@
 
     // 李嘉蕊：渲染分类 Tab（全部 + 数据库统计出的分类）
     function LJR_renderTabs() {
+        var LJR_order = ['汉堡', '饮品', '小食', '甜品', '早餐', '咖啡'];
+        LJR_state.categories.sort(function (LJR_a, LJR_b) {
+            var LJR_ia = LJR_order.indexOf(LJR_a.category);
+            var LJR_ib = LJR_order.indexOf(LJR_b.category);
+            return (LJR_ia < 0 ? 99 : LJR_ia) - (LJR_ib < 0 ? 99 : LJR_ib);
+        });
         var LJR_all = [{ category: '', count: LJR_state.totalAll || '' }].concat(LJR_state.categories);
         LJR_tabs.innerHTML = '';
         LJR_all.forEach(function (LJR_cat) {
             var LJR_btn = document.createElement('button');
             LJR_btn.type = 'button';
             LJR_btn.className = 'LJR_tab' + (LJR_state.category === LJR_cat.category ? ' LJR_on' : '');
-            LJR_btn.textContent = (LJR_cat.category || '全部') + (LJR_cat.count !== '' ? '（' + LJR_cat.count + '）' : '');
+            LJR_btn.textContent = LJR_LABEL[LJR_cat.category] || LJR_cat.category || '全部';
             LJR_btn.addEventListener('click', function () {
                 if (LJR_state.category === LJR_cat.category) return;
                 LJR_state.category = LJR_cat.category;
@@ -146,6 +156,10 @@
                     (LJR_state.keyword ? '，关键词「' + LJR_esc(LJR_state.keyword) + '」' : '') +
                     (LJR_state.category ? '，分类「' + LJR_esc(LJR_state.category) + '」' : '');
                 LJR_renderTabs();
+                if (LJR_menuTitle) {
+                    LJR_menuTitle.textContent = LJR_state.keyword ? '搜索结果'
+                        : (LJR_state.category ? (LJR_LABEL[LJR_state.category] || LJR_state.category) : '全部餐品');
+                }
                 LJR_renderList(LJR_data);
                 LJR_renderPager(LJR_data);
             })
@@ -158,6 +172,7 @@
     // 李嘉蕊：搜索走同一个分页接口的 keyword 参数
     function LJR_doSearch() {
         LJR_state.keyword = LJR_input.value.trim();
+        LJR_state.category = '';
         LJR_state.page = 1;
         LJR_load();
     }
