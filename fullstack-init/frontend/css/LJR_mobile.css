@@ -1,0 +1,419 @@
+/**
+ * 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+ * 功能：移动端统一样式（手机优先），在 ≥600px 时以 430px 手机框居中预览
+ * 说明：本文件在 LJR_main.css 之后加载，用于把 PC 布局改写为移动端单列/双列布局
+ */
+
+/* ========== 基础壳：手机框 ========== */
+html { -webkit-text-size-adjust: 100%; }
+body.LJR_home_body {
+    background: #d9d3c7;
+    font-size: 14px;
+}
+.LJR_home,
+.LJR_page {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #fff;
+    box-shadow: 0 0 32px rgba(0, 0, 0, .18);
+    padding-bottom: 76px;
+    overflow-x: hidden;
+}
+@media (max-width: 600px) {
+    body.LJR_home_body { background: #fff; }
+    .LJR_home, .LJR_page { box-shadow: none; max-width: 100%; }
+}
+
+/* ========== 顶部：Logo + 汉堡 ========== */
+.LJR_home_head.LJR_off_head,
+.LJR_home_head {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 14px;
+    background: #fff;
+    border-bottom: 1px solid #eee7da;
+}
+.LJR_off_logo,
+.LJR_home_logo { width: 46px; height: 38px; display: flex; align-items: center; }
+.LJR_off_logo .LJR_arches,
+.LJR_home_logo .LJR_arches { width: 42px; height: 34px; fill: #da291c; }
+.LJR_home_logo span { display: none !important; }
+.LJR_off_nav,
+.LJR_off_tools,
+.LJR_home_nav,
+.LJR_home_search,
+.LJR_home_promise,
+.LJR_home_cats { display: none !important; }
+
+/* 汉堡按钮（由 LJR_mobile.js 注入） */
+.LJR_m_burger {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+.LJR_m_burger i {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #2b2118;
+    border-radius: 2px;
+}
+.LJR_m_head_tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.LJR_m_head_tools a {
+    font-size: 13px;
+    color: #6b5a3d;
+    text-decoration: none;
+}
+.LJR_m_head_tools a.LJR_m_login {
+    color: #da291c;
+    font-weight: 600;
+}
+
+/* 抽屉菜单 */
+.LJR_m_drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 78%;
+    max-width: 320px;
+    background: #fff;
+    z-index: 200;
+    transform: translateX(-102%);
+    transition: transform .28s ease;
+    box-shadow: 8px 0 32px rgba(0, 0, 0, .18);
+    overflow-y: auto;
+    padding: 18px 0 40px;
+}
+.LJR_m_drawer.LJR_on { transform: translateX(0); }
+.LJR_m_mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 14, 12, .45);
+    z-index: 190;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+}
+.LJR_m_mask.LJR_on { opacity: 1; pointer-events: auto; }
+.LJR_m_drawer h4 {
+    margin: 18px 22px 8px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: #b0a48e;
+    font-weight: 600;
+}
+.LJR_m_drawer a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px;
+    color: #2b2118;
+    text-decoration: none;
+    font-size: 15px;
+    border-left: 3px solid transparent;
+}
+.LJR_m_drawer a:active { background: #f7f2e8; }
+.LJR_m_drawer a.LJR_on {
+    border-left-color: #da291c;
+    color: #da291c;
+    background: #fdf6ef;
+    font-weight: 600;
+}
+.LJR_m_drawer a span { color: #b0a48e; font-size: 12px; }
+
+/* ========== 底部 Tab ========== */
+.LJR_m_tabbar {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: calc(58px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fff;
+    border-top: 1px solid #eee7da;
+    display: flex;
+    z-index: 120;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, .05);
+}
+.LJR_m_tabbar a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: #9a8f7a;
+    font-size: 11px;
+}
+.LJR_m_tabbar a i { font-style: normal; font-size: 19px; line-height: 1; }
+.LJR_m_tabbar a.LJR_on { color: #da291c; font-weight: 600; }
+
+/* ========== 首页 ========== */
+.LJR_home_main { padding: 10px 12px 24px; }
+.LJR_promo_grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+}
+.LJR_promo_wide,
+.LJR_promo_small {
+    grid-column: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border-radius: 10px !important;
+}
+.LJR_carousel, .LJR_carousel.LJR_ready { height: 210px !important; }
+.LJR_slide img { height: 210px !important; }
+.LJR_slide_text { padding: 16px !important; }
+.LJR_slide_text h2 { font-size: 21px !important; line-height: 1.25 !important; }
+.LJR_slide_text p { display: none; }
+.LJR_slide_btn { margin-top: 8px; padding: 8px 14px; font-size: 12px; }
+.LJR_arrow { display: none; }
+.LJR_dots { bottom: 8px; }
+
+.LJR_ps_gold { min-height: 150px !important; }
+.LJR_ps_photo { min-height: 140px !important; }
+.LJR_ps_photo img { height: 140px !important; }
+.LJR_ps_gold img { height: 120px !important; width: 120px !important; right: 6px !important; bottom: 0 !important; }
+.LJR_ps_gold b { font-size: 19px !important; }
+.LJR_promo_tile { min-height: 150px !important; }
+.LJR_promo_tile img { height: 150px !important; }
+.LJR_tile_copy { padding: 16px !important; }
+.LJR_tile_copy b { font-size: 18px !important; }
+.LJR_tile_copy span { font-size: 12px !important; }
+
+.LJR_quick_rail { display: none !important; }
+
+.LJR_home_section { margin-top: 22px; }
+.LJR_home_title h2 { font-size: 21px !important; }
+.LJR_home_title a { font-size: 12px; }
+.LJR_home_menu {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+}
+.LJR_home_offers { grid-template-columns: 1fr !important; }
+
+.LJR_home_about {
+    display: block !important;
+    padding: 18px !important;
+    border-radius: 10px !important;
+}
+.LJR_home_about_text h2 { font-size: 20px !important; }
+.LJR_home_meta { gap: 6px !important; }
+.LJR_home_meta span { font-size: 11px !important; }
+.LJR_home_about_cards {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    margin-top: 14px !important;
+}
+.LJR_home_about_cards a { padding: 12px !important; }
+.LJR_home_about_cards b { font-size: 14px !important; }
+
+/* ========== 页脚 ========== */
+.LJR_home_foot { margin-top: 28px; padding: 24px 16px 90px; }
+.LJR_home_foot_inner {
+    display: block !important;
+    max-width: 100% !important;
+}
+.LJR_foot_brand { margin-bottom: 18px; }
+.LJR_foot_brand b { font-size: 14px; }
+.LJR_foot_brand p { font-size: 11px; }
+.LJR_foot_cols {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+}
+.LJR_foot_cols h4 { font-size: 12px; }
+.LJR_foot_cols a { font-size: 12px; padding: 3px 0; display: block; }
+.LJR_home_copyright { font-size: 11px; padding: 12px 16px 78px; }
+
+/* ========== 菜单页 ========== */
+.LJR_menu_banner {
+    height: 190px !important;
+    padding-top: 10px;
+    margin: 0 !important;
+}
+.LJR_menu_banner img {
+    width: 230px !important;
+    top: -18px !important;
+}
+.LJR_menu_wrap { padding: 0 12px !important; margin-top: -20px !important; }
+.LJR_menu_wrap .LJR_tabs {
+    display: flex !important;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 8px 4px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.LJR_menu_wrap .LJR_tabs::-webkit-scrollbar { display: none; }
+.LJR_tab { flex: 0 0 auto; padding: 7px 14px !important; font-size: 13px !important; }
+.LJR_menu_panel { padding: 14px !important; border-radius: 10px !important; }
+.LJR_menu_panel h1, #LJR_menu_title { font-size: 20px !important; margin: 4px 0 10px !important; }
+.LJR_menu_tools {
+    display: block !important;
+    margin-bottom: 12px !important;
+}
+.LJR_menu_tools .LJR_search { width: 100%; }
+.LJR_menu_tools .LJR_search input { height: 40px; font-size: 16px; }
+.LJR_menu_tools .LJR_search button { height: 40px; padding: 0 16px; }
+.LJR_count { display: block; margin-top: 8px; font-size: 12px; }
+.LJR_menu_panel .LJR_grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+}
+.LJR_tile { border-radius: 10px !important; background: #fff; border: 1px solid #f2e9d8; padding: 8px 8px 4px; }
+.LJR_tile_cover { height: 126px !important; background: #fdf7ea; border-radius: 12px !important; }
+.LJR_tile_cover img { width: 104px !important; height: 104px !important; }
+.LJR_tile_body { padding: 10px !important; }
+.LJR_tile_body h3 { font-size: 14px !important; line-height: 1.3; }
+.LJR_tile_body p {
+    font-size: 11px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.LJR_tile_meta { font-size: 10px !important; margin-top: 6px !important; }
+.LJR_pager { gap: 6px !important; flex-wrap: wrap; padding: 14px 0 6px !important; }
+.LJR_pager button { min-width: 36px; height: 34px; font-size: 13px; }
+
+/* ========== 详情页 ========== */
+.LJR_detail {
+    display: block !important;
+    padding: 12px !important;
+    gap: 0 !important;
+}
+.LJR_detail_img {
+    height: 260px !important;
+    border-radius: 12px !important;
+    margin-bottom: 14px;
+}
+.LJR_detail_info { padding: 0 4px 16px !important; }
+.LJR_detail_info h1 { font-size: 22px !important; }
+.LJR_detail_meta { gap: 10px !important; font-size: 12px !important; }
+.LJR_info_row { font-size: 13px; padding: 8px 0 !important; }
+.LJR_related_grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+
+/* ========== 优惠 / 新闻 ========== */
+.LJR_news {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    padding: 12px !important;
+}
+.LJR_page .LJR_breadcrumb,
+.LJR_page > .LJR_api_bar { font-size: 11px; padding: 8px 14px; overflow: hidden; }
+
+/* ========== 登录 / 注册 ========== */
+.LJR_auth {
+    max-width: none !important;
+    width: auto !important;
+    margin: 14px 12px 24px !important;
+    padding: 22px 18px !important;
+    border-radius: 12px !important;
+}
+.LJR_auth_head h1 { font-size: 22px !important; }
+.LJR_form { gap: 12px !important; }
+.LJR_field input,
+.LJR_field select,
+.LJR_field textarea { font-size: 16px !important; height: 44px; }
+.LJR_btn { min-height: 44px; font-size: 15px; }
+.LJR_auth_switch { font-size: 13px; }
+
+/* ========== 个人中心 ========== */
+.LJR_profile {
+    display: block !important;
+    padding: 12px !important;
+}
+.LJR_profile_card { margin-bottom: 12px !important; padding: 16px !important; border-radius: 12px !important; }
+.LJR_profile_actions { gap: 8px !important; flex-wrap: wrap; }
+.LJR_order_tabs { overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+.LJR_order_list { gap: 10px !important; }
+.LJR_order_list .LJR_order,
+.LJR_order_list > li,
+.LJR_order_list > article { border-radius: 10px !important; }
+
+/* ========== 后台 ========== */
+.LJR_page .LJR_admin_tabs,
+.LJR_admin_tabs {
+    display: flex !important;
+    overflow-x: auto;
+    gap: 6px !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    background: #fff;
+    border-bottom: 1px solid #eee7da;
+    position: sticky;
+    top: 56px;
+    z-index: 40;
+    scrollbar-width: none;
+}
+.LJR_admin_tabs::-webkit-scrollbar { display: none; }
+.LJR_admin_tabs button { flex: 0 0 auto; padding: 8px 14px !important; font-size: 13px !important; }
+.LJR_stats {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    padding: 12px !important;
+}
+.LJR_stat { padding: 12px !important; border-radius: 10px !important; }
+.LJR_stat b { font-size: 20px !important; }
+.LJR_chart_wrap { padding: 12px !important; margin: 0 12px 12px !important; border-radius: 10px !important; }
+.LJR_chart_wrap canvas,
+.LJR_chart_wrap svg { height: 160px !important; }
+.LJR_toolbar {
+    display: block !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+}
+.LJR_toolbar .LJR_search { width: 100%; }
+.LJR_toolbar .LJR_search input { height: 40px; font-size: 16px; }
+.LJR_toolbar .LJR_btn { margin-top: 8px; width: 100%; }
+.LJR_table_wrap {
+    overflow-x: auto;
+    margin: 0 12px 12px !important;
+    border-radius: 10px !important;
+    -webkit-overflow-scrolling: touch;
+}
+.LJR_table_wrap table { min-width: 640px; font-size: 12px; }
+.LJR_modal { width: auto !important; max-width: none !important; margin: 12px !important; }
+.LJR_panel { margin: 12px !important; padding: 16px !important; border-radius: 12px !important; }
+
+/* ========== AI 页面（chat / kb / vision / asr / database / service） ========== */
+.LJR_chat_log {
+    height: 48vh !important;
+    min-height: 260px;
+    padding: 12px !important;
+}
+.LJR_chat_bar { padding: 10px 12px !important; gap: 8px !important; }
+.LJR_chat_bar input { height: 42px; font-size: 16px; }
+.LJR_chat_bar button { height: 42px; padding: 0 14px; }
+.LJR_chips { overflow-x: auto; flex-wrap: nowrap !important; padding: 8px 12px !important; scrollbar-width: none; }
+.LJR_chips::-webkit-scrollbar { display: none; }
+.LJR_chips button, .LJR_chips span { flex: 0 0 auto; font-size: 12px; }
+.LJR_panel h1, .LJR_panel h2 { font-size: 20px !important; }
+.LJR_result { font-size: 13px !important; }
+.LJR_api_bar { display: none !important; }
