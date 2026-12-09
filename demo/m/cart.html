@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#da291c">
+<title>麦当劳点餐 · 购物车</title>
+<link rel="icon" href="../images/LJR_gallery_1.jpg">
+<link rel="stylesheet" href="m.css">
+</head>
+<body data-tab="cart">
+<div class="m-app">
+  <header class="m-nav">
+    <h1>购物车</h1>
+    <span class="m-nav-sub" id="LJR_count">0 件商品</span>
+    <button class="m-oline" style="margin-left:auto" id="LJR_clear">清空</button>
+  </header>
+
+  <main class="m-page" style="padding-bottom:150px">
+    <div id="LJR_cartBox"></div>
+    <div id="LJR_summary"></div>
+    <div style="padding:14px">
+      <button class="m-btn ghost block" onclick="location.href='menu.html'">+ 继续点餐</button>
+    </div>
+  </main>
+
+  <div class="m-buybar" id="LJR_bar" style="display:none;bottom:calc(64px + env(safe-area-inset-bottom))">
+    <div class="m-total"><b id="LJR_pay">¥0</b><span>合计（到店取餐，无配送费）</span></div>
+    <button class="m-btn" id="LJR_submit">提交订单</button>
+  </div>
+
+  <nav class="m-tabbar">
+    <a href="index.html" data-tab="home"><svg class="m-icon"><use href="icons.svg#i-home"></use></svg><span>首页</span></a>
+    <a href="menu.html" data-tab="menu"><svg class="m-icon"><use href="icons.svg#i-menu"></use></svg><span>菜单</span></a>
+    <a href="cart.html" data-tab="cart"><svg class="m-icon"><use href="icons.svg#i-cart"></use></svg><span>购物车</span><i class="m-badge"></i></a>
+    <a href="orders.html" data-tab="orders"><svg class="m-icon"><use href="icons.svg#i-order"></use></svg><span>订单</span></a>
+    <a href="mine.html" data-tab="mine"><svg class="m-icon"><use href="icons.svg#i-user"></use></svg><span>我的</span></a>
+  </nav>
+</div>
+
+<script src="../LJR_mock.js"></script>
+<script src="m.js"></script>
+<script>
+(function () {
+  var M = window.LJR_M;
+
+  function render() {
+    var cart = M.cart.read();
+    var box = document.getElementById('LJR_cartBox');
+    var count = M.cart.count();
+    document.getElementById('LJR_count').textContent = count + ' 件商品';
+    document.getElementById('LJR_clear').style.display = cart.length ? 'inline-block' : 'none';
+
+    if (!cart.length) {
+      box.innerHTML = '<div class="m-empty"><svg class="m-icon"><use href="icons.svg#i-cart"></use></svg>' +
+        '<p>购物车还是空的，先挑点好吃的吧</p>' +
+        '<button class="m-btn sm" onclick="location.href=\'menu.html\'">去点餐</button></div>';
+      document.getElementById('LJR_summary').innerHTML = '';
+      document.getElementById('LJR_bar').style.display = 'none';
+      return;
+    }
+
+    box.innerHTML = '<div class="m-cart">' + cart.map(function (it) {
+      var key = M.cart.key(it);
+      return '<div class="m-cart-item" data-key="' + M.esc(key) + '">' +
+        '<img src="' + M.imgUrl(it.img_url) + '" alt="' + M.esc(it.title) + '">' +
+        '<div class="m-c-main"><b>' + M.esc(it.title) + '</b>' +
+        '<span class="m-spec">' + M.esc(it.spec) + ' · 单价 ¥' + M.money(it.price) + '</span>' +
+        '<div class="m-c-row"><div class="m-stepper">' +
+          '<button data-act="minus">−</button><span>' + it.count + '</span><button data-act="plus">+</button>' +
+        '</div><div style="display:flex;align-items:center;gap:8px">' +
+          '<span class="m-price">¥' + M.money(it.price * it.count) + '</span>' +
+          '<button class="m-del" data-act="del" aria-label="删除"><svg class="m-icon sm"><use href="icons.svg#i-trash"></use></svg></button>' +
+        '</div></div></div></div>';
+    }).join('') + '</div>';
+
+    var total = M.cart.total();
+    document.getElementById('LJR_summary').innerHTML = '<div class="m-summary">' +
+      '<div><span>商品合计</span><span>¥' + M.money(total) + '</span></div>' +
+      '<div><span>打包费</span><span>¥0</span></div>' +
+      '<div class="m-sum-total"><span>应付合计</span><em>¥' + M.money(total) + '</em></div></div>';
+    document.getElementById('LJR_pay').textContent = '¥' + M.money(total);
+    document.getElementById('LJR_bar').style.display = 'flex';
+  }
+
+  document.getElementById('LJR_cartBox').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var row = e.target.closest('.m-cart-item');
+    var key = row.getAttribute('data-key');
+    var cart = M.cart.read();
+    var item = cart.filter(function (x) { return M.cart.key(x) === key; })[0];
+    if (!item) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'plus') M.cart.setCount(key, item.count + 1);
+    if (act === 'minus') {
+      if (item.count <= 1) M.cart.remove(key); else M.cart.setCount(key, item.count - 1);
+    }
+    if (act === 'del') {
+      M.cart.remove(key);
+      M.toast('已移除 ' + item.title);
+    }
+    render();
+  });
+
+  document.getElementById('LJR_clear').onclick = function () {
+    if (!M.cart.count()) return;
+    M.cart.clear();
+    M.toast('购物车已清空');
+    render();
+  };
+
+  document.getElementById('LJR_submit').onclick = function () {
+    var cart = M.cart.read();
+    if (!cart.length) return;
+    if (!M.requireLogin()) return;
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = '提交中…';
+    M.api('/api/order/create', {
+      method: 'POST',
+      body: {
+        items: cart.map(function (it) { return { id: it.id, count: it.count, spec: it.spec }; }),
+        remark: ''
+      }
+    }).then(function (data) {
+      M.cart.clear();
+      M.toast('下单成功，订单号 #' + data.id + '，应付 ¥' + M.money(data.amount));
+      setTimeout(function () { location.href = 'orders.html'; }, 900);
+    }).catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = '提交订单';
+      M.toast(e.message);
+    });
+  };
+
+  document.addEventListener('LJR_cart_change', render);
+  render();
+})();
+</script>
+</body>
+</html>

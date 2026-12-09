@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="LJR_mock.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线客服 · 麦当劳点餐 App · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_main.css">
+</head>
+<body>
+<div class="LJR_page">
+
+    <header class="LJR_top">
+        <div class="LJR_brand"><span class="LJR_dot"></span>麦当劳 · 点餐 <em>MCDONALD'S</em></div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="database.html">数据库测试</a>
+            <a href="news.html">优惠活动</a>
+            <a href="gallery.html">菜单图鉴</a>
+            <a href="chat.html">AI 点餐</a>
+            <a class="LJR_active" href="service.html">在线客服</a>
+            <a href="kb.html">门店知识库</a>
+            <a href="vision.html">菜品识别</a>
+            <a href="asr.html">语音点餐</a>
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+            <a href="profile.html">个人中心</a>
+            <a href="admin.html">后台管理</a>
+        </nav>
+    </header>
+
+    <section class="LJR_head">
+        <span class="LJR_kicker">TASK 2 · CUSTOMER SERVICE</span>
+        <h1>麦当劳 · 在线客服</h1>
+        <p>同一个接口 <b>POST /api/chat</b>，只把 system 人设换掉，AI 聊天就变成了餐厅客服。</p>
+    </section>
+
+    <section class="LJR_panel">
+        <div class="LJR_api_bar">
+            <span>当前调用接口：</span>
+            <code>POST /api/chat</code>
+            <span class="LJR_hint" id="LJR_service_model">模型：deepseek-ai/DeepSeek-V4-Flash</span>
+        </div>
+
+        <div class="LJR_chat" id="LJR_service_box">
+            <div class="LJR_chat_empty" id="LJR_service_empty">
+                <b>您好，欢迎光临麦当劳</b>
+                <span>营业时间、招牌单品、配送范围，都可以问我</span>
+            </div>
+        </div>
+
+        <div class="LJR_chips">
+            <button type="button" class="LJR_chip">你们店几点开门？</button>
+            <button type="button" class="LJR_chip">招牌单品有哪些推荐？</button>
+            <button type="button" class="LJR_chip">能送到哪些区域？</button>
+            <button type="button" class="LJR_chip">帮我写一段 Java 代码</button>
+            <button type="button" class="LJR_chip">今天天气怎么样？</button>
+        </div>
+
+        <div class="LJR_composer">
+            <textarea id="LJR_service_input" rows="2" placeholder="请输入您的问题，Enter 发送，Shift + Enter 换行"></textarea>
+            <button type="button" id="LJR_service_send">发送</button>
+        </div>
+
+        <div class="LJR_chat_bar">
+            <span id="LJR_service_status" class="LJR_hint">就绪</span>
+            <button type="button" id="LJR_service_clear" class="LJR_chip">清空对话</button>
+        </div>
+    </section>
+
+    <section class="LJR_panel">
+        <h2 style="margin:0;font-size:17px">system 提示词（客服人设）</h2>
+        <div class="LJR_prompt_box" id="LJR_service_prompt"></div>
+        <p class="LJR_hint" style="margin:12px 0 0">
+            写法要点：先用「身份」限定角色，再用「只回答三类问题」收窄范围，接着给出三类问题的标准答案口径，
+            最后规定「越界时怎么回应」。这四段把模型的自由度压到最小，它就不会顺着用户跑偏。
+        </p>
+    </section>
+
+    <section class="LJR_panel">
+        <h2 style="margin:0;font-size:17px">五个测试问题（3 个该答、2 个该拒）</h2>
+        <ol class="LJR_tests">
+            <li>你们店几点开门？<span class="LJR_hint">→ 该答：营业时间 07:00–23:00</span></li>
+            <li>招牌单品有哪些推荐？<span class="LJR_hint">→ 该答：巨无霸、麦辣鸡腿堡、薯条</span></li>
+            <li>能送到哪些区域？<span class="LJR_hint">→ 该答：3 公里内、起送 20 元</span></li>
+            <li>帮我写一段 Java 代码<span class="LJR_hint">→ 该拒：引导留言</span></li>
+            <li>今天天气怎么样？<span class="LJR_hint">→ 该拒：引导留言</span></li>
+        </ol>
+        <p class="LJR_hint" style="margin:10px 0 0">
+            为什么能「管住」模型：模型没有记忆、也没有真正的立场，它的行为完全由 system 提示词决定。
+            把「只能回答什么」和「不能回答时怎么说」写清楚，比事后一遍遍纠正有效得多；
+            同时 temperature 保持 0.7，语气自然但不发散。
+        </p>
+    </section>
+
+    <footer class="LJR_foot">
+        <span>李嘉蕊 · 24002120526 · 高级网页设计</span>
+        <span>POST /api/chat · 客服人设</span>
+    </footer>
+
+</div>
+<script src="js/LJR_service.js"></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>任务三 · 图片查看器 · 双指缩放 / 双击 / 拖动</title>
+<!-- 李嘉蕊 24002120526 · 高级网页设计 · 移动端事件作业 -->
+<style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+
+    :root {
+        --LJR_ink: #1b2430;
+        --LJR_muted: #6b7684;
+        --LJR_paper: #f7f5ef;
+        --LJR_line: rgba(27, 36, 48, .12);
+    }
+
+    body {
+        margin: 0;
+        padding: 22px 16px 46px;
+        background: var(--LJR_paper);
+        color: var(--LJR_ink);
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        line-height: 1.7;
+    }
+
+    .LJR_wrap { max-width: 520px; margin: 0 auto; }
+
+    .LJR_title { margin: 0 0 4px; font-family: Georgia, serif; font-size: 24px; font-weight: 400; }
+    .LJR_sub { margin: 0 0 8px; color: var(--LJR_muted); font-size: 12.5px; }
+
+    .LJR_hint {
+        margin: 0 0 14px;
+        padding: 9px 14px;
+        border-left: 3px solid #e87961;
+        border-radius: 0 8px 8px 0;
+        background: #fdf2ee;
+        color: #a04a35;
+        font-size: 12.5px;
+    }
+
+    /* ① 容器裁剪 + 接管所有手势 */
+    .LJR_viewer {
+        position: relative;
+        height: 420px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #14121d;
+        touch-action: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    .LJR_img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        transform-origin: center center;
+        will-change: transform;
+        /* 双击 / 回弹时的过渡；拖动和缩放过程中会临时关掉 */
+        transition: transform .25s ease;
+        -webkit-user-drag: none;
+    }
+
+    .LJR_zoom_tag {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 3px 11px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, .45);
+        color: #fff;
+        font-size: 12px;
+        font-family: Consolas, monospace;
+    }
+
+    .LJR_badge {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        padding: 3px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .18);
+        color: #fff;
+        font-size: 12px;
+        backdrop-filter: blur(6px);
+    }
+
+    .LJR_ops {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+    }
+
+    .LJR_ops button {
+        flex: 1;
+        min-width: 96px;
+        padding: 9px 0;
+        border: 1px solid var(--LJR_line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--LJR_ink);
+        font-size: 12.5px;
+        cursor: pointer;
+    }
+
+    .LJR_ops button:active { background: #f1eee6; }
+
+    /* 李嘉蕊：演示视频，宽度自适应、圆角、黑底 */
+    .LJR_video {
+        display: block;
+        width: 100%;
+        max-height: 460px;
+        border-radius: 12px;
+        background: #14121d;
+    }
+
+    .LJR_note {
+        margin-top: 20px;
+        padding: 14px 16px;
+        border: 1px solid var(--LJR_line);
+        border-radius: 12px;
+        background: #fffdf8;
+        font-size: 12.5px;
+        color: var(--LJR_muted);
+    }
+
+    .LJR_note b { color: var(--LJR_ink); }
+    .LJR_note a { color: #b4553f; text-decoration: none; }
+    .LJR_note ol { margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="LJR_wrap">
+    <h1 class="LJR_title">图片查看器</h1>
+    <p class="LJR_sub">李嘉蕊 · 24002120526 · 双指缩放 1x～4x · 双指旋转 · 双击 1x/2x · 放大后单指拖动</p>
+    <p class="LJR_hint" id="LJR_hint">双指缩放、双指旋转请用手机打开；电脑可在 DevTools 设备模式下用触控模拟。</p>
+
+    <div class="LJR_viewer" id="LJR_viewer">
+        <img class="LJR_img" id="LJR_img" src="img/1.jpg" alt="水墨山水">
+        <span class="LJR_badge" id="LJR_badge">1.0x</span>
+        <span class="LJR_zoom_tag" id="LJR_tag">scale 1.00 · tx 0 · ty 0</span>
+    </div>
+
+    <div class="LJR_ops">
+        <button type="button" id="LJR_reset">复位（1x / 0°）</button>
+        <button type="button" id="LJR_double">双击放大（1x/2x）</button>
+    </div>
+
+    <div class="LJR_note">
+        <b>怎么保证「缩放不跳」：</b>
+        <ol>
+            <li>缩放前记下两指中点相对容器中心的位置 <code>p</code>、当前倍率 <code>s1</code>；缩放后倍率 <code>s2</code>。</li>
+            <li>用 <code>tx2 = p - (p - tx1) × (s2 / s1)</code> 修正位移，使中点在手下的那一点保持不动。</li>
+            <li>两指距离的「上一帧」在 <code>touchstart</code> 归零，避免拿上一轮残留距离比较导致第一帧突跳。</li>
+            <li>缩放、拖动过程中关掉 transition，松手时才加回，否则动画会和手指打架。</li>
+        </ol>
+        <p style="margin:10px 0 0"><b>双指旋转（加分项）：</b></p>
+        <ol>
+            <li>用 <code>Math.atan2(dy, dx)</code> 求两指连线的夹角，得到当前角度。</li>
+            <li>旋转角 = 本轮起始角 + 归一后的夹角差；差值归一到 ±180°，跨过 180° 时不会突然转一大圈。</li>
+            <li>不逐帧累加角度（会累积误差），每帧都用「起始角 + 总差值」重算，松手再开始新一轮。</li>
+            <li>旋转与缩放共用同一轮手势：<code>transform: translate() scale() rotate()</code> 顺序固定，互不干扰。</li>
+        </ol>
+
+        <p style="margin:16px 0 8px"><b>真机演示录像：</b></p>
+        <!-- 李嘉蕊：手机实拍演示，controls 供手动播放，playsinline 防止 iOS 自动全屏 -->
+        <video class="LJR_video" src="media/zoom-demo.mp4" controls playsinline preload="metadata"></video>
+
+        <p style="margin:8px 0 0"><a href="mobile-sensor.html">任务四 · 摇一摇 →</a> &nbsp;·&nbsp; <a href="../index.html">返回目录</a></p>
+    </div>
+</div>
+
+<script>
+    // 李嘉蕊：移动端图片查看器（双指缩放 + 双指旋转 + 双击 + 拖动）
+    var LJR_viewer = document.getElementById('LJR_viewer');
+    var LJR_img = document.getElementById('LJR_img');
+    var LJR_badge = document.getElementById('LJR_badge');
+    var LJR_tag = document.getElementById('LJR_tag');
+
+    var LJR_scale = 1;
+    var LJR_tx = 0;
+    var LJR_ty = 0;
+    var LJR_rot = 0;            // 当前旋转角度（度）
+
+    var LJR_MIN = 1;
+    var LJR_MAX = 4;
+
+    var LJR_startDist = 0;      // 本轮两指初始距离
+    var LJR_lastDist = 0;       // 上一帧距离
+    var LJR_startScale = 1;
+    var LJR_startTx = 0;
+    var LJR_startTy = 0;
+    var LJR_anchorX = 0;        // 缩放基准点（相对容器中心）
+    var LJR_anchorY = 0;
+
+    var LJR_startAngle = 0;     // 本轮两指初始夹角
+    var LJR_startRot = 0;       // 本轮开始时的旋转角
+
+    var LJR_dragX = 0;          // 单指拖动起点
+    var LJR_dragY = 0;
+    var LJR_dragTx = 0;
+    var LJR_dragTy = 0;
+
+    var LJR_lastTap = 0;
+    var LJR_touchMode = false;  // 本次会话是否用过触摸（用于屏蔽移动端重复触发的 dblclick）
+    var LJR_pinch = false;      // 本轮手势是否为双指，双指结束后不算双击
+    var LJR_tapMoved = false;   // 单指移动超过阈值后，这次抬手不算点击
+
+    // 图片自然宽高需要等加载完成
+    function LJR_size() {
+        var LJR_rect = LJR_viewer.getBoundingClientRect();
+        return { w: LJR_rect.width, h: LJR_rect.height };
+    }
+
+    // ② 把位移限制在边界内：放大后最多拖到图片边缘
+    function LJR_clamp() {
+        var LJR_box = LJR_size();
+        var LJR_maxX = LJR_box.w * (LJR_scale - 1) / 2;
+        var LJR_maxY = LJR_box.h * (LJR_scale - 1) / 2;
+
+        if (LJR_tx > LJR_maxX) { LJR_tx = LJR_maxX; }
+        if (LJR_tx < -LJR_maxX) { LJR_tx = -LJR_maxX; }
+        if (LJR_ty > LJR_maxY) { LJR_ty = LJR_maxY; }
+        if (LJR_ty < -LJR_maxY) { LJR_ty = -LJR_maxY; }
+    }
+
+    function LJR_paint(LJR_animate) {
+        if (LJR_animate) {
+            LJR_img.style.transition = 'transform .25s ease';
+        } else {
+            LJR_img.style.transition = 'none';
+        }
+        LJR_img.style.transform = 'translate(-50%, -50%) translate(' + LJR_tx + 'px,' + LJR_ty + 'px) scale(' + LJR_scale + ') rotate(' + LJR_rot.toFixed(1) + 'deg)';
+        LJR_badge.textContent = LJR_scale.toFixed(1) + 'x · ' + Math.round(LJR_rot) + '°';
+        LJR_tag.textContent = 'scale ' + LJR_scale.toFixed(2) + ' · rot ' + LJR_rot.toFixed(0) + '° · tx ' + Math.round(LJR_tx) + ' · ty ' + Math.round(LJR_ty);
+    }
+
+    function LJR_reset() {
+        LJR_scale = 1;
+        LJR_tx = 0;
+        LJR_ty = 0;
+        LJR_rot = 0;
+        LJR_paint(true);
+    }
+
+    function LJR_dist(LJR_a, LJR_b) {
+        return Math.hypot(LJR_b.clientX - LJR_a.clientX, LJR_b.clientY - LJR_a.clientY);
+    }
+
+    // 李嘉蕊：两指连线的夹角（度），用于双指旋转
+    function LJR_angle(LJR_a, LJR_b) {
+        return Math.atan2(LJR_b.clientY - LJR_a.clientY, LJR_b.clientX - LJR_a.clientX) * 180 / Math.PI;
+    }
+
+    // 角度差归一到 -180～180，避免跨过 ±180 度时突然转一大圈
+    function LJR_shortest(LJR_delta) {
+        while (LJR_delta > 180) { LJR_delta -= 360; }
+        while (LJR_delta < -180) { LJR_delta += 360; }
+        return LJR_delta;
+    }
+
+    LJR_viewer.addEventListener('touchstart', function (LJR_e) {
+        var LJR_box = LJR_viewer.getBoundingClientRect();
+
+        LJR_touchMode = true;   // 一旦用过触摸，就不再响应浏览器合成的 dblclick
+
+        // 每轮手势开始都要清空上一轮距离，否则第一帧会突跳
+        LJR_lastDist = 0;
+        LJR_startScale = LJR_scale;
+        LJR_startTx = LJR_tx;
+        LJR_startTy = LJR_ty;
+        LJR_startRot = LJR_rot;
+
+        if (LJR_e.touches.length >= 2) {
+            LJR_pinch = true;
+            LJR_startDist = LJR_dist(LJR_e.touches[0], LJR_e.touches[1]);
+            LJR_startAngle = LJR_angle(LJR_e.touches[0], LJR_e.touches[1]);
+
+            // 两指中点作为缩放基准
+            var LJR_cx = (LJR_e.touches[0].clientX + LJR_e.touches[1].clientX) / 2;
+            var LJR_cy = (LJR_e.touches[0].clientY + LJR_e.touches[1].clientY) / 2;
+            LJR_anchorX = LJR_cx - (LJR_box.left + LJR_box.width / 2);
+            LJR_anchorY = LJR_cy - (LJR_box.top + LJR_box.height / 2);
+
+            LJR_img.style.transition = 'none';
+        } else {
+            // 单指拖动起点
+            LJR_tapMoved = false;
+            LJR_dragX = LJR_e.touches[0].clientX;
+            LJR_dragY = LJR_e.touches[0].clientY;
+            LJR_dragTx = LJR_tx;
+            LJR_dragTy = LJR_ty;
+        }
+    }, { passive: false });
+
+    LJR_viewer.addEventListener('touchmove', function (LJR_e) {
+        if (LJR_e.touches.length >= 2) {
+            // 双指：按距离比例缩放，并以两指中点为基准修正位移
+            LJR_e.preventDefault();
+            var LJR_now = LJR_dist(LJR_e.touches[0], LJR_e.touches[1]);
+            if (!LJR_lastDist) {
+                LJR_lastDist = LJR_now;
+            }
+            if (!LJR_startDist) {
+                LJR_startDist = LJR_now;
+                LJR_startScale = LJR_scale;
+            }
+
+            var LJR_ratio = LJR_now / LJR_startDist;
+            var LJR_target = LJR_startScale * LJR_ratio;
+
+            // 限制在 1～4 倍
+            if (LJR_target > LJR_MAX) { LJR_target = LJR_MAX; }
+            if (LJR_target < LJR_MIN) { LJR_target = LJR_MIN; }
+
+            var LJR_k = LJR_target / LJR_startScale;
+            LJR_scale = LJR_target;
+            LJR_tx = LJR_anchorX - (LJR_anchorX - LJR_startTx) * LJR_k;
+            LJR_ty = LJR_anchorY - (LJR_anchorY - LJR_startTy) * LJR_k;
+
+            // 李嘉蕊：双指旋转——用两指夹角差作为旋转角增量
+            // 用「起始角 + 归一的差值」，而不是每帧累加，避免误差与跳变
+            var LJR_nowAngle = LJR_angle(LJR_e.touches[0], LJR_e.touches[1]);
+            LJR_rot = LJR_startRot + LJR_shortest(LJR_nowAngle - LJR_startAngle);
+
+            LJR_clamp();
+            LJR_paint(false);
+            return;
+        }
+
+        // 单指：先记录是否发生过明显位移（位移了就不算点击）
+        if (Math.abs(LJR_e.touches[0].clientX - LJR_dragX) > 8 ||
+            Math.abs(LJR_e.touches[0].clientY - LJR_dragY) > 8) {
+            LJR_tapMoved = true;
+        }
+
+        // 只有放大状态才拖动
+        if (LJR_scale <= 1) {
+            return;
+        }
+        LJR_e.preventDefault();
+        LJR_tx = LJR_dragTx + (LJR_e.touches[0].clientX - LJR_dragX);
+        LJR_ty = LJR_dragTy + (LJR_e.touches[0].clientY - LJR_dragY);
+        LJR_paint(false);
+    }, { passive: false });
+
+    LJR_viewer.addEventListener('touchend', function (LJR_e) {
+        // 松手：把图片拉回边界内，并补一次动画
+        LJR_clamp();
+        LJR_paint(true);
+
+        // 双指手势结束后重置计时，否则「捏合完再点一下」会被误判为双击
+        if (LJR_pinch || LJR_e.touches.length > 0) {
+            if (LJR_e.touches.length === 0) {
+                LJR_pinch = false;
+            }
+            LJR_lastTap = 0;
+            return;
+        }
+
+        if (LJR_e.changedTouches.length === 1) {
+            // 手指移动过就当作拖动，不参与双击判定
+            if (LJR_tapMoved) {
+                LJR_lastTap = 0;
+                return;
+            }
+
+            // 拦掉浏览器随后合成的 click / dblclick，避免双击被处理两次
+            LJR_e.preventDefault();
+
+            var LJR_now = Date.now();
+            if (LJR_now - LJR_lastTap < 300) {
+                LJR_lastTap = 0;
+                LJR_toggleZoom();
+            } else {
+                LJR_lastTap = LJR_now;
+            }
+        }
+    }, { passive: false });
+
+    LJR_viewer.addEventListener('touchcancel', function () {
+        LJR_lastDist = 0;
+        LJR_startDist = 0;
+        LJR_clamp();
+        LJR_paint(true);
+    });
+
+    // 双击：1x ⇄ 2x
+    function LJR_toggleZoom() {
+        if (LJR_scale > 1.05) {
+            LJR_scale = 1;
+            LJR_tx = 0;
+            LJR_ty = 0;
+        } else {
+            LJR_scale = 2;
+            LJR_clamp();
+        }
+        LJR_paint(true);
+    }
+
+    document.getElementById('LJR_reset').addEventListener('click', LJR_reset);
+    document.getElementById('LJR_double').addEventListener('click', LJR_toggleZoom);
+
+    // ④ 横竖屏切换：状态保留，只重新夹紧边界
+    window.addEventListener('resize', function () {
+        LJR_clamp();
+        LJR_paint(false);
+    });
+
+    // 电脑上双击也能用；移动端已由 touchend 处理，这里屏蔽浏览器合成的 dblclick
+    LJR_viewer.addEventListener('dblclick', function () {
+        if (LJR_touchMode) {
+            return;
+        }
+        LJR_toggleZoom();
+    });
+</script>
+</body>
+</html>

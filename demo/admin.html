@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="LJR_mock.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台管理 · 麦当劳点餐 App · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_main.css">
+</head>
+<body>
+<div class="LJR_page LJR_admin_page">
+
+    <header class="LJR_top">
+        <div class="LJR_brand"><span class="LJR_dot"></span>麦当劳 · 点餐 <em>ADMIN</em></div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="news.html">优惠活动</a>
+            <a href="gallery.html">菜单图鉴</a>
+            <a href="chat.html">AI 点餐</a>
+            <a href="service.html">在线客服</a>
+            <a href="kb.html">门店知识库</a>
+            <a href="vision.html">菜品识别</a>
+            <a href="asr.html">语音点餐</a>
+            <a href="database.html">数据库测试</a>
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+            <a href="profile.html">个人中心</a>
+            <a class="LJR_active" href="admin.html">后台管理</a>
+        </nav>
+    </header>
+
+    <section class="LJR_head LJR_admin_head">
+        <div>
+            <span class="LJR_kicker">ADMIN · DASHBOARD</span>
+            <h1>后台管理</h1>
+            <p>三个实体（菜单 / 优惠 / 用户）的增删改查、搜索与分页；图表数据来自 <code>GET /api/admin/stat/overview</code>。</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <span class="LJR_badge LJR_badge_admin" id="LJR_admin_who">管理员</span>
+            <button class="LJR_btn_ghost" type="button" id="LJR_refresh">刷新数据</button>
+        </div>
+    </section>
+
+    <p class="LJR_empty" id="LJR_deny" hidden>当前账号没有管理员权限，请使用管理员账号登录。</p>
+
+    <div id="LJR_admin_body" hidden>
+        <div class="LJR_stats">
+            <div class="LJR_stat"><span>菜单总数</span><b id="LJR_stat_menu">—</b></div>
+            <div class="LJR_stat"><span>菜单总浏览量</span><b id="LJR_stat_views">—</b></div>
+            <div class="LJR_stat"><span>优惠活动数</span><b id="LJR_stat_offers">—</b></div>
+            <div class="LJR_stat"><span>注册用户数</span><b id="LJR_stat_users">—</b></div>
+        </div>
+
+        <div class="LJR_chart_wrap">
+            <h3>菜单分类浏览量统计</h3>
+            <p>数据接口：<code>/api/admin/stat/overview</code> · Canvas 绘制，带生长动画</p>
+            <canvas class="LJR_chart" id="LJR_chart"></canvas>
+            <p class="LJR_hint" id="LJR_month_info" style="margin:6px 0 10px"></p>
+        </div>
+
+        <div class="LJR_admin_tabs">
+            <button class="LJR_tab LJR_on" type="button" data-entity="menu">
+                <svg class="LJR_icon" aria-hidden="true"><use href="icons/LJR_icons.svg#LJR_ic_menu"></use></svg>菜单管理
+            </button>
+            <button class="LJR_tab" type="button" data-entity="offers">
+                <svg class="LJR_icon" aria-hidden="true"><use href="icons/LJR_icons.svg#LJR_ic_offers"></use></svg>优惠管理
+            </button>
+            <button class="LJR_tab" type="button" data-entity="users">
+                <svg class="LJR_icon" aria-hidden="true"><use href="icons/LJR_icons.svg#LJR_ic_user"></use></svg>用户管理
+            </button>
+        </div>
+
+        <div class="LJR_toolbar">
+            <div class="LJR_search">
+                <input id="LJR_admin_search" type="search" placeholder="输入关键词搜索……" autocomplete="off">
+                <button id="LJR_admin_search_btn" type="button">搜索</button>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+                <span class="LJR_count" id="LJR_admin_count"></span>
+                <button class="LJR_btn" type="button" id="LJR_add_btn" style="justify-self:auto">+ 新增</button>
+            </div>
+        </div>
+
+        <div class="LJR_table_wrap">
+            <table class="LJR_table" id="LJR_table">
+                <thead id="LJR_thead"></thead>
+                <tbody id="LJR_tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="LJR_pager" id="LJR_admin_pager"></div>
+    </div>
+
+    <footer class="LJR_foot">
+        <span>李嘉蕊 · 24002120526 · 高级网页设计</span>
+        <span>/api/admin/* · Bearer Token + 管理员校验</span>
+    </footer>
+
+</div>
+
+<div class="LJR_toast" id="LJR_toast"></div>
+<div class="LJR_modal_mask" id="LJR_modal_mask" hidden>
+    <div class="LJR_modal">
+        <div class="LJR_modal_head">
+            <h3 id="LJR_modal_title">新增</h3>
+            <button class="LJR_modal_close" type="button" id="LJR_modal_close">×</button>
+        </div>
+        <form id="LJR_modal_form">
+            <div class="LJR_modal_form" id="LJR_modal_body"></div>
+            <div class="LJR_modal_foot">
+                <button class="LJR_btn_ghost" type="button" id="LJR_modal_cancel">取消</button>
+                <button class="LJR_btn" type="submit" id="LJR_modal_submit" style="justify-self:auto">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/LJR_auth.js"></script>
+<script src="js/LJR_admin.js"></script>
+</body>
+</html>
