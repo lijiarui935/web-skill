@@ -5,7 +5,9 @@
 ## 项目结构与技术栈
 
 - 前端：`frontend/` 目录
-  - 本项目为 **PC 端**（桌面端）麦当劳点餐平台，页面按 1440×900 桌面视口设计与验收，不提交移动端页面
+  - 本项目为 **移动端**麦当劳点餐平台，页面以 390×844 手机视口设计与验收，宽屏（≥600px）时以 430px 宽度居中显示手机框预览
+  - 移动端样式统一放在 `css/LJR_mobile.css`，在所有页面中于 `css/LJR_main.css` 之后引入；顶栏为左侧汉堡菜单、居中 Logo、右侧登录入口，底部为固定 Tab 导航（首页 / 菜单 / AI / 我的），并使用 `env(safe-area-inset-bottom)` 适配全面屏
+  - 移动端交互（抽屉菜单、遮罩、底部 Tab 注入）统一放在 `js/LJR_mobile.js`
   - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接
   - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录
   - `fonts/` 存放 iconfont 图标文件（如果有）
