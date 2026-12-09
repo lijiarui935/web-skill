@@ -355,6 +355,27 @@
         LJR_cartSync();
     }
 
+    /* ---------------- 麦麦商城 ---------------- */
+    function LJR_initMall() {
+        var items = document.querySelectorAll('.LJR_point_item');
+        if (!items.length) { return; }
+        LJR_api('/app/mall', { method: 'GET' }).then(function (res) {
+            if (!res || res.code !== 0 || !res.data || !res.data.list) { return; }
+            res.data.list.slice(0, 3).forEach(function (item, index) {
+                var el = items[index];
+                if (!el) { return; }
+                var img = el.querySelector('img');
+                if (img && item.img_url) { img.src = item.img_url; }
+                var price = el.querySelector('.LJR_pi_price b');
+                if (price) {
+                    price.textContent = Number(item.price).toFixed(1).replace(/\.0$/, '');
+                }
+                var points = el.querySelector('p');
+                if (points) { points.textContent = item.points + '积分兑'; }
+            });
+        }).catch(function () {});
+    }
+
     /* ---------------- 我的 ---------------- */
     function LJR_initMine() {
         if (!document.querySelector('.LJR_mine')) { return; }
@@ -386,6 +407,7 @@
         LJR_initCoupons();
         LJR_initOrder();
         LJR_initDessert();
+        LJR_initMall();
         LJR_initMine();
     });
 })();
