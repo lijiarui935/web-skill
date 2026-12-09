@@ -831,11 +831,20 @@
         }).catch(function () {});
 
         document.addEventListener('click', function (event) {
+            var card = event.target.closest('.LJR_ds_card');
             var add = event.target.closest('[data-ljr-add]');
-            if (!add) { return; }
-            var id = add.getAttribute('data-ljr-add');
-            var title = add.closest('.LJR_ds_card').querySelector('h4').textContent;
-            LJR_cartAdd({ id: id, title: title, price: 16, spec: '单点' });
+            if (add) {
+                if (!card) { return; }
+                var id = add.getAttribute('data-ljr-add');
+                var title = card.querySelector('h4').textContent;
+                var price = Number(card.getAttribute('data-ljr-price')) || 16;
+                LJR_cartAdd({ id: id, title: title, price: price, spec: '单点' });
+                return;
+            }
+            var detail = event.target.closest('[data-ljr-detail]');
+            if (detail) {
+                window.location.href = 'dessert-detail.html?id=' + detail.getAttribute('data-ljr-detail');
+            }
         });
         var go = document.querySelector('[data-ljr-cart-go]');
         if (go) { go.addEventListener('click', LJR_checkout); }

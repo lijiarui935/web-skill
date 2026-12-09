@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>甜品详情 · 麦当劳 · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_app.css">
+<style>
+.LJR_dd { background: #f7f4ee; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.LJR_dd_hero { position: relative; height: 318px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: radial-gradient(circle at 50% 28%, #4a352a 0%, #211a16 62%, #141110 100%); }
+.LJR_dd_hero img { width: 74%; height: 86%; object-fit: cover; border-radius: 16px 16px 0 0; box-shadow: 0 18px 34px rgba(0,0,0,.45); }
+.LJR_dd_hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,0) 45%); pointer-events: none; }
+.LJR_dd_panel { position: relative; margin-top: -20px; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px 14px; }
+.LJR_dd_head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.LJR_dd_head h1 { font-size: 20px; line-height: 1.3; color: var(--ljr-ink); font-weight: 900; }
+.LJR_dd_step { display: flex; align-items: center; gap: 10px; flex: none; }
+.LJR_dd_step button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ljr-line); background: #fff; color: var(--ljr-ink); font-size: 16px; line-height: 1; display: grid; place-items: center; }
+.LJR_dd_step button:disabled { color: #cfc8bb; }
+.LJR_dd_step b { min-width: 16px; text-align: center; font-size: 15px; color: var(--ljr-ink); }
+.LJR_dd_desc { margin-top: 12px; font-size: 12.5px; line-height: 1.75; color: #6d665c; }
+.LJR_dd_desc p + p { margin-top: 6px; }
+.LJR_dd_half { margin: 14px 12px 0; background: linear-gradient(180deg, #fff3cf, #fffaf0); border-radius: 14px; padding: 12px 10px 10px; border: 1px solid #ffe4a6; }
+.LJR_dd_half_head { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #8a5a1c; }
+.LJR_dd_half_head em { font-style: normal; background: var(--ljr-red); color: #fff; border-radius: 8px 8px 8px 0; font-size: 10px; padding: 2px 6px; }
+.LJR_dd_recs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.LJR_dd_rec { position: relative; background: #fff; border: 1px solid #f2e6cf; border-radius: 10px; padding: 8px 6px 7px; text-align: center; }
+.LJR_dd_rec_on { border-color: var(--ljr-yellow); box-shadow: 0 0 0 2px rgba(255,199,44,.28) inset; }
+.LJR_dd_rec i { position: absolute; top: 6px; right: 6px; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #d9cfbd; background: #fff; }
+.LJR_dd_rec_on i { border-color: var(--ljr-yellow); background: var(--ljr-yellow); }
+.LJR_dd_rec_on i::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 10px; color: #4a3208; font-weight: 900; }
+.LJR_dd_rec img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+.LJR_dd_rec h4 { margin-top: 5px; font-size: 10px; line-height: 1.3; color: var(--ljr-ink); height: 26px; overflow: hidden; }
+.LJR_dd_rec b { display: block; margin-top: 3px; font-size: 11px; color: var(--ljr-red); }
+.LJR_dd_rec b s { margin-left: 3px; font-size: 9px; color: #b3aa9a; font-weight: 400; }
+.LJR_dd_bar { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 440px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; box-shadow: 0 -6px 18px rgba(60,40,10,.10); z-index: 30; }
+.LJR_dd_bar b { font-size: 22px; color: var(--ljr-ink); font-weight: 900; }
+.LJR_dd_bar b small { font-size: 13px; margin-right: 1px; }
+.LJR_dd_bar button { flex: 1; border: 0; border-radius: 22px; background: var(--ljr-yellow); color: #3d2c07; font-size: 15px; font-weight: 900; padding: 13px 18px; }
+.LJR_dd_bar button:active { background: var(--ljr-yellow-soft); }
+.LJR_dd_empty { padding: 80px 0; text-align: center; color: var(--ljr-gray); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="LJR_phone LJR_dd">
+  <div class="LJR_ds_head">
+    <a class="LJR_ds_back" href="dessert.html" aria-label="返回甜品站">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="LJR_ds_title">甜品站</div>
+    <button class="LJR_ds_share" data-ljr-share aria-label="分享">
+      <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 5H5v14h14v-5"/></svg>
+    </button>
+  </div>
+
+  <section class="LJR_dd_hero">
+    <img id="LJR_dd_img" src="images/sundae.jpg" alt="甜品">
+  </section>
+
+  <section class="LJR_dd_panel">
+    <div class="LJR_dd_head">
+      <h1 id="LJR_dd_name">经典布朗尼风味麦旋风</h1>
+      <div class="LJR_dd_step">
+        <button type="button" id="LJR_dd_minus" aria-label="减少数量">−</button>
+        <b id="LJR_dd_count">1</b>
+        <button type="button" id="LJR_dd_plus" aria-label="增加数量">＋</button>
+      </div>
+    </div>
+    <div class="LJR_dd_desc" id="LJR_dd_desc"></div>
+  </section>
+
+  <section class="LJR_dd_half" id="LJR_dd_half">
+    <div class="LJR_dd_half_head"><em>第2份半价</em>可存下来送给好友，一起分享美食</div>
+    <div class="LJR_dd_recs" id="LJR_dd_recs"></div>
+  </section>
+
+  <div class="LJR_dd_bar">
+    <b><small>¥</small><span id="LJR_dd_total">16</span></b>
+    <button type="button" id="LJR_dd_add">加入购物车</button>
+  </div>
+
+  <div class="LJR_toast"></div>
+</div>
+<script src="js/LJR_app.js"></script>
+<script>
+(function () {
+  var LJR_DD_DATA = {
+    '5': { name: '经典布朗尼风味麦旋风', price: 16, img: 'images/sundae.jpg',
+      desc: ['经典布朗尼风味，甜蜜回归！醇厚奶香冰淇淋旋入香浓巧克力风味酱，丝滑奶香与浓醇巧克力味交织融合，冰冰绵密，甜而不腻。',
+        '更有松软的布朗尼蛋糕粒点缀其中，轻轻咀嚼，细腻的蛋糕在嘴里慢慢化开，口感层次丰富～',
+        '主要原料：冰淇淋、风味酱、蛋糕粒。温馨提示：经典布朗尼风味麦旋风含代可可脂巧克力。'] },
+    '6': { name: '泷愿成真麦旋风——大米风味', price: 16, img: 'images/iced-coffee.jpg',
+      desc: ['清甜米香与奶香冰淇淋融合，入口轻盈不腻。', '米香回甘，越吃越顺口，是旋风家族的清爽之选。', '主要原料：冰淇淋、大米风味酱、脆粒。'] },
+    '7': { name: '奥利奥麦旋风', price: 15, img: 'images/sundae.jpg',
+      desc: ['当冰淇淋的香滑与奥利奥饼干的香酥融为一体，奇妙黑白搭配。', '每一口都能咬到饼干碎，香脆与绵密同时在线。', '主要原料：冰淇淋、奥利奥饼干碎。'] },
+    '11': { name: '经典原味甜筒', price: 4, img: 'images/sundae.jpg',
+      desc: ['香滑冰淇淋配酥脆蛋筒，经典不过时。', '随手一支刚刚好，逛街解馋首选。'] },
+    '12': { name: '草莓新地', price: 9.5, img: 'images/sundae.jpg',
+      desc: ['酸甜草莓酱铺满香滑冰淇淋，一勺到底。', '果香清爽，甜而不腻，适合饭后甜点。'] },
+    '13': { name: '冰醇咖啡', price: 12, img: 'images/latte.jpg',
+      desc: ['现磨咖啡加冰，甜品站也能喝到麦咖啡。', '微苦回甘，搭配甜品刚好解腻。'] },
+    '14': { name: '香芋派', price: 8, img: 'images/muffin.jpg',
+      desc: ['酥皮包裹绵密香芋馅，热乎出炉更好吃。', '外酥内软，一口下去满满芋香。'] }
+  };
+  var LJR_DD_RECS = [
+    { id: '5', name: '经典布朗尼风味麦旋风', img: 'images/sundae.jpg', half: 8, origin: 16 },
+    { id: '6', name: '泷愿成真麦旋风——大米风味', img: 'images/iced-coffee.jpg', half: 8, origin: 16 },
+    { id: 'cone', name: '圆筒冰淇淋', img: 'images/sundae.jpg', half: 2.5, origin: 5 }
+  ];
+
+  var query = new URLSearchParams(window.location.search);
+  var id = query.get('id') || '5';
+  var item = LJR_DD_DATA[id];
+  if (!item) { window.location.replace('dessert.html'); return; }
+
+  var qty = 1;
+  var recIndex = -1;
+
+  var elImg = document.getElementById('LJR_dd_img');
+  var elName = document.getElementById('LJR_dd_name');
+  var elDesc = document.getElementById('LJR_dd_desc');
+  var elCount = document.getElementById('LJR_dd_count');
+  var elTotal = document.getElementById('LJR_dd_total');
+  var elMinus = document.getElementById('LJR_dd_minus');
+  var elPlus = document.getElementById('LJR_dd_plus');
+  var elRecs = document.getElementById('LJR_dd_recs');
+
+  elImg.src = item.img;
+  elImg.alt = item.name;
+  elName.textContent = item.name;
+  elDesc.innerHTML = item.desc.map(function (line) { return '<p>' + line + '</p>'; }).join('');
+  elRecs.innerHTML = LJR_DD_RECS.map(function (rec, index) {
+    return '<button type="button" class="LJR_dd_rec" data-ljr-rec="' + index + '">' +
+      '<i></i><img src="' + rec.img + '" alt="' + rec.name + '">' +
+      '<h4>' + rec.name + '</h4><b>+¥' + rec.half + '<s>¥' + rec.origin + '</s></b></button>';
+  }).join('');
+
+  function LJR_ddMoney(value) {
+    return (Math.round(value * 10) / 10).toFixed(value % 1 ? 1 : 0);
+  }
+
+  function LJR_ddRender() {
+    elCount.textContent = qty;
+    elMinus.disabled = qty <= 1;
+    elPlus.disabled = qty >= 20;
+    var total = item.price * qty + (recIndex >= 0 ? LJR_DD_RECS[recIndex].half : 0);
+    elTotal.textContent = LJR_ddMoney(total);
+    elRecs.querySelectorAll('[data-ljr-rec]').forEach(function (btn) {
+      btn.classList.toggle('LJR_dd_rec_on', Number(btn.getAttribute('data-ljr-rec')) === recIndex);
+    });
+  }
+
+  function LJR_ddAdd(item) {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('LJR_cart') || '[]'); } catch (e) { list = []; }
+    var found = null;
+    list.forEach(function (it) { if (String(it.id) === String(item.id)) { found = it; } });
+    if (found) {
+      found.count = Math.min(20, (found.count || 1) + item.count);
+    } else {
+      list.push({ id: item.id, title: item.title, price: item.price, img_url: item.img_url || '', count: item.count, spec: item.spec || '单点' });
+    }
+    localStorage.setItem('LJR_cart', JSON.stringify(list));
+  }
+
+  elMinus.addEventListener('click', function () { if (qty > 1) { qty -= 1; LJR_ddRender(); } });
+  elPlus.addEventListener('click', function () { if (qty < 20) { qty += 1; LJR_ddRender(); } });
+
+  elRecs.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-ljr-rec]');
+    if (!btn) { return; }
+    var index = Number(btn.getAttribute('data-ljr-rec'));
+    recIndex = recIndex === index ? -1 : index;
+    LJR_ddRender();
+  });
+
+  document.getElementById('LJR_dd_add').addEventListener('click', function () {
+    LJR_ddAdd({ id: id, title: item.name, price: item.price, img_url: item.img, count: qty, spec: '单点' });
+    var rec = recIndex >= 0 ? LJR_DD_RECS[recIndex] : null;
+    if (rec) {
+      LJR_ddAdd({ id: rec.id, title: rec.name + '（第2份半价）', price: rec.half, img_url: rec.img, count: 1, spec: '第2份半价' });
+    }
+    window.LJR_toast('已加入购物车：' + item.name + ' ×' + qty + (rec ? '，含第2份半价' : ''));
+  });
+
+  var back = document.querySelector('.LJR_ds_back');
+  back.addEventListener('click', function (event) {
+    if (window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+    }
+  });
+
+  LJR_ddRender();
+})();
+</script>
+</body>
+</html>
