@@ -447,6 +447,17 @@ body.LJR_home_body {
 .LJR_result { font-size: 13px !important; }
 .LJR_api_bar { display: none !important; }
 
+/* 李嘉蕊：AI 点餐 / 菜品识别 / 语音点餐在宽屏下与 App 页面统一为 430px 手机框 */
+@media (min-width: 480px) {
+    html:has(body.LJR_subpage) { background: #e8e3d9; }
+    body.LJR_subpage {
+        max-width: 430px;
+        margin: 0 auto;
+        background: #f7f4ee;
+        box-shadow: 0 0 34px rgba(60, 40, 10, .14);
+    }
+}
+
 /* 李嘉蕊：底部栏与 App 首页统一为线性图标，麦金卡使用金色圆牌 */
 .LJR_m_tabbar a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .LJR_m_gold_tab b {
