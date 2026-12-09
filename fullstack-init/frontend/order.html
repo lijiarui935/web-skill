@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>麦当劳 · 点餐 · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_app.css">
+</head>
+<body>
+<div class="LJR_phone LJR_order">
+  <div class="LJR_status"></div>
+
+  <div class="LJR_order_head">
+    <a class="LJR_order_back" href="index.html" aria-label="返回">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <label class="LJR_order_search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+      薯条
+    </label>
+    <button class="LJR_order_share" data-ljr-toast="已复制本店分享链接" aria-label="分享">
+      <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 5H5v14h14v-5"/></svg>
+    </button>
+  </div>
+
+  <section class="LJR_order_store">
+    <div class="LJR_order_store_row">
+      <div>
+        <div class="LJR_order_store_name">
+          大连东软信息学院(博川校区)
+          <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+        </div>
+        <div class="LJR_order_store_sub">🍽️ 将自动选择更优餐厅 <b>|</b> 预计 <b class="LJR_badge_red">16:51</b> 送达</div>
+      </div>
+      <button class="LJR_order_appoint" data-ljr-toast="预约功能：可选择稍后送达时间">预约</button>
+    </div>
+  </section>
+
+  <!-- 麦金卡专享 -->
+  <a class="LJR_order_gold" href="goldcard.html">
+    <div class="LJR_og_left">
+      <small>麦金卡专享</small>
+      <h3><b>12</b>+款任选<br>超值四件套</h3>
+    </div>
+    <div class="LJR_og_box">立省<em><b>60.6</b></em>元</div>
+    <div class="LJR_og_main">
+      <img src="images/burger.jpg" alt="全明星双人分享餐">
+      <div>
+        <h4>全明星双人分享餐</h4>
+        <p>2 人份 · 含汉堡、小食、饮品</p>
+        <div class="LJR_og_price"><b>¥54.9</b><small>¥115.5</small></div>
+      </div>
+      <span class="LJR_og_add">+</span>
+    </div>
+  </a>
+
+  <div class="LJR_order_body">
+    <!-- 左侧品类栏 -->
+    <aside class="LJR_order_rail">
+      <button class="LJR_rail_item LJR_on" data-ljr-cat="">
+        <em>hot</em><i>🍗</i>人气热卖
+      </button>
+      <button class="LJR_rail_item LJR_rail_gold" data-ljr-cat="汉堡">
+        <em>M</em><i>麦<br>金卡</i>麦金卡专享
+      </button>
+      <button class="LJR_rail_item" data-ljr-cat="汉堡">
+        <i>🍔</i>大堡口福<br>/单人餐
+      </button>
+      <button class="LJR_rail_item" data-ljr-cat="小食">
+        <i>🍟</i>多人分享餐
+      </button>
+      <a class="LJR_rail_item" href="dessert.html">
+        <i>🍦</i>甜品站
+      </a>
+    </aside>
+
+    <!-- 右侧商品列表（由后端 /api/menu/list 渲染） -->
+    <div class="LJR_order_list" data-ljr-order-list>
+      <p class="LJR_muted" style="padding:20px 0;text-align:center">正在加载菜单…</p>
+    </div>
+  </div>
+
+  <!-- 可用优惠券浮层 -->
+  <div class="LJR_order_coupon">
+    <img src="images/fries.jpg" alt="9.9元大薯条">
+    <div>
+      <b>9.9元大薯条</b>
+      <small>¥9.9</small>
+    </div>
+    <i>+</i>
+  </div>
+
+  <div class="LJR_order_cart">
+    <div class="LJR_cart_icon">🛍️<em data-ljr-cart-badge hidden>0</em></div>
+    <div class="LJR_cart_text" data-ljr-cart-text>
+      <b>未选购餐品</b>
+      <small>选好餐品后可去结算</small>
+    </div>
+    <button class="LJR_cart_go" data-ljr-cart-go disabled>去结算</button>
+  </div>
+
+  <div class="LJR_toast"></div>
+</div>
+<script src="js/LJR_app.js"></script>
+</body>
+</html>

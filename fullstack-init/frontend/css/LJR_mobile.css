@@ -41,7 +41,15 @@ body.LJR_home_body {
     border-bottom: 1px solid #eee7da;
 }
 .LJR_off_logo,
-.LJR_home_logo { width: 46px; height: 38px; display: flex; align-items: center; }
+.LJR_home_logo {
+    width: 46px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
 .LJR_off_logo .LJR_arches,
 .LJR_home_logo .LJR_arches { width: 42px; height: 34px; fill: #da291c; }
 .LJR_home_logo span { display: none !important; }
@@ -85,6 +93,13 @@ body.LJR_home_body {
 .LJR_m_head_tools a.LJR_m_login {
     color: #da291c;
     font-weight: 600;
+}
+.LJR_m_head_login {
+    font-size: 13px;
+    color: #6b5a3d;
+    text-decoration: none;
+    min-width: 28px;
+    text-align: right;
 }
 
 /* 抽屉菜单 */
@@ -391,14 +406,14 @@ body.LJR_home_body {
 }
 .LJR_toolbar .LJR_search { width: 100%; }
 .LJR_toolbar .LJR_search input { height: 40px; font-size: 16px; }
-.LJR_toolbar .LJR_btn { margin-top: 8px; width: 100%; }
+.LJR_toolbar .LJR_btn { margin-top: 8px; width: auto; padding: 0 18px; }
 .LJR_table_wrap {
     overflow-x: auto;
     margin: 0 12px 12px !important;
     border-radius: 10px !important;
     -webkit-overflow-scrolling: touch;
 }
-.LJR_table_wrap table { min-width: 640px; font-size: 12px; }
+.LJR_table_wrap table { min-width: 560px; font-size: 12px; }
 .LJR_modal { width: auto !important; max-width: none !important; margin: 12px !important; }
 .LJR_panel { margin: 12px !important; padding: 16px !important; border-radius: 12px !important; }
 
@@ -417,3 +432,16 @@ body.LJR_home_body {
 .LJR_panel h1, .LJR_panel h2 { font-size: 20px !important; }
 .LJR_result { font-size: 13px !important; }
 .LJR_api_bar { display: none !important; }
+
+/* 李嘉蕊：底部栏与 App 首页统一为线性图标，麦金卡使用金色圆牌 */
+.LJR_m_tabbar a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.LJR_m_gold_tab b {
+  width: 40px; height: 40px; margin-top: -12px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffdb63, #f2b21c);
+  color: #6b4a10;
+  font-size: 9px; line-height: 1.05; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 8px rgba(190, 130, 20, .35), inset 0 1px 0 #fff3c4;
+}
+.LJR_m_gold_tab span { margin-top: 2px; }

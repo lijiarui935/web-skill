@@ -163,3 +163,46 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2026-12-04 14:16:00
+
+-- =====================================================================
+-- 2026-12-09 App 移动端：会员积分 / 积分抽奖 / 麦麦商城
+-- 姓名：李嘉蕊 学号：24002120526
+-- =====================================================================
+
+CREATE TABLE IF NOT EXISTS `LJR_member` (
+  `user_id` INT NOT NULL COMMENT '用户 id，对应 LJR_users.id',
+  `points` DECIMAL(10,1) NOT NULL DEFAULT 74.7 COMMENT '可用积分',
+  `level` VARCHAR(20) NOT NULL DEFAULT '积分会员' COMMENT '会员等级',
+  `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='李嘉蕊 24002120526 会员积分表';
+
+CREATE TABLE IF NOT EXISTS `LJR_draw` (
+  `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  `user_id` INT NOT NULL COMMENT '抽奖用户 id',
+  `prize` VARCHAR(60) NOT NULL COMMENT '中奖奖品',
+  `cost` INT NOT NULL DEFAULT 24 COMMENT '消耗积分',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '抽奖时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='李嘉蕊 24002120526 积分抽奖记录表';
+
+CREATE TABLE IF NOT EXISTS `LJR_mall` (
+  `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键',
+  `name` VARCHAR(60) NOT NULL COMMENT '商品名称',
+  `price` DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT '现价',
+  `points` INT NOT NULL DEFAULT 0 COMMENT '所需积分',
+  `img_url` VARCHAR(255) DEFAULT '' COMMENT '本地图片路径',
+  `tag` VARCHAR(30) DEFAULT '' COMMENT '分组标签',
+  `sort` INT NOT NULL DEFAULT 0 COMMENT '排序值'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='李嘉蕊 24002120526 麦麦商城商品表';
+
+INSERT INTO `LJR_member` (`user_id`, `points`, `level`) VALUES (1, 74.7, '积分会员');
+
+INSERT INTO `LJR_mall` (`name`, `price`, `points`, `img_url`, `tag`, `sort`) VALUES
+('新地', 2.90, 50, 'images/sundae.jpg', '积分兑美味', 1),
+('麦乐鸡', 9.90, 100, 'images/nuggets.jpg', '积分兑美味', 2),
+('巨无霸', 12.90, 300, 'images/burger.jpg', '积分兑美味', 3),
+('薯条', 9.90, 80, 'images/fries.jpg', '人气好物', 4),
+('麦咖啡拿铁', 9.90, 120, 'images/latte.jpg', '麦咖啡', 5),
+('冰美式', 6.00, 60, 'images/iced-coffee.jpg', '麦咖啡', 6),
+('麦满分', 7.00, 90, 'images/muffin.jpg', '早餐乐园', 7),
+('麦辣鸡腿堡', 16.90, 260, 'images/chicken-burger.jpg', '人气好物', 8);

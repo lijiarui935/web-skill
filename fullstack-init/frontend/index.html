@@ -2,228 +2,173 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>麦当劳中国 · 移动端点餐平台 · 李嘉蕊 24002120526</title>
-<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
-<link rel="stylesheet" href="css/LJR_main.css">
-<link rel="stylesheet" href="css/LJR_mobile.css">
-<script src="js/LJR_mock.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>麦当劳 · 首页 · 李嘉蕊 24002120526</title>
+<!-- 姓名：李嘉蕊 | 学号：24002120526 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
+<link rel="stylesheet" href="css/LJR_app.css">
 </head>
-<body class="LJR_home_body">
-<div class="LJR_home">
+<body data-ljr-tab="home">
+<div class="LJR_phone LJR_home">
+  <div class="LJR_status"></div>
 
-    <header class="LJR_home_head LJR_off_head" id="LJR_home_head">
-        <a class="LJR_off_logo" href="index.html" aria-label="麦当劳首页"><svg class="LJR_arches" viewBox="0 0 120 96" aria-hidden="true"><path d="M8 88V48C8 26 22 10 38 10c10 0 17 6 22 15 5-9 12-15 22-15 16 0 30 16 30 38v40H94V49c0-11-6-19-14-19s-14 8-14 19v39H50V49c0-11-6-19-14-19S22 38 22 49v39H8z"/></svg></a>
-        <nav class="LJR_off_nav" aria-label="主导航">
-            <a class="LJR_on" href="index.html"><span class="LJR_off_m">M</span><b>麦当劳</b></a>
-            <a href="gallery.html"><span class="LJR_off_ic">🍔</span><b>热爱美味</b></a>
-            <a href="service.html"><span class="LJR_off_ic">🛵</span><b>随时随地</b></a>
-            <a href="index.html#LJR_about"><span class="LJR_off_ic">❤️</span><b>美好未来</b></a>
-        </nav>
-        <div class="LJR_off_tools">
-            <a href="gallery.html">搜索</a>
-            <a href="login.html">登录</a>
-            <a href="profile.html">我的</a>
-            <a href="admin.html">后台</a>
+  <!-- 门店栏 -->
+  <div class="LJR_home_top">
+    <div class="LJR_storebar">
+      <span>大连龙王塘国宝星月湾得来速餐厅</span>
+      <svg class="LJR_store_arrow" viewBox="0 0 24 24"><path d="M7 9l5 5 5-5"/></svg>
+      <div class="LJR_storebar_right">
+        <span class="LJR_m_coin">M</span>
+        <b data-ljr-points>74.7</b>
+        <span class="LJR_mbadge">M</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首屏双入口 -->
+  <section class="LJR_home_hero">
+    <div class="LJR_hero_cards">
+      <a class="LJR_hero_link" href="order.html">
+        <h2>麦乐送 <em>›</em></h2>
+        <p>好好吃饭一人食</p>
+      </a>
+      <a class="LJR_hero_link" href="order.html">
+        <h2>到店取餐 <em>›</em></h2>
+        <p>蘸蘸脆鸡柳上新！</p>
+      </a>
+    </div>
+    <div class="LJR_hero_scene" aria-hidden="true">
+      <svg viewBox="0 0 430 168">
+        <defs>
+          <linearGradient id="LJR_yarnBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdf3dc"/>
+            <stop offset="1" stop-color="#f6e2bb"/>
+          </linearGradient>
+          <linearGradient id="LJR_storeWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3d8"/>
+            <stop offset="1" stop-color="#f2d6a4"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="108" cy="98" rx="70" ry="56" fill="url(#LJR_yarnBg)"/>
+        <ellipse cx="322" cy="100" rx="82" ry="58" fill="url(#LJR_yarnBg)"/>
+
+        <!-- 左侧：麦乐送骑手 -->
+        <g>
+          <path d="M34 118h34" stroke="#e5cfa5" stroke-width="4" stroke-linecap="round"/>
+          <path d="M24 132h26" stroke="#e5cfa5" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="86" cy="140" r="15" fill="#2c2723"/>
+          <circle cx="86" cy="140" r="6" fill="#b9b0a2"/>
+          <circle cx="146" cy="140" r="15" fill="#2c2723"/>
+          <circle cx="146" cy="140" r="6" fill="#b9b0a2"/>
+          <path d="M86 140h24l10-26h16l12 26h12" fill="none" stroke="#241f1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M92 112c0-8 5-13 12-13h20c8 0 13 5 13 13v14H92z" fill="#da291c"/>
+          <path d="M110 100h14v24h-14z" fill="#c11f12"/>
+          <circle cx="116" cy="139" r="6" fill="#3a322b"/>
+          <path d="M124 108h13M137 108l9 10" stroke="#231f20" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="142" cy="60" r="13" fill="#f6c9a1"/>
+          <path d="M129 55c1-9 7-14 14-14s13 6 13 14c-5-4-9-5-13-4-5 1-9 3-14 4z" fill="#da291c"/>
+          <path d="M128 57h29" stroke="#a31a0e" stroke-width="4"/>
+          <path d="M132 73c5 6 14 7 21 2l4 26h-29z" fill="#da291c"/>
+          <rect x="150" y="74" width="27" height="26" rx="3" fill="#ffc72c"/>
+          <text x="163" y="95" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="900" fill="#da291c">M</text>
+          <path d="M130 74l-13 16 7 5 12-13" fill="#da291c"/>
+          <path d="M112 101l-5 13" stroke="#f6c9a1" stroke-width="6" stroke-linecap="round"/>
+          <path d="M101 92l12 6" stroke="#f6c9a1" stroke-width="6" stroke-linecap="round"/>
+          <path d="M56 84c6-3 11-3 16 0M50 96c5-3 9-3 13 0" stroke="#e7c894" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- 右侧：到店取餐门店 -->
+        <g>
+          <rect x="272" y="96" width="112" height="52" rx="4" fill="url(#LJR_storeWall)"/>
+          <path d="M260 98l18-28h120l18 28z" fill="#da291c"/>
+          <path d="M262 94h136" stroke="#f7d9a1" stroke-width="4" stroke-linecap="round"/>
+          <path d="M355 70l16 28h-32z" fill="#4fa3d8"/>
+          <rect x="322" y="100" width="34" height="20" rx="3" fill="#da291c"/>
+          <text x="339" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="900" fill="#ffc72c">M</text>
+          <rect x="280" y="106" width="26" height="24" rx="2" fill="#8a4b1f"/>
+          <rect x="284" y="110" width="18" height="12" fill="#ffe3a3"/>
+          <path d="M278 106h30" stroke="#fff3d6" stroke-width="5"/>
+          <path d="M298 132v16M360 132v16" stroke="#d9b884" stroke-width="3"/>
+          <g fill="#e2615a">
+            <circle cx="362" cy="84" r="14"/><circle cx="376" cy="92" r="11"/><circle cx="352" cy="96" r="10"/>
+          </g>
+          <path d="M366 128h38" stroke="#7fb4d8" stroke-width="8" stroke-linecap="round"/>
+          <path d="M374 122l6 6M386 120l4 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M258 150h140" stroke="#e2c795" stroke-width="5" stroke-linecap="round"/>
+          <path d="M285 60l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fffaf0"/>
+          <path d="M393 112l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#fffaf0"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 五个功能入口 -->
+  <nav class="LJR_icon_grid">
+    <a class="LJR_icon_item" href="dessert.html"><span>🍦</span>甜品站</a>
+    <a class="LJR_icon_item" href="order.html"><span>☕</span>麦咖啡</a>
+    <a class="LJR_icon_item" href="calendar.html"><span>📅</span>麦麦日历</a>
+    <a class="LJR_icon_item" href="mall.html"><span>🧸</span>亲子乐园</a>
+    <a class="LJR_icon_item" href="mine.html"><span>🚗</span>车道取餐</a>
+  </nav>
+
+  <!-- 更便宜 -->
+  <div class="LJR_appbar_head">
+    <h2>麦当劳APP更便宜！</h2>
+    <a class="LJR_visit" href="order.html">进店看看 <b>›</b></a>
+  </div>
+
+  <div class="LJR_offer_row">
+    <div class="LJR_offer_main">
+      <div class="LJR_offer_strip"><b>📢</b>2026年末狂欢</div>
+      <div class="LJR_offer_body">
+        <img src="images/iced-coffee.jpg" alt="0元锡兰红茶">
+        <div class="LJR_offer_info">
+          <strong><i>0</i>元锡兰红茶</strong>
+          <small>到店取餐专享，每人限领 1 杯</small>
+          <button class="LJR_offer_btn" data-ljr-toast="0元锡兰红茶券已领取，到店出示即可核销">去领取</button>
         </div>
-    </header>
+      </div>
+    </div>
+    <a class="LJR_offer_side" href="points.html"><b>更多</b>优惠<b>GO</b></a>
+    <div class="LJR_store_card">
+      <h4>大连龙王塘国宝星月湾</h4>
+      <div class="LJR_store_tiles">
+        <a class="LJR_store_tile" href="mall.html"><span>🎈</span>派对预定</a>
+        <a class="LJR_store_tile" href="mall.html"><span>🍱</span>企业团餐</a>
+      </div>
+    </div>
+  </div>
+  <p class="LJR_offer_foot">* 优惠券数量有限，具体以门店实际供应为准</p>
 
-    <main class="LJR_home_main">
+  <!-- 2026 年末狂欢 · 超牛 1+1 -->
+  <a class="LJR_niu" href="calendar.html">
+    <div class="LJR_niu_title">2026年末狂欢</div>
+    <div class="LJR_niu_ribbon"><b>超牛1+1限时享</b></div>
+    <div class="LJR_niu_time">活动时间 <span>12月14日-12月31日</span></div>
+    <div class="LJR_niu_days">
+      <div class="LJR_niu_day">
+        <small>周一</small>
+        <h5>麦辣鸡腿堡两件套</h5>
+        <em>100% 鲜嫩多汁</em>
+        <b><i style="font-size:11px;font-style:normal">¥</i>14.9</b>
+      </div>
+      <div class="LJR_niu_day">
+        <small>周三</small>
+        <h5>板烧鸡腿堡两件套</h5>
+        <em>100% 鲜嫩多汁</em>
+        <b><i style="font-size:11px;font-style:normal">¥</i>15.9</b>
+      </div>
+      <div class="LJR_niu_day">
+        <small>周四</small>
+        <h5>不素之霸两件套</h5>
+        <em>100% 鲜嫩多汁</em>
+        <b><i style="font-size:11px;font-style:normal">¥</i>17.9</b>
+      </div>
+    </div>
+  </a>
 
-        <section class="LJR_promo_grid" aria-label="推荐活动">
-            <div class="LJR_promo_wide">
-                <div class="LJR_carousel" id="LJR_carousel">
-                    <div class="LJR_slides">
-                        <article class="LJR_slide LJR_slide_on">
-                            <img src="images/LJR_gallery_1.jpg" alt="巨无霸汉堡">
-                            <div class="LJR_slide_text">
-                                <span class="LJR_slide_tag">限时套餐</span>
-                                <h2>巨无霸套餐<br>限时 29.9 元</h2>
-                                <p>巨无霸 + 大薯条 + 中可乐，到店与麦乐送同享。</p>
-                                <a class="LJR_slide_btn" href="detail.html?id=1">立即点餐 →</a>
-                            </div>
-                        </article>
-                        <article class="LJR_slide">
-                            <img src="images/LJR_gallery_3.jpg" alt="金黄薯条">
-                            <div class="LJR_slide_text">
-                                <span class="LJR_slide_tag">下午茶</span>
-                                <h2>金黄薯条<br>第二份 5 折</h2>
-                                <p>14:00–17:00 下午茶时段，现点现炸，外脆内软。</p>
-                                <a class="LJR_slide_btn" href="detail.html?id=3">查看详情 →</a>
-                            </div>
-                        </article>
-                        <article class="LJR_slide">
-                            <img src="images/LJR_gallery_5.jpg" alt="原味麦旋风">
-                            <div class="LJR_slide_text">
-                                <span class="LJR_slide_tag">新品上市</span>
-                                <h2>杨枝甘露<br>麦旋风 14 元</h2>
-                                <p>芒果果肉、西柚粒与椰奶风味酱，清爽上市。</p>
-                                <a class="LJR_slide_btn" href="gallery.html?category=甜品">去尝鲜 →</a>
-                            </div>
-                        </article>
-                    </div>
-                    <canvas id="LJR_canvas" aria-hidden="true"></canvas>
-                    <button class="LJR_arrow LJR_prev" type="button" aria-label="上一张">‹</button>
-                    <button class="LJR_arrow LJR_next" type="button" aria-label="下一张">›</button>
-                    <div class="LJR_dots" id="LJR_dots"></div>
-                </div>
-            </div>
-
-            <a class="LJR_promo_small LJR_ps_gold" href="news.html">
-                <span class="LJR_ps_tag">限时回归</span>
-                <b>1+1 随心配</b>
-                <small>11 元任选两件，工作日 10:30 后供应</small>
-                <img src="images/LJR_gallery_2.jpg" alt="麦辣鸡腿堡">
-                <em>2026.11.15</em>
-            </a>
-
-            <a class="LJR_promo_small LJR_ps_photo" href="service.html">
-                <img src="images/LJR_gallery_5.jpg" alt="杨枝甘露麦旋风">
-                <div class="LJR_ps_copy">
-                    <b>杨枝甘露麦旋风 14 元</b>
-                    <em>2026.11.12</em>
-                </div>
-            </a>
-
-            <a class="LJR_promo_wide LJR_promo_tile" href="news.html">
-                <img src="images/LJR_gallery_4.jpg" alt="蘸蘸脆鸡柳">
-                <div class="LJR_tile_copy">
-                    <b>蘸蘸脆鸡柳 就酱过冬天</b>
-                    <span>2 款新蘸酱！裹粉麦脆鸡柳！¥11.9 起！</span>
-                    <em>2026.11.30</em>
-                </div>
-            </a>
-
-            <a class="LJR_promo_small LJR_ps_photo" href="gallery.html?category=汉堡">
-                <img src="images/LJR_gallery_2.jpg" alt="1+1 随心配">
-                <div class="LJR_ps_copy">
-                    <b>1+1 随心配 11 元任选两件</b>
-                    <em>2026.11.15</em>
-                </div>
-            </a>
-
-            <a class="LJR_promo_small LJR_promo_tile LJR_tile_red" href="service.html">
-                <img src="images/LJR_gallery_8.jpg" alt="麦乐送">
-                <div class="LJR_tile_copy">
-                    <b>麦乐送升级<br>30 分钟必达</b>
-                    <span>满 39 元免配送费</span>
-                    <em>2026.11.20</em>
-                </div>
-            </a>
-        </section>
-
-        <section class="LJR_home_section">
-            <div class="LJR_home_title">
-                <div>
-                    <span class="LJR_kicker">POPULAR MENU</span>
-                    <h2>人气菜单</h2>
-                </div>
-                <a href="gallery.html">查看全部菜单 →</a>
-            </div>
-            <div class="LJR_home_menu" id="LJR_home_menu">
-                <p class="LJR_home_loading">正在加载菜单……</p>
-            </div>
-        </section>
-
-        <section class="LJR_home_section" id="LJR_recent_section" hidden>
-            <div class="LJR_home_title">
-                <div>
-                    <span class="LJR_kicker">RECENTLY VIEWED</span>
-                    <h2>最近浏览</h2>
-                </div>
-                <a href="gallery.html">继续逛逛 →</a>
-            </div>
-            <div class="LJR_home_menu" id="LJR_home_recent"></div>
-        </section>
-
-        <section class="LJR_home_section">
-            <div class="LJR_home_title">
-                <div>
-                    <span class="LJR_kicker">LIMITED OFFERS</span>
-                    <h2>限时优惠</h2>
-                </div>
-                <a href="news.html">全部优惠 →</a>
-            </div>
-            <div class="LJR_home_offers" id="LJR_home_offers">
-                <p class="LJR_home_loading">正在加载优惠……</p>
-            </div>
-        </section>
-
-        <section class="LJR_home_section LJR_home_about" id="LJR_about">
-            <div class="LJR_home_about_text">
-                <span class="LJR_kicker">COURSE PROJECT</span>
-                <h2>移动端麦当劳点餐平台</h2>
-                <p>本项目是《高级网页设计 I》三级项目：前台使用 HTML5 + CSS3 + 原生 JavaScript 完成 移动端页面，
-                    后端使用 Node.js + Express + MySQL 提供真实数据接口，包含菜单、优惠、用户与订单等实体。</p>
-                <div class="LJR_home_meta">
-                    <span>姓名：李嘉蕊</span>
-                    <span>学号：24002120526</span>
-                    <span>前台 13 页</span>
-                    <span>接口 20+</span>
-                    <span>端口 8526</span>
-                </div>
-                <p class="LJR_home_health"><span id="LJR_health_state">后端检测中…</span></p>
-            </div>
-            <div class="LJR_home_about_cards">
-                <a href="chat.html"><b>AI 点餐</b><span>大模型推荐套餐</span></a>
-                <a href="service.html"><b>在线客服</b><span>营业时间与配送范围</span></a>
-                <a href="kb.html"><b>门店知识库</b><span>RAG 资料问答</span></a>
-                <a href="vision.html"><b>菜品识别</b><span>视觉大模型识别</span></a>
-                <a href="asr.html"><b>语音点餐</b><span>语音转文字</span></a>
-                <a href="database.html"><b>数据库测试</b><span>MySQL 连接检测</span></a>
-            </div>
-        </section>
-
-    </main>
-
-    <aside class="LJR_quick_rail" aria-label="快捷服务">
-        <a href="service.html"><i>🛵</i>麦乐送</a>
-        <a href="news.html"><i>🎟️</i>新优惠</a>
-        <a href="service.html"><i>📍</i>找餐厅</a>
-        <a href="kb.html"><i>❓</i>Q&amp;A</a>
-        <a href="#LJR_home_head"><i>⬆</i>回顶</a>
-    </aside>
-
-    <footer class="LJR_home_foot">
-        <div class="LJR_home_foot_inner">
-            <div class="LJR_foot_brand">
-                <svg class="LJR_arches" viewBox="0 0 120 96" aria-hidden="true">
-                    <path d="M8 88V48C8 26 22 10 38 10c10 0 17 6 22 15 5-9 12-15 22-15 16 0 30 16 30 38v40H94V49c0-11-6-19-14-19s-14 8-14 19v39H50V49c0-11-6-19-14-19S22 38 22 49v39H8z"/>
-                </svg>
-                <div>
-                    <b>麦当劳中国 · 移动端点餐平台</b>
-                    <p>李嘉蕊 · 24002120526 · 高级网页设计 I 三级项目</p>
-                </div>
-            </div>
-            <div class="LJR_foot_cols">
-                <div>
-                    <h4>点餐服务</h4>
-                    <a href="gallery.html">菜单图鉴</a>
-                    <a href="news.html">优惠活动</a>
-                    <a href="chat.html">AI 点餐</a>
-                    <a href="asr.html">语音点餐</a>
-                </div>
-                <div>
-                    <h4>会员中心</h4>
-                    <a href="login.html">登录</a>
-                    <a href="register.html">注册</a>
-                    <a href="profile.html">个人中心</a>
-                    <a href="admin.html">后台管理</a>
-                </div>
-                <div>
-                    <h4>智能能力</h4>
-                    <a href="service.html">在线客服</a>
-                    <a href="kb.html">门店知识库</a>
-                    <a href="vision.html">菜品识别</a>
-                    <a href="database.html">数据库测试</a>
-                </div>
-            </div>
-        </div>
-        <div class="LJR_home_copyright">© 2026 李嘉蕊 24002120526 · 课程作业演示，不产生真实交易</div>
-    </footer>
-
+  <div class="LJR_toast"></div>
+  <nav class="LJR_tabbar"></nav>
 </div>
-<script src="js/LJR_index.js"></script>
-<script src="js/LJR_mobile.js"></script>
+<script src="js/LJR_app.js"></script>
 </body>
 </html>
